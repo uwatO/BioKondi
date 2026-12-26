@@ -5176,6 +5176,29 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
   gap: 6px !important;
 }
 
+/* === PERBAIKAN HEADER & JARAK ATAS KONTEN === */
+
+/* Kode Pertama: Rapikan jarak atas wadah konten */
+.workspace-grid,
+.dashboard-container {
+  padding-top: calc(76px + env(safe-area-inset-top)) !important;
+  margin-top: 0 !important;
+}
+
+/* Kode Kedua: Kunci posisi dan tinggi header */
+.topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  padding-top: calc(8px + env(safe-area-inset-top)) !important;
+  padding-bottom: 8px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  z-index: 950 !important;
+}
 </style>
 </head>
 <body>
@@ -5227,11 +5250,12 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
       <span id="badgeKodeSpt" style="display:none;"></span>
     </div>
 
-    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
+    <div style="display:flex; flex-direction:row; align-items:center; gap:8px; flex-shrink:0;">
       <button type="button" id="onituNetStatus" onclick="cekKoneksiSupabase()"
-        title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
-        style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:0; padding:2px 7px; border:none; border-radius:99px; background:rgba(245,158,11,0.18); color:#b45309; cursor:pointer; width:fit-content;">🟡 Mengecek DB...</button>
-      <div class="onitu-header-actions">
+    title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
+    style="width:12px; height:12px; padding:0; border:none; border-radius:50%; background:#16a34a; display:inline-block; flex-shrink:0; cursor:pointer; font-size:0; overflow:hidden; box-shadow:0 0 0 3px rgba(22,163,74,0.2);">
+    </button>
+      <div class="onitu-header-actions" style="display:flex; flex-direction:row; align-items:center; gap:8px;">
        <button type="button" class="theme-pill-switch" id="os27ThemeSwitch" onclick="toggleOs27Theme()" aria-label="Ganti Mode Terang / Gelap" title="Ganti Mode Light Glass / Dark Glass">
           <span class="theme-pill-knob" id="os27ThemeKnob">☀️</span>
         </button>
