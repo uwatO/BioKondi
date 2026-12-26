@@ -8764,7 +8764,6 @@ muatCuacaTirawuta();
 }
 </style>
 	
-
 <style>
 /* ==========================================
    ONITU LOGIN - PEARL OCEAN GLASS
@@ -9143,7 +9142,6 @@ html:not([data-theme="dark"]) body::after {
 }
 </style>
 
-
 <style id="onitu-clean-daylight-home-layout">
 /* HOME ONLY — susunan Bento mengikuti referensi Clean Daylight.
    Tidak mengubah markup/fungsi modul Pegawai, SPT, RILL, atau LHP. */
@@ -9377,8 +9375,6 @@ html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section {
 }
 </style>
 
-
-
 <style id="onitu-rill-mobile-cost-grid">
 /*
  * ONITU RILL — tata letak biaya khusus HP.
@@ -9547,8 +9543,6 @@ html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section {
 }
 </style>
 
-
-
 <style id="onitu-rill-pegawai-picker-compact-v1">
 /* RILL HP: ringkas tinggi dropdown nama pegawai; fungsi pemilihan tetap sama. */
 @media (max-width: 600px) {
@@ -9572,8 +9566,6 @@ html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section {
 }
 </style>
 
-
-
 <!-- PERBAIKAN TERBATAS: SCROLL KHUSUS DAFTAR PEGAWAI -->
 <style id="onitu-pegawai-inner-scroll-fix">
   /* Header, ringkasan, dan tombol tambah tetap di luar area scroll. */
@@ -9594,6 +9586,244 @@ html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section {
   @media (max-width: 700px) {
     #workspacePegawai #v53MasterList { max-height: 46vh; }
   }
+</style>
+
+<style id="onitu-final-layout-adjustments-v1">
+/*
+  ONITU — PERBAIKAN 3 MASALAH TAMPILAN YANG DISEPAKATI
+  Ruang lingkup: header, jarak konten terhadap header/navigasi,
+  dan bingkai Data Pegawai pada mode terang.
+  Tidak mengubah JavaScript, database, perhitungan, atau template PDF.
+*/
+@media (max-width: 600px) {
+  /* 1. Header atas dibuat lebih padat tanpa mengubah isi/tombolnya. */
+  .topbar {
+    padding-top: calc(5px + env(safe-area-inset-top)) !important;
+    padding-bottom: 5px !important;
+  }
+
+  /* Konten dimulai lebih dekat ke header yang fixed. */
+  body {
+    padding-top: calc(64px + env(safe-area-inset-top)) !important;
+  }
+
+  #workspacePegawai,
+  #workspaceSpt,
+  #workspaceRill,
+  #workspaceLhp {
+    padding-top: 4px !important;
+  }
+
+  #workspaceDash.dashboard-container {
+    margin-top: 0 !important;
+  }
+
+  /* 2. Kurangi ruang kosong di bawah konten sebelum navigasi bawah. */
+  :root {
+    --onitu-bottom-nav-gap: 18px;
+    --onitu-bottom-nav-clearance: 96px;
+  }
+
+  #workspaceDash,
+  #workspacePegawai,
+  #workspaceSpt,
+  #workspaceRill,
+  #workspaceLhp {
+    padding-bottom: var(--onitu-bottom-nav-gap) !important;
+  }
+
+  /* Home: kartu Siklus Matahari lebih dekat ke navigasi,
+     tanpa mengubah ukuran/isi kartu atau posisi navigasi. */
+  #workspaceDash .biokondi-wrap {
+    padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important;
+    gap: 10px !important;
+  }
+}
+
+/* 3. Bingkai Data Pegawai pada mode terang dibuat terlihat
+   dan sudutnya dibulatkan. Mode gelap tidak disentuh. */
+html:not([data-theme="dark"]) #workspacePegawai .v53-master-head {
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(244, 250, 255, 0.92) 100%
+  ) !important;
+  border: 1px solid rgba(143, 187, 216, 0.68) !important;
+  border-radius: 18px !important;
+  box-shadow:
+    0 8px 20px rgba(34, 78, 108, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.98) !important;
+}
+</style>
+
+<style id="onitu-scroll-and-bottom-gap-final-v2">
+/*
+  REVISI LANJUTAN BERDASARKAN HASIL UJI HP
+  - Home dikunci satu layar (tanpa scroll).
+  - Ruang kosong berlebih di bawah konten tiap menu dikurangi.
+  - Header dan jarak header-ke-konten yang sudah sesuai tidak disentuh.
+  - Hanya CSS; JavaScript, database, kalkulasi, dan PDF tetap utuh.
+*/
+
+/* Navigasi tetap fixed; sisakan ruang secukupnya agar konten terakhir
+   pada menu panjang dapat digulir sampai tepat di atas navigasi. */
+@media (max-width: 600px) {
+  body:not(.home-no-scroll) {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important;
+  }
+
+  #workspacePegawai,
+  #workspaceSpt,
+  #workspaceRill,
+  #workspaceLhp {
+    padding-bottom: 10px !important;
+    margin-bottom: 0 !important;
+  }
+
+  #workspacePegawai[style],
+  #workspaceSpt[style],
+  #workspaceRill[style],
+  #workspaceLhp[style] {
+    padding-bottom: 10px !important;
+  }
+
+  #workspacePegawai .col-stack:last-child,
+  #workspaceSpt .col-stack:last-child,
+  #workspaceRill .col-stack:last-child,
+  #workspaceLhp .col-stack:last-child {
+    padding-bottom: 8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* Hilangkan padding bawah tambahan yang membuat jarak konten–nav
+     menjadi terlalu jauh. */
+  #workspaceDash .biokondi-wrap {
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  /* HOME: nonaktifkan scroll halaman hanya saat tab Home aktif.
+     Isi Bento tetap berada di dalam tinggi layar yang tersedia. */
+  html:has(body.home-no-scroll),
+  body.home-no-scroll {
+    height: 100dvh !important;
+    min-height: 100dvh !important;
+    max-height: 100dvh !important;
+    overflow: hidden !important;
+    overscroll-behavior: none !important;
+  }
+
+  body.home-no-scroll {
+    padding-bottom: 0 !important;
+    touch-action: pan-x !important;
+  }
+
+  body.home-no-scroll #workspaceDash {
+    height: calc(100dvh - 122px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    min-height: 0 !important;
+    max-height: calc(100dvh - 122px - env(safe-area-inset-top) - env(safe-area-inset-bottom)) !important;
+    overflow: hidden !important;
+    margin-bottom: 0 !important;
+  }
+
+  body.home-no-scroll #workspaceDash .biokondi-wrap {
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 100% !important;
+    padding: 6px 2px 8px !important;
+    margin: 0 !important;
+    overflow: hidden !important;
+    gap: 10px !important;
+  }
+
+  /* Navigasi tidak digeser; jarak kosong bawah Home tidak ditambahkan. */
+  body.home-no-scroll .onitu-bottom-nav {
+    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Untuk perangkat dengan lebar lebih dari 600px, jangan mengubah
+   perilaku scroll tablet/PC. */
+</style>
+
+<style id="onitu-unified-content-to-bottom-nav-v3">
+/*
+  V3 — SAMAKAN JARAK AKHIR KONTEN KE NAVIGASI BAWAH
+  Akar masalah pada V2:
+  - workspacePegawai masih memiliki padding-bottom inline 90px.
+  - LHP memiliki aturan tinggi/margin lama yang berbeda dari menu lain.
+  - Setiap workspace mewarisi aturan ruang bawah yang bertumpuk.
+  Solusi: satu ruang scroll bersama di body, tanpa ruang tambahan
+  di masing-masing workspace. Tidak mengubah isi kartu atau fungsi.
+*/
+@media (max-width: 600px) {
+  /* Satu-satunya ruang cadangan untuk mencapai posisi di atas nav.
+     Target: sekitar 18–22px antara konten terakhir dan tepi atas nav. */
+  body:not(.home-no-scroll) {
+    padding-bottom: calc(126px + env(safe-area-inset-bottom)) !important;
+  }
+
+  #workspacePegawai,
+  #workspaceSpt,
+  #workspaceRill,
+  #workspaceLhp {
+    box-sizing: border-box !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Override inline padding lama pada Data Pegawai. */
+  #workspacePegawai[style] {
+    padding-bottom: 0 !important;
+  }
+
+  /* Semua kolom/kartu mengikuti tinggi konten sebenarnya,
+     bukan meregang untuk mengisi layar. */
+  #workspacePegawai > *,
+  #workspaceSpt > .col-stack,
+  #workspaceRill > .col-stack,
+  #workspaceLhp > .col-stack {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-bottom: 0 !important;
+    margin-bottom: 0 !important;
+  }
+
+  #workspaceSpt,
+  #workspaceRill,
+  #workspaceLhp {
+    align-content: start !important;
+    grid-auto-rows: max-content !important;
+    gap: 10px !important;
+  }
+
+  #workspaceSpt .col-stack,
+  #workspaceRill .col-stack,
+  #workspaceLhp .col-stack {
+    gap: 10px !important;
+  }
+
+  /* Lepas tinggi tetap LHP yang berasal dari aturan lama. */
+  #workspaceLhp:not(.workspace-hidden) {
+    display: grid !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  /* Tidak menambah padding di dalam daftar Pegawai atau kartu terakhir. */
+  #workspacePegawai #v53MasterList,
+  #workspacePegawai .v53-list-wrap,
+  #workspacePegawai .pegawai-list,
+  #workspacePegawai .pegawai-page-container {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
 </style>
 
 </body>
