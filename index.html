@@ -5214,6 +5214,32 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
   box-shadow: 0 8px 20px rgba(36, 74, 115, 0.08), inset 0 1px 0 #ffffff !important;
   box-sizing: border-box !important;
 }
+/* === KOTAK DAFTAR PEGAWAI SERAGAM DI PC & HP === */
+#workspacePegawai .v53-master-list {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid rgba(148, 163, 184, 0.55) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 20px rgba(36, 74, 115, 0.08), inset 0 1px 0 #ffffff !important;
+  padding: 10px 12px !important;
+  margin: 0 !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Pastikan setiap kartu kelompok di dalamnya tidak menempel ke tepi di HP */
+@media (max-width: 768px) {
+  #workspacePegawai {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+    box-sizing: border-box !important;
+  }
+
+  #workspacePegawai .v53-master-list {
+    border-radius: 16px !important;
+    border: 1px solid rgba(148, 163, 184, 0.55) !important;
+    overflow: hidden !important;
+  }
+
 </style>
 </head>
 <body>
