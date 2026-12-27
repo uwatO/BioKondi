@@ -3927,7 +3927,15 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
       .rill-subtotal-pill { grid-column: 1 / -1 !important; width: 100% !important; }
       .popup-pegawai-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     }
-	  
+
+	/* Perbesar ukuran saklar di sebelah kanan */
+#modalPilihPejabat #modalPejabatList .ttd-switch,
+#modalPilihPejabat #modalPejabatList label {
+    transform: scale(1.22) !important;
+    transform-origin: right center !important;
+    flex-shrink: 0 !important;
+}
+  
 /* Perbesar tulisan & saklar di dalam popup Pejabat */
 #modalPilihPejabat #modalPejabatList {
     gap: 12px !important;
@@ -5030,7 +5038,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         btnPicker.tabIndex = isBupati ? 0 : -1;
       }
 
-      inputIdx.value = "0";
+      inputIdx.value = " ";
       syncNipPejabat();
     }
 
