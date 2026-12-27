@@ -4533,13 +4533,11 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
         <label>Pangkat/Golongan<input id="v53Pangkat" type="text" placeholder="Contoh: Penata Tk. I, Gol. III/d"></label>
         <label>Eselon
           <select id="v53Eselon">
-            <option value="">- Non Eselon -</option>
-            <option value="II.a">II</option>
-            <option value="II.b">II</option>
-            <option value="III.a">III</option>
-            <option value="III.b">III</option>
-            <option value="IV.a">IV</option>
-            <option value="IV.b">IV</option>
+    <option value="">- Non Eselon -</option>
+    <option value="II">II</option>
+    <option value="III">III</option>
+    <option value="IV">IV</option>
+</select>
           </select>
         </label>
         <label class="v53-wide">Jabatan Utama (Ditampilkan di SPT)<input id="v53Jabatan" type="text" placeholder="Jabatan lengkap"></label>
@@ -6568,7 +6566,7 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       list.innerHTML = groupsToShow.map(g => `
         <div class="v53-group">
-          <h3>${escapeHtml(g)} (${grouped[g].length})</h3>
+          <h3>${escapeHtml(g)}</h3>
           ${grouped[g].map(p => {
             const masterIdx = masterPegawai.findIndex(x => String(x.id) === String(p.id));
             const jabTamb = getJabatanTambahanPegawai(p);
