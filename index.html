@@ -4107,6 +4107,10 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
               </button>
               <input type="hidden" id="tempatTujuan" value="Kota Kendari" />
             </div>
+			  <div>
+              <label class="field-label">Lama Perjalanan</label>
+              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
+            </div>
             <div>
               <label class="field-label">Tanggal Berangkat</label>
               <input type="date" id="tglBerangkat" class="glass-input" onchange="hitungLamaHari()" />
@@ -4115,19 +4119,14 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
               <label class="field-label">Tanggal Kembali</label>
               <input type="date" id="tglKembali" class="glass-input" onchange="hitungLamaHari()" />
             </div>
-            <div>
-              <label class="field-label">Lama Perjalanan</label>
-              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
+			<div>
+              <label class="field-label">Tanggal SPT</label>
+              <input type="date" id="tglDitetapkan" class="glass-input" />
             </div>
             <div>
               <label class="field-label">Nomor Surat Tugas</label>
               <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
             </div>
-            <div>
-              <label class="field-label">Tanggal SPT</label>
-              <input type="date" id="tglDitetapkan" class="glass-input" />
-            </div>
-          </div>
         </div>
       </div>
     </div>
