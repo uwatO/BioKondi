@@ -3937,29 +3937,54 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
     box-shadow: 0 2px 10px rgba(2, 132, 199, 0.08) !important;
 }
 	  
-/* Perbesar popup Tempat Tujuan */
+/* Perbaiki proporsi & perbesar popup Tempat Tujuan */
 #modalTempatTujuan .modal-box {
     width: 92% !important;
     max-width: 480px !important;
-    max-height: 78vh !important;
-    padding: 24px 20px !important;
+    max-height: 82vh !important;
+    padding: 20px 18px 14px !important;
     border-radius: 22px !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+#modalTempatTujuan .card-header {
+    margin-bottom: 10px !important;
+    padding-bottom: 8px !important;
 }
 
 #modalTempatTujuan .card-title {
-    font-size: 20px !important;
+    font-size: 19px !important;
     font-weight: 700 !important;
 }
 
+/* Perpanjang area scroll daftar tujuan agar muat lebih banyak baris */
+#modalTempatTujuan .modal-list,
+#modalTempatTujuan .tujuan-list {
+    max-height: 55vh !important;
+    overflow-y: auto !important;
+    gap: 8px !important;
+    padding-right: 4px !important;
+}
+
+/* Rapikan ukuran tiap baris tujuan */
 #modalTempatTujuan .tujuan-option-row {
-    padding: 14px 16px !important;
-    font-size: 16px !important;
-    min-height: 54px !important;
+    padding: 12px 14px !important;
+    font-size: 15.5px !important;
+    min-height: 48px !important;
+    border-radius: 12px !important;
+}
+
+/* Rampingkan area tombol Tutup & Pilih di bawah */
+#modalTempatTujuan footer,
+#modalTempatTujuan .modal-footer {
+    margin-top: 10px !important;
+    padding-top: 8px !important;
 }
 
 #modalTempatTujuan button {
-    font-size: 16px !important;
-    padding: 12px 18px !important;
+    font-size: 15px !important;
+    padding: 8px 14px !important;
 }
 	/* Perbesar ukuran saklar di sebelah kanan */
 #modalPilihPejabat #modalPejabatList .ttd-switch,
