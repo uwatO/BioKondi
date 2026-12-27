@@ -4167,7 +4167,7 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
                 <span id="pejabatTerpilihLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Penandatangan</span>
                 <span class="picker-chevron">▾</span>
               </button>
-              <input type="hidden" id="selectPejabat" value="" onchange="syncNipPejabat()" />
+              <input type="hidden" id="selectPejabat" value="1" onchange="syncNipPejabat()" />
             </div>
             <div>
               <label class="field-label">NIP</label>
@@ -4400,7 +4400,7 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
 
   <!-- MODAL PILIH PEJABAT PENANDATANGAN -->
   <div class="modal-backdrop" id="modalPilihPejabat" onclick="if(event.target === this) tutupModal('modalPilihPejabat');">
-    <div class="modal-box" style="width:calc(100% - 32px); max-width:340px; margin:auto; border-radius:20px; padding:16px;">
+    <div class="modal-box" style="width:calc(100% - 24px); max-width:380px; margin:auto; border-radius:22px; padding:20px;">
         <div class="card-header" style="margin-bottom:8px;">
             <div class="card-title">Pejabat</div>
             <button type="button" class="btn-ghost" style="display:none !important;" onclick="tutupModal('modalPilihPejabat')">Tutup</button>
