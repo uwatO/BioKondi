@@ -1,14 +1,8 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-	<script>
-  (function() {
-    const savedTheme = localStorage.getItem('onitu_clean_daylight_theme') || 'light';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-  })();
-</script>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ONITU MU</title>
   <meta name="theme-color" content="#078ecb" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -1486,22 +1480,18 @@
     }
 
     #modalPilihPegawai.calendar-popover .modal-box {
-  position: relative !important;
-  left: auto !important;
-  right: auto !important;
-  top: auto !important;
-  width: min(468px, calc(100vw - 28px));
-  max-width: 468px;
-  max-height: calc(100vh - 106px);
-  margin: 0 auto !important;
-  padding: 16px 18px 14px;
-  border-radius: 20px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(240, 247, 255, 0.96));
-  border: 1px solid rgba(133, 177, 207, 0.58);
-  box-shadow: 0 20px 44px rgba(15, 42, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  transform: none !important;
-  animation: calPopIn 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
-}
+      position: fixed;
+      width: min(468px, calc(100vw - 28px));
+      max-width: 468px;
+      max-height: calc(100vh - 106px);
+      padding: 16px 18px 14px;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.96), rgba(242, 249, 255, 0.94));
+      border: 1px solid rgba(133, 177, 207, 0.58);
+      box-shadow: 0 20px 44px rgba(15, 42, 68, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      transform-origin: top center;
+      animation: calPopIn 0.16s cubic-bezier(0.2, 0.85, 0.3, 1);
+    }
 
     @keyframes calPopIn {
       from {
@@ -1599,8 +1589,9 @@
       display: flex;
     }
     .tujuan-popover-card {
-      width: min(460px, calc(100vw - 32px));
-      max-width: calc(100vw - 32px);
+      position: fixed;
+      width: min(320px, calc(100vw - 24px));
+      max-width: calc(100vw - 24px);
       border-radius: 18px;
       padding: 12px 13px 11px;
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(240, 249, 255, 0.96));
@@ -1802,20 +1793,20 @@
     }
 
     #modalPilihPejabat.calendar-popover .employee-switch {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 24px;
-  padding: 3px;
-}
+      flex: 0 0 30px;
+      width: 30px;
+      height: 16px;
+      padding: 2px;
+    }
 
-#modalPilihPejabat.calendar-popover .employee-switch span {
-  width: 16px;
-  height: 16px;
-}
+    #modalPilihPejabat.calendar-popover .employee-switch span {
+      width: 10px;
+      height: 10px;
+    }
 
-#modalPilihPejabat.calendar-popover .employee-switch.active span {
-  transform: translateX(18px);
-}
+    #modalPilihPejabat.calendar-popover .employee-switch.active span {
+      transform: translateX(14px);
+    }
 
     @media (min-width: 1200px) {
       .pejabat-picker-btn {
@@ -1885,21 +1876,10 @@
     }
 
     #modalPilihPejabat.calendar-popover .modal-box {
-  width: auto;
-  max-width: calc(100vw - 16px);
-  overflow-y: auto;
-}
-
-#modalPilihPegawai.calendar-popover .modal-box {
-  position: fixed !important;
-  top: 50% !important;
-  left: 50% !important;
-  transform: translate(-50%, -50%) !important;
-  margin: 0 !important;
-  max-height: calc(100dvh - 32px) !important;
-  width: min(440px, calc(100vw - 24px)) !important;
-  overflow-y: auto;
-}
+      width: auto;
+      max-width: calc(100vw - 16px);
+      overflow-y: auto;
+    }
 
     #modalPilihPegawai .card-header,
     #modalPilihPejabat .card-header,
@@ -2743,9 +2723,6 @@
         width: auto !important;
         max-width: calc(100vw - 20px) !important;
         max-height: 84dvh !important;
-        transform: none !important;
-        margin: 0 !important;
-        box-sizing: border-box !important;
       }
 
       .v53-form-grid {
@@ -2769,27 +2746,16 @@
       }
 
       .tujuan-popover-card {
-    position: fixed !important;
-
-    left: 50% !important;
-    right: auto !important;
-    top: 50% !important;
-
-    transform: translate(-50%, -50%) !important;
-
-    width: calc(100vw - 32px) !important;
-    max-width: 460px !important;
-
-    max-height: 85vh !important;
-    box-sizing: border-box !important;
-
-    overflow: hidden !important;
-}
+        left: 50% !important;
+        top: 50% !important;
+        transform: translate(-50%, -50%) !important;
+        width: min(310px, calc(100vw - 24px)) !important;
+        max-width: calc(100vw - 24px) !important;
+      }
 
       .tujuan-popover-list {
-    max-height: min(52vh, 420px) !important;
-    overflow-y: auto !important;
-     }
+        max-height: 195px !important;
+      }
 
       /* HALAMAN LOGIN DI HP */
       #loginSuperAdmin {
@@ -3978,1299 +3944,36 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
     .popup-stat-filter { text-align: left; cursor: pointer; padding: 7px 9px !important; }
     .popup-stat-filter.active { border-color: #0284c7 !important; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%) !important; }
   
-    /* BOTTOM NAV SELALU TAMPIL + TIRAI PENUTUP SAAT SCROLL */
-.onitu-bottom-nav {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateX(-50%) translateY(0) !important;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.99), rgba(238, 247, 255, 0.98)) !important;
-}
-
-html[data-theme="dark"] .onitu-bottom-nav {
-  background: linear-gradient(145deg, rgba(16, 26, 44, 0.99), rgba(10, 18, 32, 0.98)) !important;
-}
-
-/* Tirai gradien di belakang & bawah nav agar konten yang di-scroll tertutup mulus */
-body::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: calc(82px + env(safe-area-inset-bottom));
-  background: linear-gradient(
-    to bottom,
-    rgba(234, 244, 251, 0) 0%,
-    rgba(234, 244, 251, 0.88) 42%,
-    #dcebf5 100%
-  );
-  pointer-events: none;
-  z-index: 990;
-}
-
-html[data-theme="dark"] body::after {
-  background: linear-gradient(
-    to bottom,
-    rgba(10, 18, 32, 0) 0%,
-    rgba(10, 18, 32, 0.9) 42%,
-    #0d1829 100%
-  );
-}
-
-/* FORM TAMBAH PEGAWAI KOMPAK (TANPA SCROLL DI HP) */
-.v53-form-card {
-  padding: 12px 14px !important;
-  max-height: 96vh !important;
-}
-
-.v53-form-card header {
-  margin-bottom: 8px !important;
-  padding-bottom: 6px !important;
-}
-
-.v53-form-grid {
-  display: grid !important;
-  grid-template-columns: 1fr 1fr !important;
-  gap: 6px 8px !important;
-}
-
-/* Label & kotak pembungkus dibuat lebih ramping */
-.v53-form-grid label {
-  padding: 6px 8px !important;
-  font-size: 11px !important;
-  line-height: 1.2 !important;
-  gap: 3px !important;
-  margin: 0 !important;
-  border-radius: 10px !important;
-}
-
-/* Input dan dropdown dibuat lebih tipis */
-.v53-form-grid input,
-.v53-form-grid select {
-  padding: 6px 8px !important;
-  font-size: 12px !important;
-  min-height: 30px !important;
-  height: 30px !important;
-  border-radius: 7px !important;
-}
-
-/* Baris yang teksnya panjang tetap lebar penuh (1 baris sendiri) */
-.v53-form-grid label:nth-child(1), /* Nama Lengkap & Gelar */
-.v53-form-grid label:nth-child(6), /* Jabatan Utama */
-.v53-form-grid label:nth-child(7)  /* Jabatan Tambahan */ {
-  grid-column: 1 / -1 !important;
-}
-
-/* Kunci scroll di belakang layar saat popup terbuka */
-.v53-form-overlay,
-.modal-backdrop {
-  overscroll-behavior: contain;
-  touch-action: none;
-}
-
-.v53-form-card,
-.modal-box {
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-}
-
-body.modal-open {
-  overflow: hidden !important;
-}
-/* GABUNGAN: POPUP PEJABAT SETARA PILIH PEGAWAI + 3 BARIS BESAR */
-#modalPilihPejabat > div,
-#modalPilihPejabat .modal-box,
-#modalPilihPejabat .modal-card {
-  width: 95vw !important;
-  max-width: 480px !important;
-  height: auto !important;
-  max-height: 82vh !important;
-  padding: 20px 16px !important;
-  border-radius: 22px !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-
-#modalPilihPejabat header,
-#modalPilihPejabat .card-header {
-  flex: 0 0 auto !important;
-  margin-bottom: 14px !important;
-}
-
-#modalPilihPejabat h2,
-#modalPilihPejabat h3,
-#modalPilihPejabat .card-title {
-  font-size: 19px !important;
-}
-
-#modalPilihPejabat .modal-list,
-#modalPilihPejabat #pejabatList,
-#modalPilihPejabat [id*="pejabat"] > div {
-  flex: 1 1 auto !important;
-  overflow-y: auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 14px !important;
-  padding-right: 4px !important;
-}
-
-#modalPilihPejabat .modal-list > *,
-#modalPilihPejabat [class*="pejabat-item"],
-#modalPilihPejabat [class*="select-item"],
-#modalPilihPejabat [class*="emp-item"],
-#modalPilihPejabat label {
-  padding: 20px 18px !important;
-  min-height: 76px !important;
-  border-radius: 16px !important;
-}
-
-#modalPilihPejabat .modal-list > * strong,
-#modalPilihPejabat .modal-list > * b,
-#modalPilihPejabat [class*="item"] strong,
-#modalPilihPejabat [class*="item"] .name,
-#modalPilihPejabat label strong {
-  font-size: 17px !important;
-}
-
-#modalPilihPejabat .modal-list > * span,
-#modalPilihPejabat .modal-list > * small,
-#modalPilihPejabat [class*="item"] small,
-#modalPilihPejabat label small {
-  font-size: 14px !important;
-}
-
-/* Sembunyikan tombol Tutup dan Pilih di popup Pejabat */
-#modalPilihPejabat .btn-ghost,
-#modalPilihPejabat .btn-primary {
-  display: none !important;
-}
-
-/* Paksa semua teks jabatan (baris 1) & nama (baris 2) di dalam 3 kotak ikut membesar */
-#modalPilihPejabat .modal-list > * div > div:first-child,
-#modalPilihPejabat label div > div:first-child,
-#modalPilihPejabat .modal-list > * > :first-child {
-  font-size: 18px !important;   /* <-- Ukuran Jabatan (Bupati, Plt. Bupati, Wakil Bupati) */
-  font-weight: 700 !important;
-  line-height: 1.3 !important;
-}
-
-#modalPilihPejabat .modal-list > * div > div:last-child,
-#modalPilihPejabat label div > div:last-child {
-  font-size: 15px !important;   /* <-- Ukuran Nama Pejabat */
-  line-height: 1.35 !important;
-}
-/* Batasi tinggi daftar Dasar Surat agar tidak mendorong kartu di bawahnya */
-#dasarSuratContainer,
-#listDasarSurat,
-.dasar-list {
-  max-height: 155px !important;   /* Pas untuk sekitar 2–3 baris dasar surat */
-  overflow-y: auto !important;
-  overscroll-behavior: contain;
-  padding-right: 4px;
-}
- /* KUNCI KOTAK DASAR SURAT PAS 2 BARIS (TIDAK BERGESER TURUN) */
-.card-dasar-locked {
-  height: 168px !important;
-  min-height: 168px !important;
-  max-height: 168px !important;
-  flex: 0 0 168px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  overflow: hidden !important;
-}
-
-#dasarSuratContainer {
-  flex: 1 1 0 !important;
-  min-height: 0 !important;
-  overflow-y: auto !important;
-  overflow-x: hidden !important;
-  overscroll-behavior: contain;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 7px !important;
-  padding-right: 4px !important;
-}
-
-.dasar-item {
-  flex: 0 0 auto !important;
-  min-height: 40px !important;
-}
-/* Hilangkan kotak biru bawaan browser HP saat tombol disentuh */
-button,
-a,
-.onitu-nav-btn,
-.onitu-bottom-nav button {
-  -webkit-tap-highlight-color: transparent !important;
-  outline: none !important;
-  user-select: none;
-}
-
-.onitu-nav-btn:focus,
-.onitu-nav-btn:active {
-  outline: none !important;
-  box-shadow: none;
-}
- /* SERAGAMKAN BAGIAN YANG MASIH TERANG SAAT MODE GELAP */
- /* 1. Kotak Pelaksanaan Perjalanan (RILL) */
-html[data-theme="dark"] .rill-pelaksanaan-section {
-  background: rgba(24, 37, 58, 0.72) !important;
-  border-color: rgba(148, 197, 233, 0.18) !important;
-  border-radius: 14px;
-  padding: 10px 12px;
-  margin-bottom: 10px;
-}
-
-/* 2. Header Data Pegawai */
-html[data-theme="dark"] #workspacePegawai .card-header {
-  background: transparent !important;
-  border-bottom-color: rgba(148, 197, 233, 0.18) !important;
-}
-
-/* 3. Kotak Lampiran Surat (Unduh SPT) */
-html[data-theme="dark"] #sptLampiranInput,
-html[data-theme="dark"] label[for="sptLampiranInput"] {
-  color: #e2e8f0 !important;
-}
-html[data-theme="dark"] div:has(> #sptLampiranInput) {
-  background: rgba(24, 37, 58, 0.72) !important;
-  border-color: rgba(148, 197, 233, 0.22) !important;
-}
-html[data-theme="dark"] #sptLampiranInfo {
-  color: #94a3b8 !important;
-}
-   /* Paksa header Data Pegawai ikut gelap (hapus latar abu-abu terang) */
-html[data-theme="dark"] #workspacePegawai .card-header,
-html[data-theme="dark"] #workspacePegawai .glass-card > div:first-child,
-html[data-theme="dark"] #workspacePegawai .master-style-card > header,
-html[data-theme="dark"] #workspacePegawai [class*="header"] {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border-color: rgba(148, 197, 233, 0.16) !important;
-  box-shadow: none !important;
-}
-
-/* Pastikan teks judul Data Pegawai tetap putih bersih */
-html[data-theme="dark"] #workspacePegawai .card-title {
-  color: #f8fafc !important;
-}
-/* SERAGAMKAN HEADER DATA PEGAWAI (.v53-master-head) DI MODE GELAP */
-html[data-theme="dark"] .v53-master-head {
-  background: linear-gradient(155deg, rgba(22, 34, 54, 0.76) 0%, rgba(15, 25, 42, 0.72) 100%) !important;
-  border: 1px solid rgba(148, 197, 233, 0.18) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-}
-
-html[data-theme="dark"] .v53-master-head h2 {
-  color: #f8fafc !important;
-}
-/* Samakan ukuran & ketebalan judul Data Pegawai dengan Dasar Surat (.card-title) */
-.v53-master-head h2 {
-  font-size: 14.5px !important;
-  font-weight: 800 !important;
-}
-/* KUNCI HEADER ATAS (.topbar) AGAR TIDAK IKUT NAIK SAAT SCROLL */
-.topbar {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  margin: 0 !important;
-  z-index: 950 !important;
-  padding-top: calc(8px + env(safe-area-inset-top)) !important;
-  padding-bottom: 8px !important;
-}
-
-/* Sesuaikan jarak agar pas & rapat tanpa celah berlebih sebelum di-scroll */
-body {
-  padding-top: calc(70px + env(safe-area-inset-top)) !important;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding-top: calc(66px + env(safe-area-inset-top)) !important;
-  }
-}
-
-/* Hilangkan margin atas tambahan pada kontainer utama agar jaraknya seragam */
-.dashboard-container,
-.pegawai-page-container,
-.workspace-grid {
-  margin-top: 0 !important;
-}
-body {
-  padding-top: calc(70px + env(safe-area-inset-top)) !important;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding-top: calc(74px + env(safe-area-inset-top)) !important;
-  }
-}
-/* SAMAKAN BATAS BAWAH SCROLL DI SEMUA MENU (SPT, RILL, LHP, PEGAWAI) */
-body {
-  padding-bottom: calc(82px + env(safe-area-inset-bottom)) !important;
-}
-
-#workspacePegawai {
-  padding-bottom: 12px !important;
-  margin-bottom: 0 !important;
-}
-
-#workspacePegawai .pegawai-page-container,
-#workspacePegawai .pegawai-list,
-#workspacePegawai .v53-list-wrap,
-#workspacePegawai .card,
-#workspacePegawai > *:last-child {
-  padding-bottom: 0 !important;
-  margin-bottom: 0 !important;
-}
-
-/* RAPATKAN KHUSUS TAB PEGAWAI AGAR SAMA PERSIS DENGAN SPT */
-#workspacePegawai {
-  padding-bottom: 0 !important;
-  margin-bottom: -12px !important; /* Tarik celah kosong di bawah Ida Auliana */
-}
-/* SERAGAMKAN HEADER POPUP TAMBAH PEGAWAI BARU DI MODE GELAP */
-html[data-theme="dark"] .v53-form-card header,
-html[data-theme="dark"] .v53-form-card .card-header {
-  background: transparent !important;
-  background-color: transparent !important;
-  background-image: none !important;
-  border-bottom: 1px solid rgba(148, 197, 233, 0.18) !important;
-  box-shadow: none !important;
-}
-
-/* SAMAKAN UKURAN JUDUL TAMBAH PEGAWAI BARU */
-.v53-form-card header h2,
-.v53-form-card header h3,
-.v53-form-card header .card-title {
-  font-size: 14.5px !important;
-  font-weight: 800 !important;
-  line-height: 1.2 !important;
-}
-
-html[data-theme="dark"] .v53-form-card header h2,
-html[data-theme="dark"] .v53-form-card header h3,
-html[data-theme="dark"] .v53-form-card header .card-title {
-  color: #f8fafc !important;
-}
-/* PERBESAR & LEGAKAN ISI FORM TAMBAH PEGAWAI BARU */
-.v53-form-card {
-  padding: 16px 18px !important;
-  max-height: 92vh !important;
-  overflow-y: auto !important;
-}
-
-.v53-form-grid {
-  gap: 10px 10px !important;
-}
-
-.v53-form-grid label {
-  padding: 10px 12px !important;
-  font-size: 12.5px !important;
-  line-height: 1.35 !important;
-  gap: 6px !important;
-  border-radius: 12px !important;
-}
-
-.v53-form-grid input,
-.v53-form-grid select {
-  font-size: 14px !important;
-  padding: 9px 10px !important;
-  min-height: 40px !important;
-  border-radius: 10px !important;
-}
- /* CUSTOM DROPDOWN SERAGAM DARK GLASS */
-.v53-form-grid select {
-  display: none !important; /* Sembunyikan select bawaan Android */
-}
-
-.cs-wrap {
-  position: relative;
-  width: 100%;
-}
-
-.cs-trigger {
-  width: 100%;
-  min-height: 40px;
-  padding: 9px 32px 9px 10px;
-  font-size: 14px;
-  text-align: left;
-  border-radius: 10px;
-  border: 1px solid rgba(148, 197, 233, 0.25);
-  background: rgba(15, 28, 46, 0.85);
-  color: #f8fafc;
-  cursor: pointer;
-  position: relative;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.cs-trigger::after {
-  content: "▾";
-  position: absolute;
-  right: 12px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: #94a3b8;
-  font-size: 12px;
-  pointer-events: none;
-}
-
-.cs-menu {
-  display: none;
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 4px);
-  z-index: 9999;
-  max-height: 220px;
-  overflow-y: auto;
-  border-radius: 12px;
-  border: 1px solid rgba(148, 197, 233, 0.28);
-  background: #0d1829;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
-  padding: 4px;
-}
-
-.cs-wrap.open .cs-menu {
-  display: block;
-}
-
-.cs-item {
-  padding: 10px 12px;
-  font-size: 13.5px;
-  color: #e2e8f0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.cs-item:hover,
-.cs-item.active {
-  background: rgba(14, 165, 233, 0.22);
-  color: #38bdf8;
-  font-weight: 600;
-}
-
-/* Penyesuaian Mode Terang */
-html:not([data-theme="dark"]) .cs-trigger {
-  background: #f8fafc;
-  color: #0f172a;
-  border-color: #cbd5e1;
-}
-html:not([data-theme="dark"]) .cs-menu {
-  background: #ffffff;
-  border-color: #cbd5e1;
-  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
-}
-html:not([data-theme="dark"]) .cs-item {
-  color: #0f172a;
-}
-html:not([data-theme="dark"]) .cs-item.active {
-  background: #e0f2fe;
-  color: #0284c7;
-}
-/* PAKSA DROPDOWN JABATAN TAMBAHAN TERBUKA KE ATAS AGAR TIDAK TERPOTONG */
-.v53-form-grid label:last-of-type .cs-menu,
-.v53-form-grid > div:last-child .cs-menu {
-  top: auto !important;
-  bottom: calc(100% + 4px) !important;
-  max-height: 160px !important;
-}
-
-/* PASTIKAN MENU DROPDOWN TIDAK TERPOTONG OLEH KARTU FORM */
-.v53-form-card,
-.v53-form-grid,
-.v53-form-grid label {
-  overflow: visible !important;
-}
-/* ATUR BATAS ATAS SCROLL DI TAB LHP & SERAGAMKAN SEMUA MENU */
-#workspaceLhp,
-#workspaceRill,
-#workspaceSpt,
-#workspaceLhp {
-  padding-bottom: 0 !important;
-  margin-bottom: -24px !important;
-}
-
-/* Pastikan tirai gradien atas cukup tinggi menahan teks yang naik saat scroll */
-body::before {
-  height: calc(86px + env(safe-area-inset-top)) !important;
-}
-/* SERAGAMKAN JARAK ATAS KARTU PERTAMA DI PEGAWAI, SPT, RILL, & LHP */
-body {
-  padding-top: calc(92px + env(safe-area-inset-top)) !important;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding-top: calc(92px + env(safe-area-inset-top)) !important;
-  }
-}
-
-#workspacePegawai,
-#workspaceSpt,
-#workspaceRill,
-#workspaceLhp {
-  padding-top: 8px !important;
-  margin-top: 0 !important;
-}
-
-/* Pastikan tirai gradien atas tetap rapi mengikuti tinggi header */
-body::before {
-  height: calc(88px + env(safe-area-inset-top)) !important;
-}
-	  
-/* PAS 1 LAYAR HP & KUNCI AGAR TAB LHP TIDAK BISA DI-SCROLL */
-#workspaceLhp {
-  height: calc(100dvh - 168px) !important; /* 168px = tinggi header atas + nav bawah */
-  overflow: hidden !important;
-  padding: 6px 0 0 0 !important;
-  margin: 0 !important;
-  flex-direction: column !important;
-}
-#workspaceLhp:not(.workspace-hidden) {
-  display: flex !important;
-}
-
-#workspaceLhp .card,
-#workspaceLhp .form-card {
-  padding: 10px 12px !important;
-  margin-bottom: 8px !important;
-}
-
-#workspaceLhp textarea {
-  min-height: 46px !important;
-  height: 46px !important;
-  padding: 6px 10px !important;
-  font-size: 12.5px !important;
-  line-height: 1.3 !important;
-}
-
-#workspaceLhp label {
-  margin: 5px 0 2px 0 !important;
-  font-size: 12px !important;
-}
-/* TAMPILAN LOGIN SERAGAM DARK GLASS & MODE TERANG */
-
-/* --- MODE GELAP --- */
-html[data-theme="dark"] #loginScreen,
-html[data-theme="dark"] #loginOverlay,
-html[data-theme="dark"] .login-wrapper,
-html[data-theme="dark"] .login-screen {
-  background: radial-gradient(circle at top, #0f2544 0%, #07111f 100%) !important;
-}
-
-html[data-theme="dark"] .login-card,
-html[data-theme="dark"] .login-box,
-html[data-theme="dark"] .auth-card {
-  background: rgba(13, 24, 41, 0.88) !important;
-  border: 1px solid rgba(148, 197, 233, 0.25) !important;
-  border-radius: 20px !important;
-  color: #f8fafc !important;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
-  backdrop-filter: blur(12px) !important;
-}
-
-html[data-theme="dark"] .login-card h1,
-html[data-theme="dark"] .login-card h2,
-html[data-theme="dark"] .login-card label,
-html[data-theme="dark"] .login-box h1,
-html[data-theme="dark"] .login-box label {
-  color: #f8fafc !important;
-}
-
-html[data-theme="dark"] .login-card input,
-html[data-theme="dark"] .login-box input {
-  background: rgba(15, 28, 46, 0.9) !important;
-  border: 1px solid rgba(148, 197, 233, 0.28) !important;
-  color: #f8fafc !important;
-  border-radius: 10px !important;
-}
-
-html[data-theme="dark"] .login-card input::placeholder,
-html[data-theme="dark"] .login-box input::placeholder {
-  color: #94a3b8 !important;
-}
-
-/* --- MODE TERANG --- */
-html:not([data-theme="dark"]) #loginScreen,
-html:not([data-theme="dark"]) #loginOverlay,
-html:not([data-theme="dark"]) .login-wrapper,
-html:not([data-theme="dark"]) .login-screen {
-  background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%) !important;
-}
-
-html:not([data-theme="dark"]) .login-card,
-html:not([data-theme="dark"]) .login-box,
-html:not([data-theme="dark"]) .auth-card {
-  background: rgba(255, 255, 255, 0.94) !important;
-  border: 1px solid #cbd5e1 !important;
-  border-radius: 20px !important;
-  color: #0f172a !important;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
-}
-
-html:not([data-theme="dark"]) .login-card input,
-html:not([data-theme="dark"]) .login-box input {
-  background: #f8fafc !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-  border-radius: 10px !important;
-}
-
-/* --- TOMBOL LOGIN (SAMA DI KEDUA MODE) --- */
-.login-card button[type="submit"],
-.login-box button[type="submit"],
-.login-card .btn-login,
-.login-box .btn-login {
-  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%) !important;
-  color: #ffffff !important;
-  border: none !important;
-  border-radius: 12px !important;
-  font-weight: 700 !important;
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35) !important;
-}
-/* TERAPKAN TEMA GELAP & TERANG KHUSUS #loginSuperAdmin */
-
-/* --- MODE GELAP --- */
-html[data-theme="dark"] #loginSuperAdmin {
-  background: radial-gradient(circle at top, #0f2544 0%, #07111f 100%) !important;
-}
-
-html[data-theme="dark"] #loginSuperAdmin > div {
-  background: rgba(13, 24, 41, 0.90) !important;
-  border: 1px solid rgba(148, 197, 233, 0.25) !important;
-  color: #f8fafc !important;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55) !important;
-  backdrop-filter: blur(12px) !important;
-}
-
-/* Kotak Logo Kumbang di Mode Gelap */
-html[data-theme="dark"] #loginSuperAdmin > div > div:first-child {
-  background: rgba(15, 28, 46, 0.95) !important;
-  border: 1px solid rgba(148, 197, 233, 0.25) !important;
-}
-
-html[data-theme="dark"] #loginSuperAdmin h1,
-html[data-theme="dark"] #loginSuperAdmin h2,
-html[data-theme="dark"] #loginSuperAdmin h3,
-html[data-theme="dark"] #loginSuperAdmin p,
-html[data-theme="dark"] #loginSuperAdmin label {
-  color: #f8fafc !important;
-}
-
-html[data-theme="dark"] #loginSuperAdmin input {
-  background: rgba(15, 28, 46, 0.92) !important;
-  border: 1px solid rgba(148, 197, 233, 0.28) !important;
-  color: #f8fafc !important;
-}
-
-html[data-theme="dark"] #loginSuperAdmin input::placeholder {
-  color: #94a3b8 !important;
-}
-
-/* --- MODE TERANG --- */
-html:not([data-theme="dark"]) #loginSuperAdmin {
-  background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%) !important;
-}
-
-html:not([data-theme="dark"]) #loginSuperAdmin > div {
-  background: rgba(255, 255, 255, 0.94) !important;
-  border: 1px solid #cbd5e1 !important;
-  color: #0f172a !important;
-  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.1) !important;
-}
-/* AMAN: TIDAK PERNAH BOCOR KE HOME, PEGAWAI, SPT, ATAU RILL */
-@media (max-width: 600px) {
-  #workspaceLhp .card,
-  #workspaceLhp .form-card {
-    padding: 10px 12px !important;
-    margin-bottom: 8px !important;
-  }
-
-  #workspaceLhp textarea {
-    min-height: 48px !important;
-    height: 48px !important;
-    padding: 6px 10px !important;
-    font-size: 12.5px !important;
-    line-height: 1.3 !important;
-  }
-
-  #workspaceLhp label {
-    margin: 4px 0 2px 0 !important;
-    font-size: 12px !important;
-  }
-}	
-
-
-/* V15 — Baseline jarak bawah seragam mengikuti SPT: 34px dari konten terakhir ke navigasi. */
-:root {
-  --onitu-bottom-nav-gap: 34px;
-  --onitu-bottom-nav-clearance: 112px;
-}
-
-@media (max-width: 600px) {
-  body {
-    padding-bottom: calc(var(--onitu-bottom-nav-clearance) + env(safe-area-inset-bottom)) !important;
-  }
-
-  #workspaceDash,
-  #workspacePegawai,
-  #workspaceSpt,
-  #workspaceRill,
-  #workspaceLhp {
-    box-sizing: border-box !important;
-    padding-bottom: var(--onitu-bottom-nav-gap) !important;
-    margin-bottom: 0 !important;
-  }
-
-  /* Hilangkan aturan tinggi tetap LHP yang memotong isi dan tombol. */
-  #workspaceLhp {
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-    flex-direction: column !important;
-  }
-  #workspaceLhp:not(.workspace-hidden) {
-    display: flex !important;
-  }
-
-  #workspaceLhp > .col-stack {
-    height: auto !important;
-    min-height: 0 !important;
-    gap: 10px !important;
-  }
-
-  #workspaceLhp #rillLhpCard {
-    margin-bottom: 0 !important;
-  }
-
-  #workspaceLhp .lhp-textarea {
-    height: 54px !important;
-    min-height: 54px !important;
-  }
-}
-
-.workspace-hidden { display: none !important; }
-
-/* ONITU: pemilih tunggal Pelaksana SPD pada kartu RILL */
-#workspaceRill .rill-pelaksana-picker {
-  position: relative;
-  z-index: 30;
-}
-#workspaceRill .rill-pelaksana-picker > select#rillSelectPegawai {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  opacity: 0 !important;
-  pointer-events: none !important;
-}
-#workspaceRill .rill-pelaksana-trigger {
-  width: 100%;
-  min-height: 56px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid var(--glass-border, #b9cbd5);
-  border-radius: 16px;
-  background: var(--glass-input-bg, rgba(255,255,255,.82));
-  color: var(--text-primary, #172b3d);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-#workspaceRill .rill-pelaksana-trigger:focus-visible {
-  outline: 3px solid rgba(0,153,220,.25);
-  border-color: #079bd4;
-}
-#workspaceRill .rill-pelaksana-chevron {
-  flex: 0 0 auto;
-  font-size: 20px;
-}
-#workspaceRill .rill-pelaksana-popup {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  right: 0;
-  z-index: 1000;
-  max-height: min(52vh, 420px);
-  overflow-y: auto;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 22px;
-  background: #303033;
-  color: #f5f5f7;
-  box-shadow: 0 18px 42px rgba(0,0,0,.28);
-  overscroll-behavior: contain;
-}
-#workspaceRill .rill-pelaksana-popup[hidden] {
-  display: none !important;
-}
-#workspaceRill .rill-pelaksana-option {
-  width: 100%;
-  min-height: 66px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 18px;
-  border: 0;
-  border-bottom: 1px solid rgba(255,255,255,.13);
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-#workspaceRill .rill-pelaksana-option:last-child {
-  border-bottom: 0;
-}
-#workspaceRill .rill-pelaksana-option:focus-visible {
-  outline: 2px solid #65b5ff;
-  outline-offset: -3px;
-}
-#workspaceRill .rill-pelaksana-switch {
-  position: relative;
-  flex: 0 0 48px;
-  width: 48px;
-  height: 28px;
-  border-radius: 999px;
-  background: #77797d;
-  transition: background .18s ease;
-}
-#workspaceRill .rill-pelaksana-switch::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform .18s ease;
-  box-shadow: 0 1px 3px rgba(0,0,0,.22);
-}
-#workspaceRill .rill-pelaksana-option[aria-checked="true"] .rill-pelaksana-switch {
-  background: #168fe0;
-}
-#workspaceRill .rill-pelaksana-option[aria-checked="true"] .rill-pelaksana-switch::after {
-  transform: translateX(20px);
-}
-#workspaceRill .rill-pelaksana-name {
-  min-width: 0;
-  flex: 1;
-  overflow-wrap: anywhere;
-}
-@media (max-width: 600px) {
-  #workspaceRill .rill-pelaksana-option {
-    min-height: 62px;
-    padding: 12px 14px;
-  }
-}
-
-
-
-/* PERBAIKAN KHUSUS LHP — ruang isian dan jarak tombol ke navigasi
-   Hanya mengatur tiga kotak isian LHP pada layar HP.
-   Header, dua field otomatis, tombol, navigasi, dan fungsi lain tetap. */
-@media (max-width: 600px) {
-  #workspaceLhp #lhpHasil,
-  #workspaceLhp #lhpCapaian,
-  #workspaceLhp #lhpSaran {
-    height: 82px !important;
-    min-height: 82px !important;
-    max-height: 82px !important;
-    resize: none !important;
-    box-sizing: border-box !important;
-  }
-}
-
-/* PERBAIKAN KHUSUS TAB LHP:
-   Kunci scroll halaman hanya ketika menu LHP aktif.
-   Tab lain tetap menggunakan perilaku scroll sebelumnya. */
-@media (max-width: 600px) {
-  html:has(#workspaceLhp:not(.workspace-hidden)),
-  body:has(#workspaceLhp:not(.workspace-hidden)) {
-    overflow: hidden !important;
-    overscroll-behavior: none !important;
-  }
-
-  body:has(#workspaceLhp:not(.workspace-hidden)) {
-    touch-action: pan-x !important;
-  }
-}
-	  
-
-
-    /* FINAL FIX: POSISI DAN AREA SCROLL POPUP PEGAWAI DI HP */
-    @media (max-width: 600px) {
-      #modalPilihPegawai.calendar-popover {
-        align-items: center !important;
-        justify-content: center !important;
-        padding: 12px !important;
-      }
-
-      #modalPilihPegawai.calendar-popover .modal-box {
-        position: fixed !important;
-        top: 50% !important;
-        left: 50% !important;
-        right: auto !important;
-        bottom: auto !important;
-        transform: translate(-50%, -50%) !important;
-        width: calc(100vw - 24px) !important;
-        max-width: 468px !important;
-        height: auto !important;
-        max-height: 84dvh !important;
-        display: flex !important;
-        flex-direction: column !important;
-        overflow: hidden !important;
-        box-sizing: border-box !important;
-      }
-
-      #modalPilihPegawai.calendar-popover .card-header {
-        flex: 0 0 auto !important;
-      }
-
-      #modalPilihPegawai.calendar-popover .modal-list {
-        flex: 1 1 auto !important;
-        min-height: 0 !important;
-        max-height: none !important;
-        overflow-y: auto !important;
-        overscroll-behavior: contain !important;
-        -webkit-overflow-scrolling: touch !important;
-      }
-
-      #modalPilihPegawai.calendar-popover .modal-box > div:last-child {
-        flex: 0 0 auto !important;
-        padding-bottom: 2px !important;
-      }
-    }
-
-
-/* === GAYA HOME BIO KONDI (BENTO SOFT GLASS) === */
-.biokondi-wrap {
-  padding: 6px 2px 100px;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
-  color: #0f172a;
-}
-body.dark-mode .biokondi-wrap,
-html.dark .biokondi-wrap {
-  color: #f8fafc;
-}
-.bk-card {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  border-radius: 22px;
-  padding: 16px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
-}
-body.dark-mode .bk-card,
-html.dark .bk-card {
-  background: rgba(30, 41, 59, 0.72);
-  border-color: rgba(255, 255, 255, 0.12);
-  color: #f8fafc;
-}
-.bk-grid-top {
-  display: grid;
-  grid-template-columns: 1.08fr 0.92fr;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-.bk-right-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-.bk-weather-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 245px;
-}
-.bk-loc { font-size: 11.5px; color: #475569; font-weight: 600; display: flex; align-items: center; gap: 4px; }
-.bk-temp { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.05; margin: 8px 0; color: inherit; }
-.bk-weather-icon { font-size: 62px; text-align: center; margin: 6px 0; filter: drop-shadow(0 8px 14px rgba(59, 130, 246, 0.25)); }
-.bk-weather-desc { font-size: 13px; font-weight: 700; color: inherit; }
-.bk-weather-meta { font-size: 11px; color: #64748b; margin-top: 3px; }
-.bk-mini-icon { width: 28px; height: 28px; border-radius: 50%; background: rgba(226, 232, 240, 0.8); color: #475569; display: flex; align-items: center; justify-content: center; font-size: 14px; margin-bottom: 8px; }
-.bk-clock-val { font-size: 28px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
-.bk-clock-zone { font-size: 12px; font-weight: 700; color: #475569; margin-top: 2px; }
-.bk-mini-foot { font-size: 11.5px; color: #64748b; margin-top: 8px; }
-.bk-wind-val { font-size: 15px; font-weight: 800; color: inherit; }
-.bk-alt-val { font-size: 12px; color: #475569; font-weight: 600; margin-top: 4px; }
-.bk-sun-title { font-size: 13px; font-weight: 700; color: inherit; display: flex; align-items: center; gap: 6px; }
-.bk-sun-arc { width: 100%; height: 62px; margin: 6px 0 2px; }
-.bk-sun-row { display: flex; justify-content: space-between; align-items: flex-end; font-size: 11px; color: #64748b; }
-.bk-sun-row b { display: block; font-size: 14px; color: inherit; margin-top: 2px; }
-.bk-sun-next { font-size: 11px; color: #64748b; margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(148, 163, 184, 0.25); }
-body.dark-mode .bk-loc, body.dark-mode .bk-clock-zone, body.dark-mode .bk-alt-val { color: #cbd5e1; }
-
-
-    /* DETAIL PERJALANAN APK: PERTAHANKAN 2 KOLOM PADA LAYAR HP */
-    .detail-perjalanan-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 9px 10px !important;
-      width: 100%;
-    }
-    .detail-perjalanan-grid > div {
-      min-width: 0;
-    }
-    .detail-perjalanan-grid .pejabat-picker-btn,
-    .detail-perjalanan-grid .glass-input {
-      width: 100%;
-      min-width: 0;
-      box-sizing: border-box;
-    }
-    .detail-perjalanan-grid input[type="date"] {
-      font-size: 13px !important;
-      padding-left: 7px !important;
-      padding-right: 5px !important;
-    }
-    .detail-perjalanan-grid #lamaPerjalanan {
-      font-size: 13px !important;
-      padding-left: 7px !important;
-      padding-right: 7px !important;
-    }
-	  
-	  /* Kunci scroll di halaman login */
-#loginSuperAdmin {
-  overflow: hidden !important;
-  height: 100dvh !important;
-}
-
-/* Naikkan hanya blok judul & form tanpa menggeser posisi logo */
-#loginSuperAdmin h1,
-#loginSuperAdmin h2,
-#loginSuperAdmin form,
-#loginSuperAdmin .login-form {
-  transform: translateY(-45px);
-}
-
-/* REVISI POPUP PENANDATANGAN + PENYAMAAN UKURAN FIELD TANGGAL SPT */
-.detail-perjalanan-grid #tglDitetapkan,
-.detail-perjalanan-grid #btnPilihJenisSpt {
-  height: 58px !important;
-  min-height: 58px !important;
-  max-height: 58px !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
-  padding: 9px 12px !important;
-  border-radius: 11px !important;
-  font-size: 13px !important;
-  line-height: 1.25 !important;
-}
-.detail-perjalanan-grid #btnPilihJenisSpt {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.detail-perjalanan-grid #btnPilihJenisSpt #jenisSptTerpilihLabel {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-/* Popup penandatangan mengikuti tema terang */
-#modalPilihJenisSpt .modal-box,
-#modalPilihPejabat .modal-box {
-  background: linear-gradient(155deg, rgba(255,255,255,.97), rgba(235,245,253,.97)) !important;
-  color: #172638 !important;
-  border: 1px solid rgba(133,177,207,.58) !important;
-  box-shadow: 0 20px 48px rgba(15,42,68,.24) !important;
-}
-#modalPilihJenisSpt .card-title,
-#modalPilihPejabat .card-title {
-  color: #17324d !important;
-}
-#modalPilihJenisSpt .modal-emp-item,
-#modalPilihPejabat .modal-emp-item {
-  background: rgba(255,255,255,.82) !important;
-  color: #17324d !important;
-  border: 1px solid rgba(102,145,177,.32) !important;
-}
-
-/* Popup penandatangan mengikuti tema gelap ONITU */
-html[data-theme="dark"] #modalPilihJenisSpt .modal-box,
-html[data-theme="dark"] #modalPilihPejabat .modal-box,
-body.dark-mode #modalPilihJenisSpt .modal-box,
-body.dark-mode #modalPilihPejabat .modal-box,
-html.dark #modalPilihJenisSpt .modal-box,
-html.dark #modalPilihPejabat .modal-box {
-  background: linear-gradient(155deg, rgba(20,32,52,.98), rgba(10,20,37,.98)) !important;
-  color: #eef6ff !important;
-  border: 1px solid rgba(148,197,233,.28) !important;
-  box-shadow: 0 22px 55px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.06) !important;
-}
-html[data-theme="dark"] #modalPilihJenisSpt .card-title,
-html[data-theme="dark"] #modalPilihPejabat .card-title,
-body.dark-mode #modalPilihJenisSpt .card-title,
-body.dark-mode #modalPilihPejabat .card-title,
-html.dark #modalPilihJenisSpt .card-title,
-html.dark #modalPilihPejabat .card-title {
-  color: #f1f7ff !important;
-}
-html[data-theme="dark"] #modalPilihJenisSpt .btn-ghost,
-html[data-theme="dark"] #modalPilihPejabat .btn-ghost,
-body.dark-mode #modalPilihJenisSpt .btn-ghost,
-body.dark-mode #modalPilihPejabat .btn-ghost,
-html.dark #modalPilihJenisSpt .btn-ghost,
-html.dark #modalPilihPejabat .btn-ghost {
-  background: rgba(51,70,94,.9) !important;
-  color: #e7f1fc !important;
-  border-color: rgba(148,197,233,.24) !important;
-}
-html[data-theme="dark"] #modalPilihJenisSpt .modal-emp-item,
-html[data-theme="dark"] #modalPilihPejabat .modal-emp-item,
-body.dark-mode #modalPilihJenisSpt .modal-emp-item,
-body.dark-mode #modalPilihPejabat .modal-emp-item,
-html.dark #modalPilihJenisSpt .modal-emp-item,
-html.dark #modalPilihPejabat .modal-emp-item {
-  background: linear-gradient(145deg, rgba(28,44,68,.96), rgba(19,32,52,.96)) !important;
-  color: #edf6ff !important;
-  border: 1px solid rgba(148,197,233,.24) !important;
-}
-html[data-theme="dark"] #modalPilihJenisSpt .modal-emp-item strong,
-html[data-theme="dark"] #modalPilihPejabat .modal-emp-item strong,
-body.dark-mode #modalPilihJenisSpt .modal-emp-item strong,
-body.dark-mode #modalPilihPejabat .modal-emp-item strong,
-html.dark #modalPilihJenisSpt .modal-emp-item strong,
-html.dark #modalPilihPejabat .modal-emp-item strong {
-  color: #f3f8ff !important;
-}
-
-
-
-/* REVISI: TANGGAL SPT & PENANDATANGAN RINGKAS, SETARA FIELD LAIN */
-.detail-perjalanan-grid #tglDitetapkan,
-.detail-perjalanan-grid #btnPilihJenisSpt {
-  height: 42px !important;
-  min-height: 42px !important;
-  max-height: 42px !important;
-  box-sizing: border-box !important;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  border-radius: 11px !important;
-  font-size: 13px !important;
-  line-height: 1.2 !important;
-}
-
-.detail-perjalanan-grid #tglDitetapkan {
-  padding-left: 7px !important;
-  padding-right: 5px !important;
-}
-
-.detail-perjalanan-grid #btnPilihJenisSpt {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  gap: 6px !important;
-}
-
-/* === PERBAIKAN HEADER & JARAK ATAS KONTEN === */
-
-/* Kode Pertama: Rapikan jarak atas wadah konten */
-.workspace-grid,
-.dashboard-container {
-  padding-top: calc(76px + env(safe-area-inset-top)) !important;
-  margin-top: 0 !important;
-}
-
-/* Kode Kedua: Kunci posisi dan tinggi header */
-.topbar {
-  position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  right: 0 !important;
-  width: 100% !important;
-  padding-top: calc(8px + env(safe-area-inset-top)) !important;
-  padding-bottom: 8px !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  z-index: 950 !important;
-}
-
-/* === PERBAIKAN KOTAK DATA PEGAWAI (MEMBULAT & TEGAS) === */
-#workspacePegawai header.v53-master-head {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: space-between !important;
-  min-height: 60px !important;
-  padding: 10px 14px !important;
-  margin: 0 0 12px 0 !important;
-  border: 1px solid rgba(148, 163, 184, 0.55) !important;
-  border-radius: 16px !important;
-  background: rgba(255, 255, 255, 0.96) !important;
-  box-shadow: 0 8px 20px rgba(36, 74, 115, 0.08), inset 0 1px 0 #ffffff !important;
-  box-sizing: border-box !important;
-}
-/* === KOTAK DAFTAR PEGAWAI SERAGAM DI PC & HP === */
-#workspacePegawai .v53-master-list {
-  background: rgba(255, 255, 255, 0.96) !important;
-  border: 1px solid rgba(148, 163, 184, 0.55) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 8px 20px rgba(36, 74, 115, 0.08), inset 0 1px 0 #ffffff !important;
-  padding: 10px 12px !important;
-  margin: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-
-/* Pastikan setiap kartu kelompok di dalamnya tidak menempel ke tepi di HP */
-@media (max-width: 768px) {
-  #workspacePegawai {
-    padding-left: 12px !important;
-    padding-right: 12px !important;
-    box-sizing: border-box !important;
-  }
-
-  #workspacePegawai .v53-master-list {
-    border-radius: 16px !important;
-    border: 1px solid rgba(148, 163, 184, 0.55) !important;
-    overflow: hidden !important;
-  }
-
 </style>
 </head>
 <body>
 
   <!-- HALAMAN LOGIN SUPER ADMIN -->
-  <div id="loginSuperAdmin" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 18% 12%, #ffffff 0%, #f1f5f9 100%);">
-    <img class="login-logo" src="./onitu-kumbang.webp" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/uwato/onitu/main/onitu-kumbang.webp';" alt="Logo ONITU" />
+  <div id="loginSuperAdmin" style="position:fixed;inset:0;z-index:99999;background:radial-gradient(circle at 18% 12%, #ffffff 0%, #f1f5f9 100%);display:flex;align-items:center;justify-content:center;padding:20px;">
+    <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:18px;padding:32px 28px;width:100%;max-width:380px;box-shadow:0 12px 30px rgba(15,23,42,0.1);text-align:center;">
+      <div style="width:84px;height:84px;margin:0 auto 12px;border-radius:20px;background:#f8fafc;border:1px solid #e2e8f0;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,0.08);">
+        <img src="./onitu-kumbang.webp" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/uwato/onitu/main/onitu-kumbang.webp';" alt="Logo ONITU" style="width:72px;height:72px;object-fit:contain;" />
+      </div>
+      <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
+        <h2 style="color:#0f172a; font-size:1.25rem; line-height:1.2; margin:0;">Welcome, Onitu!</h2>
+        <p style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">🪓</p>
+        <strong style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Sign in to Pasaku</strong>
+      </div>
 
-    <div class="login-content">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:28px;text-align:center;">
-            <h2 style="color:#0f172a;font-size:1.75rem;font-weight:800;line-height:1.2;margin:0;">Welcome, Onitu!</h2>
-            <p style="display:flex;align-items:center;justify-content:center;gap:6px;margin:0;color:#475569;font-size:0.95rem;line-height:1.2;">
-                <span style="font-size:1.1rem;">🪓</span>
-                <strong>Sign in to Pasaku</strong>
-            </p>
-        </div>
+      <div style="text-align:left;margin-bottom:12px;">
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
+        <input type="text" id="loginSaUser" placeholder="Masukkan username..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;" />
+      </div>
 
-        <div style="text-align:left;margin-bottom:12px;">
-            <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
-            <input type="text" id="loginSaUser" placeholder="Masukkan username..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;box-sizing:border-box;" />
-        </div>
+      <div style="text-align:left;margin-bottom:16px;">
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Password</label>
+        <input type="password" id="loginSaPass" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')prosesLoginSuperAdmin()" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;" />
+      </div>
 
-        <div style="text-align:left;margin-bottom:16px;">
-            <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Password</label>
-            <input type="password" id="loginSaPass" placeholder="Masukkan password..." onkeydown="if(event.key==='Enter')prosesLoginSuperAdmin()" style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;box-sizing:border-box;" />
-        </div>
-
-        <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:700;font-size:0.95rem;cursor:pointer;">Login</button>
-        <div id="loginSaError" style="color:#dc2626;font-size:0.82rem;margin-top:12px;display:none;text-align:center;">Popado Salah Hae Itu.</div>
+      <button onclick="prosesLoginSuperAdmin()" style="width:100%;padding:11px;border:none;border-radius:10px;background:#0284c7;color:#ffffff;font-weight:700;font-size:0.95rem;cursor:pointer;">Login</button>
+      <div id="loginSaError" style="color:#dc2626;font-size:0.82rem;margin-top:12px;display:none;">Popado Salah Hae Itu.</div>
     </div>
-</div>
+  </div>
 
   <!-- TOP NAVIGATION -->
   <header class="topbar">
@@ -5291,12 +3994,11 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
       <span id="badgeKodeSpt" style="display:none;"></span>
     </div>
 
-    <div style="display:flex; flex-direction:row; align-items:center; gap:8px; flex-shrink:0;">
+    <div style="display:flex; flex-direction:column; align-items:flex-end; gap:5px;">
       <button type="button" id="onituNetStatus" onclick="cekKoneksiSupabase()"
-    title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
-    style="width:12px; height:12px; padding:0; border:none; border-radius:50%; background:#16a34a; display:inline-block; flex-shrink:0; cursor:pointer; font-size:0; overflow:hidden; box-shadow:0 0 0 3px rgba(22,163,74,0.2);">
-    </button>
-      <div class="onitu-header-actions" style="display:flex; flex-direction:row; align-items:center; gap:8px;">
+        title="Ketuk untuk menguji ulang koneksi Supabase ONITU-CLOUD"
+        style="display:inline-flex; align-items:center; gap:4px; font-size:8.5px; font-weight:700; margin-top:0; padding:2px 7px; border:none; border-radius:99px; background:rgba(245,158,11,0.18); color:#b45309; cursor:pointer; width:fit-content;">🟡 Mengecek DB...</button>
+      <div class="onitu-header-actions">
        <button type="button" class="theme-pill-switch" id="os27ThemeSwitch" onclick="toggleOs27Theme()" aria-label="Ganti Mode Terang / Gelap" title="Ganti Mode Light Glass / Dark Glass">
           <span class="theme-pill-knob" id="os27ThemeKnob">☀️</span>
         </button>
@@ -5305,99 +4007,70 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
     </div>
   </header>
       
-<style>
-  #workspaceDash .biokondi-wrap {
-    display: flex !important;
-    flex-direction: column !important;
-    height: calc(100dvh - 170px) !important; /* atur jarak ke bottom navbar */
-    gap: 12px !important;
-    overflow: hidden !important;
-  }
-  #workspaceDash .bk-grid-top {
-    flex: 1 1 auto !important; /* 3 kotak atas yang menyesuaikan/memanjang */
-  }
-  #workspaceDash .bk-weather-card {
-    height: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: space-between !important;
-  }
-  #workspaceDash .bk-right-stack {
-    display: flex !important;
-    flex-direction: column !important;
-    height: 100% !important;
-    gap: 12px !important;
-  }
-  #workspaceDash .bk-right-stack > .bk-card {
-    flex: 1 1 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-  }
-  #workspaceDash .biokondi-wrap > .bk-card {
-    flex: 0 0 auto !important; /* kartu Siklus Matahari tetap ukuran normal */
-    padding: 18px 20px !important;
-  }
+  <!-- MAIN 3-COLUMN WORKSPACE (MODUL SPT - TAMPIL AWAL) -->
   
-</style>
-
-<!-- DASHBOARD UTAMA (iOS 27 LIQUID GLASS - TAMPIL AWAL) -->
-<section class="dashboard-container" id="workspaceDash">
-  <div class="biokondi-wrap">
-    <!-- Bento Grid Utama -->
-    <div class="bk-grid-top">
-      <!-- Kolom Kiri: Cuaca Tirawuta -->
-      <div class="bk-card bk-weather-card">
-        <div>
-          <div class="bk-loc">📍 Tirawuta, Kolaka Timur</div>
-          <div class="bk-temp" id="bk-suhu">--°C</div>
-        </div>
-        <div class="bk-weather-icon" id="bk-cuaca-ikon">🌤️</div>
-        <div>
-          <div class="bk-weather-desc" id="bk-cuaca-ket">Memuat cuaca...</div>
-          <div class="bk-weather-meta" id="bk-cuaca-detail">Kelembapan --% • ---- hPa</div>
+  <!-- DASHBOARD UTAMA (iOS 27 LIQUID GLASS — TAMPIL AWAL) -->
+  <section class="dashboard-container" id="workspaceDash">
+    <div class="dash-stats-row">
+      <div class="glass-card dash-stat-card">
+        <div class="dash-stat-label">Total Pegawai</div>
+        <div class="dash-stat-val-row">
+          <span class="dash-stat-num" id="dashStatTotal">38</span>
+          <span class="stat-badge-asn">ASN</span>
         </div>
       </div>
-
-      <!-- Kolom Kanan: Jam WITA + Angin & Ketinggian -->
-      <div class="bk-right-stack">
-        <div class="bk-card">
-          <div class="bk-mini-icon">🕒</div>
-          <div class="bk-clock-val" id="bk-jam">--:--</div>
-          <div class="bk-clock-zone">WITA</div>
-          <div class="bk-mini-foot" id="bk-waktu-ket">Siang Hari</div>
+      <div class="glass-card dash-stat-card">
+        <div class="dash-stat-label">PNS</div>
+        <div class="dash-stat-val-row">
+          <span class="dash-stat-num" id="dashStatPns">16</span>
+          <span class="stat-badge-aktif">Aktif</span>
         </div>
-        <div class="bk-card">
-          <div class="bk-mini-icon">🧭</div>
-          <div class="bk-wind-val" id="bk-angin">-- km/j • --</div>
-          <div class="bk-alt-val" id="bk-ketinggian">▲ 142 MDPL</div>
-          <div class="bk-mini-foot" id="bk-angin-ket">Angin Sepoi / Stabil</div>
+      </div>
+      <div class="glass-card dash-stat-card">
+        <div class="dash-stat-label">PPPK Penuh Waktu</div>
+        <div class="dash-stat-val-row">
+          <span class="dash-stat-num" id="dashStatPppkPenuh">13</span>
+          <span class="stat-badge-aktif">Aktif</span>
+        </div>
+      </div>
+      <div class="glass-card dash-stat-card">
+        <div class="dash-stat-label">PPPK Paruh Waktu</div>
+        <div class="dash-stat-val-row">
+          <span class="dash-stat-num" id="dashStatPppkParuh">9</span>
+          <span class="stat-badge-warn">Aktif</span>
         </div>
       </div>
     </div>
 
-    <!-- Kartu Siklus Matahari -->
-    <div class="bk-card">
-      <div class="bk-sun-title">☀️ Siklus Matahari • Hari Ini</div>
-      <svg class="bk-sun-arc" viewBox="0 0 300 65" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#f59e0b"/>
-            <stop offset="50%" stop-color="#cbd5e1"/>
-            <stop offset="100%" stop-color="#3b82f6"/>
-          </linearGradient>
-        </defs>
-        <path d="M 18 55 Q 150 -5 282 55" fill="none" stroke="url(#sunGrad)" stroke-width="3" stroke-linecap="round"/>
-        <circle id="bk-sun-dot" cx="150" cy="25" r="6" fill="#ffffff" stroke="#3b82f6" stroke-width="3"/>
-      </svg>
-      <div class="bk-sun-row">
-        <div>🌅 Terbit <b id="bk-terbit">06:02</b></div>
-        <div style="text-align:right;">🌇 Terbenam <b id="bk-terbenam">18:09</b></div>
-      </div>
-      <div class="bk-sun-next" id="bk-terbit-besok">Hari berikutnya: Terbit 06:03 WITA</div>
+    <div class="dash-menu-grid">
+      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('SPT')">
+        <div class="dash-menu-top">
+          <span class="dash-menu-icon spt">📋</span>
+          <span class="dash-menu-arrow">→</span>
+        </div>
+        <div class="dash-menu-title">SPT / Surat Tugas</div>
+        <div class="dash-menu-desc">Susun dasar surat, pilih pegawai, atur tujuan &amp; tanggal, lalu unduh atau kirim PDF lewat WhatsApp.</div>
+      </button>
+
+      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('RILL')">
+        <div class="dash-menu-top">
+          <span class="dash-menu-icon rill">💳</span>
+          <span class="dash-menu-arrow">→</span>
+        </div>
+        <div class="dash-menu-title">RINCIAN (RILL / TBK / SPD)</div>
+        <div class="dash-menu-desc">Hitung 7 poin biaya riil, aturan 30% penginapan tanpa bukti hotel, serta cetak RILL, TBK, dan SPD.</div>
+      </button>
+
+      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('LHP')">
+        <div class="dash-menu-top">
+          <span class="dash-menu-icon lhp">📄</span>
+          <span class="dash-menu-arrow">→</span>
+        </div>
+        <div class="dash-menu-title">Laporan Hasil Perjalanan (LHP)</div>
+        <div class="dash-menu-desc">Isi hasil kegiatan, manfaat yang diperoleh, kesimpulan dan saran, lalu cetak dokumen LHP.</div>
+      </button>
     </div>
-  </div>
-</section>
+  </section>
 
   <main class="workspace-grid workspace-hidden" id="workspaceSpt">
 
@@ -5439,7 +4112,7 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
           <div class="card-header">
             <div class="card-title">🗓️ Detail Perjalanan</div>
           </div>
-          <div class="form-grid-2 detail-perjalanan-grid">
+          <div class="form-grid-2">
             <div>
               <label class="field-label">Tempat Tujuan</label>
               <button type="button" id="btnPilihTempatTujuan" class="pejabat-picker-btn" onclick="bukaModalTempatTujuan()">
@@ -5447,10 +4120,6 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
                 <span class="picker-chevron">▾</span>
               </button>
               <input type="hidden" id="tempatTujuan" value="Kota Kendari" />
-            </div>
-            <div>
-              <label class="field-label">Lama Perjalanan</label>
-              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
             </div>
             <div>
               <label class="field-label">Tanggal Berangkat</label>
@@ -5461,39 +4130,76 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
               <input type="date" id="tglKembali" class="glass-input" onchange="hitungLamaHari()" />
             </div>
             <div>
+              <label class="field-label">Lama Perjalanan</label>
+              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
+            </div>
+            <div>
+              <label class="field-label">Nomor Surat Tugas</label>
+              <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
+            </div>
+            <div>
               <label class="field-label">Tanggal SPT</label>
               <input type="date" id="tglDitetapkan" class="glass-input" />
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM TENGAH -->
+    <div class="col-stack">
+     
+      <!-- PENANDATANGANAN SPT -->
+      <div class="glass-card master-style-card card-bottom-sym">
+        <div>
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div class="card-title">Penandatanganan SPT</div>
+            <label class="ttd-switch" title="ON: TTE | OFF: TTB">
+              <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
+              <span class="ttd-slider"></span>
+            </label>
+          </div>
+
+          <div class="signer-tabs">
+            <button type="button" class="signer-tab" onclick="setJenisSpt('BAPPEDA', this)">
+              <strong>BAPPEDA</strong>
+              <span>Kepala Badan</span>
+            </button>
+            <button type="button" class="signer-tab" onclick="setJenisSpt('SEKDA', this)">
+              <strong>SEKDA</strong>
+              <span>Sekretaris Daerah</span>
+            </button>
+            <button type="button" class="signer-tab" onclick="setJenisSpt('BUPATI', this)">
+              <strong>BUPATI</strong>
+              <span>Kepala Daerah</span>
+            </button>
+          </div>
+
+          <div class="form-grid-2" style="margin-bottom:10px;">
             <div>
-              <label class="field-label">Penandatangan</label>
-              <button type="button" id="btnPilihJenisSpt" class="pejabat-picker-btn"
-                style="width:100%; min-height:58px; justify-content:space-between;"
-                onclick="bukaModalPilihJenisSpt()" aria-haspopup="dialog">
-                <span id="jenisSptTerpilihLabel">Pilih Penandatangan</span>
+              <label class="field-label">Pejabat Penandatangan</label>
+              <button type="button" id="btnPilihPejabat" class="pejabat-picker-btn" onclick="bukaModalPilihPejabat()" disabled>
+                <span id="pejabatTerpilihLabel" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Penandatangan</span>
                 <span class="picker-chevron">▾</span>
               </button>
+              <input type="hidden" id="selectPejabat" value="" onchange="syncNipPejabat()" />
             </div>
-            <div style="display:none;">
-              <label class="field-label">Nomor Surat Tugas</label>
-              <input type="text" id="nomorUrutSpt" class="glass-input" value="" />
+            <div>
+              <label class="field-label">NIP</label>
+              <input type="text" id="nipPejabat" class="glass-input" readonly />
             </div>
           </div>
 
-          <!-- Elemen internal dipertahankan untuk kompatibilitas data dan PDF -->
-          <div style="display:none;">
-            <div class="form-grid-2" id="wrapPejabatNip">
-              <div>
-                <button type="button" id="btnPilihPejabat" class="pejabat-picker-btn" onclick="bukaModalPilihPejabat()" disabled>
-                  <span id="pejabatTerpilihLabel">Penandatangan</span>
-                  <span class="picker-chevron">▾</span>
-                </button>
-                <input type="hidden" id="selectPejabat" value="" onchange="syncNipPejabat()" />
-              </div>
-              <div><input type="text" id="nipPejabat" class="glass-input" readonly /></div>
-            </div>
+          <!-- Disembunyikan agar fungsi setJenisTtd() di JS tidak error -->
+          <div style="display: none;">
+            <label class="field-label">Jenis Tanda Tangan</label>
             <div class="tte-grid">
-              <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">Tanda Tangan Elektronik</div>
-              <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">Tanda Tangan Basah</div>
+              <div class="tte-option active" id="optTte" onclick="setJenisTtd('TTE')">
+                Tanda Tangan Elektronik
+              </div>
+              <div class="tte-option" id="optBasah" onclick="setJenisTtd('BASAH')">
+                Tanda Tangan Basah
+              </div>
             </div>
           </div>
         </div>
@@ -5504,12 +4210,8 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
     <div class="col-stack">
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card master-style-card card-grow">
-        <div class="card-header" style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div class="card-header">
           <div class="card-title">💾 Unduh SPT</div>
-          <label class="ttd-switch" title="ON: TTE | OFF: TTB" style="margin-left:auto;">
-            <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
-            <span class="ttd-slider"></span>
-          </label>
         </div>
         <div style="display: none;">
   <label class="field-label">Margins</label>
@@ -5529,10 +4231,10 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7('download')">
-            Unduh
+            Download
           </button>
           <button type="button" id="btnShareWaSpt" class="btn-download-big" style="background:linear-gradient(135deg, #16a34a 0%, #22c55e 100%) !important;" onclick="unduhPdfSptPersisIndex7('wa')">
-            Kirim
+            Send via WhatsApp
           </button>
         </div>
       </div>
@@ -5550,24 +4252,20 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
           <div class="card-title">💸 Biaya</div>
         </div>
 
-        <section class="rill-pelaksanaan-section" aria-label="Pegawai">
+        <section class="rill-pelaksanaan-section" aria-label="Pelaksanaan Perjalanan">
           <div class="card-header rill-pelaksanaan-heading">
-            <div class="card-title">👥 Pegawai</div>
+            <div class="card-title">🧾 Pelaksanaan Perjalanan</div>
           </div>
 
-          <div id="rillPilihPelaksanaWrap" class="rill-pelaksana-picker" style="margin-bottom:8px; display:none;">
+          <div id="rillPilihPelaksanaWrap" style="margin-bottom:8px; display:none;">
             <label class="field-label">Pilih Pelaksana SPD (Dari Pegawai Ditugaskan / Master)</label>
-            <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()" aria-hidden="true" tabindex="-1"></select>
-            <button type="button" id="rillPelaksanaTrigger" class="rill-pelaksana-trigger" aria-haspopup="true" aria-expanded="false" onclick="toggleRillPelaksanaPopup()">
-              <span id="rillPelaksanaTerpilih">Pilih Pelaksana SPD</span>
-              <span class="rill-pelaksana-chevron" aria-hidden="true">▾</span>
-            </button>
-            <div id="rillPelaksanaPopup" class="rill-pelaksana-popup" role="group" aria-label="Pilih satu Pelaksana SPD" hidden></div>
+            <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()"></select>
           </div>
 
           <div class="form-grid-2" style="margin-bottom:0px;">
-            <div style="display:none !important;">
-              <input type="hidden" id="rillNama" readonly />
+            <div>
+              <label class="field-label">Pejabat Pelaksana</label>
+              <input type="text" id="rillNama" class="glass-input" readonly />
             </div>
             <div style="display:none;">
               <div>
@@ -5622,19 +4320,22 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
       </div>
     </div>
 
-      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
+      <div style="display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px;">
         <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px;" onclick="bukaDokumenHtml('rill.html')">
-          Unduh RILL
+          RILL
         </button>
         <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('tbk.html')">
-          Unduh TBK
+          TBK
+        </button>
+        <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="bukaDokumenHtml('spd.html')">
+          SPD
         </button>
         </div>
     </div>
 
   </main>
 <!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
-<main class="workspace-grid workspace-hidden" id="workspaceLhp">
+  <main class="workspace-grid workspace-hidden" id="workspaceLhp" style="grid-template-columns: 1fr; max-width: 720px;">
     <div class="col-stack">
       <!-- ISIAN LHP -->
       <div class="glass-card master-style-card" id="rillLhpCard">
@@ -5665,10 +4366,9 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
         </div>
       </div>
 
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-  <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="bukaDokumenHtml('spd.html')">Unduh SPD</button>
-  <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="bukaDokumenHtml('lhp.html')">Unduh LHP</button>
-</div>
+      <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="bukaDokumenHtml('lhp.html')">
+        Cetak
+      </button>
     </div>
   </main>
 	
@@ -5701,7 +4401,7 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
   <div class="modal-backdrop" id="modalPilihPegawai">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title">🧑‍💼 Pegawai yang Ditugaskan</div>
+        <div class="card-title">🧑‍💼    Pilih Pegawai yang Ditugaskan</div>
         <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">Tutup</button>
       </div>
       <div class="modal-list" id="modalPegawaiList"></div>
@@ -5711,35 +4411,11 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
     </div>
   </div>
 
-  <!-- MODAL PILIH JENIS PENANDATANGAN -->
-  <div class="modal-backdrop" id="modalPilihJenisSpt">
-    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="judulPilihJenisSpt">
-      <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title" id="judulPilihJenisSpt">Pilih Penandatangan SPT</div>
-        <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihJenisSpt')">Tutup</button>
-      </div>
-      <div class="modal-list">
-        <button type="button" class="modal-emp-item" onclick="pilihJenisSptDariPopup('BAPPEDA')">
-          <span><strong>BAPPEDA</strong></span>
-          <span class="picker-chevron">›</span>
-        </button>
-        <button type="button" class="modal-emp-item" onclick="pilihJenisSptDariPopup('SEKDA')">
-          <span><strong>SEKDA</strong></span>
-          <span class="picker-chevron">›</span>
-        </button>
-        <button type="button" class="modal-emp-item" onclick="pilihJenisSptDariPopup('BUPATI')">
-          <span><strong>BUPATI</strong></span>
-          <span class="picker-chevron">›</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- MODAL PILIH PEJABAT PENANDATANGAN -->
   <div class="modal-backdrop" id="modalPilihPejabat">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title">Pilih Penandatangan Bupati</div>
+        <div class="card-title">Pejabat</div>
         <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPejabat')">Tutup</button>
       </div>
       <div class="modal-list" id="modalPejabatList"></div>
@@ -5753,7 +4429,7 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
   <section class="dashboard-container workspace-hidden" id="workspacePegawai" style="padding-bottom: 90px;">
       <header class="v53-master-head" style="padding: 10px 14px;">
   <div style="display:flex; align-items:center; gap:8px;">
-    <div class="card-title">👩‍💼 Data Pegawai</div>
+    <h2 style="font-size: 16px; margin: 0;">👩‍💼 Data Pegawai</h2>
   </div>
   <div style="display:flex; align-items:center; gap:6px;">
     <button type="button" class="btn-primary" id="btnTambahPegawaiPopup" onclick="bukaFormMasterV53(-1)" style="font-size: 12px; padding: 6px 12px;">Tambah Pegawai</button>
@@ -5793,8 +4469,13 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
       </div>
 
       <div class="v53-master-list" id="v53MasterList"></div>
-      
+
+      <footer class="v53-master-footer">
+        <span style="font-size:11px; color:var(--text-muted); margin-right:auto;"></span>
+        <button type="button" class="btn-ghost" onclick="tutupMasterPegawaiV53()">Tutup</button>
+      </footer>
     </section>
+  </div>
 
   <div class="v53-form-overlay" id="v53FormOverlay" aria-hidden="true">
     <form class="v53-form-card" id="v53EmployeeForm">
@@ -5830,8 +4511,8 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
             <option value="IV.b">IV</option>
           </select>
         </label>
-        <label class="v53-wide">Jabatan Utama<input id="v53Jabatan" type="text" placeholder="Jabatan lengkap"></label>
-        <label class="v53-wide">Jabatan Tambahan
+        <label class="v53-wide">Jabatan Utama (Ditampilkan di SPT)<input id="v53Jabatan" type="text" placeholder="Jabatan lengkap"></label>
+        <label class="v53-wide">Jabatan Tambahan (Khusus Bendahara RILL — tidak tampil di SPT)
           <select id="v53JabatanTambahan">
             <option value="">Tidak Ada</option>
             <option value="Bendahara Pengeluaran">Bendahara Pengeluaran</option>
@@ -5839,6 +4520,7 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
         </label>
       </div>
       <footer>
+        <button type="button" class="btn-ghost" onclick="tutupFormMasterV53()">Batal</button>
         <button type="submit" class="btn-primary" id="v53SaveBtn">Simpan</button>
       </footer>
     </form>
@@ -5997,7 +4679,7 @@ function prosesLogoutOnitu() {
         items: kecamatanDalamDaerah
       },
       {
-        grup: "",
+        grup: "Luar Daerah Kab. Kolaka Timur",
         items: [
           "Kota Kendari", "Prov. Sultra", "Kota Bau-Bau", "Raha", "Konawe",
           "Bombana", "Wakatobi", "Buton", "Buton Utara", "Konawe Selatan",
@@ -6025,7 +4707,7 @@ function prosesLogoutOnitu() {
 
     let selectedIds = [];
     let dasarSuratList = [
-      "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kab. Kolaka Timur Tahun Anggaran 2026.",
+      "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kabupaten Kolaka Timur Tahun Anggaran 2026.",
       ""
     ];
     let jenisSpt = "";
@@ -6041,9 +4723,9 @@ function prosesLogoutOnitu() {
         { label: "Sekretaris Daerah", namaTte: "RISMANTO RUNDA", namaBasah: "Rismanto Runda, S.Sos., M.M.", nip: "19800708 201001 1 016", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Daerah," }
       ],
       BUPATI: [
-        { label: "Bupati Kolaka Timur", namaTte: "ABDUL AZIS-NON AKTIF", namaBasah: "Abdul Azis Non-Aktif", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
-        { label: "Wakil Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" },
-        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" }
+        { label: "Bupati Kolaka Timur", namaTte: "ABDUL AZIS", namaBasah: "Abdul Azis", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
+        { label: "Plt. Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" },
+        { label: "Wakil Bupati Kolaka Timur", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" }
       ]
     };
 
@@ -6157,7 +4839,6 @@ function prosesLogoutOnitu() {
 
       document.getElementById("selectedCountText").textContent = `${terpilih.length} Pegawai Dipilih`;
       if (typeof renderRillDropdowns === "function") renderRillDropdowns();
-      localStorage.setItem("onitu_selected_ids_v1", JSON.stringify(selectedIds));
     }
 
     function togglePilihPegawai(id) {
@@ -6346,64 +5027,50 @@ Object.keys(grouped).forEach(namaKelompok => {
       tutupModalTempatTujuan();
     }
 
-    function bukaModalPilihJenisSpt() {
-      const modal = document.getElementById("modalPilihJenisSpt");
-      if (modal) modal.classList.add("open");
-    }
-
-    function pilihJenisSptDariPopup(jenis) {
+    function setJenisSpt(jenis, btn) {
       jenisSpt = jenis;
-      const label = document.getElementById("jenisSptTerpilihLabel");
-      const labelJenis = {
-        BAPPEDA: "BAPPEDA",
-        SEKDA: "SEKDA",
-        BUPATI: "BUPATI"
-      };
-      if (label) label.textContent = labelJenis[jenis] || "Pilih Penandatangan";
+      document.querySelectorAll(".signer-tab").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active");
+
       const inputIdx = document.getElementById("selectPejabat");
-      if (inputIdx) inputIdx.value = "0";
-      syncNipPejabat();
-      tutupModal("modalPilihJenisSpt");
+      const btnPicker = document.getElementById("btnPilihPejabat");
+      const isBupati = (jenis === "BUPATI");
 
-      if (jenis === "BUPATI") {
-        requestAnimationFrame(() => bukaModalPilihPejabat());
-      } else {
-        const wrap = document.getElementById("wrapPejabatNip");
-        if (wrap) wrap.style.display = "none";
+      if (btnPicker) {
+        btnPicker.disabled = !isBupati;
+        btnPicker.classList.toggle("pejabat-terkunci", !isBupati);
+        btnPicker.setAttribute("aria-disabled", String(!isBupati));
+        btnPicker.tabIndex = isBupati ? 0 : -1;
       }
-    }
 
-    function setJenisSpt(jenis) {
-      // Kompatibilitas jika fungsi lama masih dipanggil dari bagian lain.
-      pilihJenisSptDariPopup(jenis);
+      inputIdx.value = "0";
+      syncNipPejabat();
     }
 
     function samakanUkuranDanPosisiPejabatPopup(box) {
-  if (!box) return;
-  const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  const margin = 16;
+      const anchor = document.getElementById("btnPilihPejabat") || document.getElementById("pejabatTerpilihLabel");
+      if (!box || !anchor) return;
+      const rect = anchor.getBoundingClientRect();
+      const margin = 8;
+      const baseW = Math.max(150, Math.round(rect.width));
+      const baseH = Math.max(28, Math.round(rect.height));
 
-  // Lebar proporsional di HP maupun PC
-  const targetW = Math.min(vw - margin * 2, 420);
-  box.style.width = `${targetW}px`;
-  box.style.maxWidth = `${targetW}px`;
-  box.style.height = "auto";
-  box.style.maxHeight = `${vh - margin * 2}px`;
-  box.style.margin = "0";
+      box.style.width = `${baseW}px`;
+      box.style.maxWidth = `${baseW}px`;
+      box.style.height = "auto";
+      box.style.minHeight = `${baseH}px`;
+      box.style.maxHeight = `${Math.max(baseH, rect.top - margin - 6)}px`;
 
-  // Matikan transform agar tidak bentrok dengan CSS bawaan
-  box.style.position = "fixed";
-  box.style.transform = "none";
+      let left = rect.left;
+      if (left + baseW > window.innerWidth - margin) left = window.innerWidth - baseW - margin;
+      if (left < margin) left = margin;
 
-  // Hitung titik tengah dalam satuan piksel (px)
-  const rect = box.getBoundingClientRect();
-  const leftPx = Math.max(margin, Math.round((vw - rect.width) / 2));
-  const topPx = Math.max(margin, Math.round((vh - rect.height) / 2));
+      const actualH = Math.max(baseH, Math.round(box.getBoundingClientRect().height));
+      const top = Math.max(margin, rect.top - actualH - 6);
 
-  box.style.left = `${leftPx}px`;
-  box.style.top = `${topPx}px`;
-}
+      box.style.left = `${Math.round(left)}px`;
+      box.style.top = `${Math.round(top)}px`;
+    }
 
     function bukaModalPilihPejabat() {
       if (jenisSpt !== "BUPATI") return;
@@ -6461,12 +5128,7 @@ Object.keys(grouped).forEach(namaKelompok => {
       if (labelEl) {
         labelEl.textContent = pejabat ? pejabat.label : "-- Pilih Penandatangan SPT --";
       }
-      const jenisLabel = document.getElementById("jenisSptTerpilihLabel");
-      if (jenisLabel && jenisSpt) {
-        jenisLabel.textContent = jenisSpt;
-      }
-      const nipEl = document.getElementById("nipPejabat");
-      if (nipEl) nipEl.value = pejabat ? pejabat.nip : "";
+      document.getElementById("nipPejabat").value = pejabat ? pejabat.nip : "";
     }
 
     function setJenisTtd(mode) {
@@ -7066,55 +5728,22 @@ Object.keys(grouped).forEach(namaKelompok => {
       const tgl2 = formatTanggalIndo(valTgl2);
       const lama = document.getElementById("lamaPerjalanan").value.toLowerCase();
 
-     const rentangTanggalText = (valTgl1 === valTgl2)
-    ? `pada ${tgl1}`
-    : `pada ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
-     const kalimatUntuk = maksud
-    ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan dilaksanakan di ${tujuan} ${rentangTanggalText} ${lama}.`
-    : `Melaksanakan perjalanan dinas ke ${tujuan} ${rentangTanggalText} ${lama}.`;
+      const rentangTanggalText = (valTgl1 === valTgl2)
+        ? `pada tanggal ${tgl1}`
+        : `pada tanggal ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
+      const kalimatUntuk = maksud
+        ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan tersebut dilaksanakan di ${tujuan} ${rentangTanggalText}, ${lama}.`
+        : `Melaksanakan perjalanan dinas ke ${tujuan} ${rentangTanggalText}, ${lama}.`;
 
       doc.text("Untuk", colLabelX, y);
       doc.text(":", colColonX, y);
-      const lebarUntuk = rightM - colNumX;
-            const teksUntukBersih = String(kalimatUntuk || "").replace(/\s+/g, " ").trim();
-            const barisUntuk = doc.splitTextToSize(teksUntukBersih, lebarUntuk);
+      y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
 
-            barisUntuk.forEach((baris, idx) => {
-                if (y > pageBottom) {
-                    doc.addPage();
-                    y = 20;
-                }
-                const kata = baris.trim().split(" ");
-                if (idx < barisUntuk.length - 1 && kata.length > 1) {
-                    const totalLebarKata = kata.reduce((total, item) => total + doc.getTextWidth(item), 0);
-                    const sisaLebar = lebarUntuk - totalLebarKata;
-                    const jarakKata = sisaLebar / (kata.length - 1);
-                    if (sisaLebar > 0 && jarakKata < 15) {
-                        let posisiX = colNumX;
-                        kata.forEach((item, i) => {
-                            doc.text(item, posisiX, y);
-                            posisiX += doc.getTextWidth(item);
-                            if (i < kata.length - 1) {
-                                posisiX += jarakKata;
-                            }
-                        });
-                    } else {
-                        doc.text(baris.trim(), colNumX, y);
-                    }
-                } else {
-                    doc.text(baris.trim(), colNumX, y);
-                }
-                y += lineH;
-            });
-
-            y += 4 + (lineH * 1);
-
-const butuhPangkatNip = (isBasah && jenisSpt !== "BUPATI") ? (ROW_STD * 2) : 0;
-const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + butuhPangkatNip;
-if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
-  doc.addPage();
-  y = 22;
-}
+      const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + (ROW_STD * 3);
+      if (y + tinggiBlokTtd > (isF4 ? 315 : 282)) {
+        doc.addPage();
+        y = 22;
+      }
 
       const signX = 114;
       const signColonX = 145;
@@ -7156,47 +5785,37 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       }
 
       const namaBulanSingkat = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
-            const formatTglNamaFile = (tgl1, tgl2) => {
-              if (!tgl1) return "";
-              const [y1, m1, d1] = tgl1.split("-").map(Number);
-              const thn1 = String(y1).slice(-2);
-              if (!tgl2 || tgl1 === tgl2) {
-                return `${d1} ${namaBulanSingkat[m1 - 1]} ${thn1}`;
-              }
-              const [y2, m2, d2] = tgl2.split("-").map(Number);
-              const thn2 = String(y2).slice(-2);
-              if (y1 === y2 && m1 === m2) {
-                return `${d1}-${d2} ${namaBulanSingkat[m1 - 1]} ${thn1}`;
-              }
-              if (y1 === y2) {
-                return `${d1} ${namaBulanSingkat[m1 - 1]}-${d2} ${namaBulanSingkat[m2 - 1]} ${thn1}`;
-              }
-              return `${d1} ${namaBulanSingkat[m1 - 1]} ${thn1}-${d2} ${namaBulanSingkat[m2 - 1]} ${thn2}`;
-            };
+const formatTglNamaFile = (tgl1, tgl2) => {
+  if (!tgl1) return "";
+  const [y1, m1, d1] = tgl1.split("-").map(Number);
+  if (!tgl2 || tgl1 === tgl2) {
+    return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}`;
+  }
+  const [y2, m2, d2] = tgl2.split("-").map(Number);
+  if (y1 === y2 && m1 === m2) {
+    return `${d1}-${d2} ${namaBulanSingkat[m1 - 1]} ${y1}`;
+  }
+  if (y1 === y2) {
+    return `${d1} ${namaBulanSingkat[m1 - 1]}-${d2} ${namaBulanSingkat[m2 - 1]} ${y1}`;
+  }
+  return `${d1} ${namaBulanSingkat[m1 - 1]} ${y1}-${d2} ${namaBulanSingkat[m2 - 1]} ${y2}`;
+};
 
-            const tujuanNamaFile = (tujuan || "Tanpa Tujuan")
-              .trim()
-              .replace(/^(Kota|Kab\.|Kabupaten)\s+/i, "")
-              .replace(/[\\/:*?"<>|]/g, "")
-              .replace(/(\.pdf)+$/i, "")
-              .replace(/\s+/g, " ")
-              .toLowerCase()
-              .replace(/\b\w/g, c => c.toUpperCase());
+const tujuanNamaFile = (tujuan || "Tanpa Tujuan")
+  .trim()
+  .replace(/^(Kota|Kab\.|Kabupaten)\s+/i, "")
+  .replace(/[\\/:*?"<>|]/g, "")
+  .replace(/(\.pdf)+$/i, "")
+  .replace(/\s+/g, " ")
+  .toLowerCase()
+  .replace(/\b\w/g, c => c.toUpperCase());
 
-            const tipePenandatangan = String(jenisSpt || "").toUpperCase();
-            let labelPenandatangan = "Bappeda";
-            if (tipePenandatangan.includes("BUPATI")) {
-              labelPenandatangan = "Bupati";
-            } else if (tipePenandatangan.includes("SEKDA")) {
-              labelPenandatangan = "Sekda";
-            }
+const tglNamaFile = formatTglNamaFile(
+  document.getElementById("tglBerangkat")?.value,
+  document.getElementById("tglKembali")?.value
+);
 
-            const tglNamaFile = formatTglNamaFile(
-              document.getElementById("tglBerangkat")?.value,
-              document.getElementById("tglKembali")?.value
-            );
-
-            const namaFilePdf = `SPT ${labelPenandatangan} ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
+const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
       const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
 
       const btnUnduh = document.getElementById("btnDownloadSpt");
@@ -7338,49 +5957,33 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
     }
 
     async function kirimSptKeWhatsApp(pdfBlob, namaFile) {
-        const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
-        const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
+      const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
+      const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
+      let file;
+      try {
+        file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
+      } catch (e) {
+        file = null;
+      }
 
-        // 0. Khusus APK Android: langsung kirim sebagai file PDF lewat AndroidBridge
-        if (window.AndroidBridge && typeof window.AndroidBridge.shareBase64File === "function") {
-            return new Promise((resolve) => {
-                const reader = new FileReader();
-                reader.onloadend = function () {
-                    window.AndroidBridge.shareBase64File(reader.result, namaFileBersih, "application/pdf");
-                    resolve(true);
-                };
-                reader.onerror = function () {
-                    resolve(false);
-                };
-                reader.readAsDataURL(pdfBlob);
-            });
-        }
-
-        let file;
+      // 1. Untuk HP/APK yang mendukung Web Share API untuk file
+      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
         try {
-            file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
-        } catch (e) {
-            file = null;
+          await navigator.share({
+            title: namaFileBersih.replace(/\.pdf$/i, ""),
+            text: pesanWa,
+            files: [file]
+          });
+          return true;
+        } catch (err) {
+          if (err && err.name === "AbortError") return false;
         }
+      }
 
-        // 1. Untuk HP/browser biasa yang mendukung Web Share API untuk file
-        if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-                await navigator.share({
-                    title: namaFileBersih.replace(/\.pdf$/i, ""),
-                    text: pesanWa,
-                    files: [file]
-                });
-                return true;
-            } catch (err) {
-                if (err && err.name === "AbortError") return false;
-            }
-        }
-
-        // 2. Fallback aman: unduh file PDF + buka intent WhatsApp langsung
-        simpanPdfAman(pdfBlob, namaFileBersih);
-        bukaWhatsAppAman("", pesanWa);
-        return true;
+      // 2. Fallback aman: unduh file PDF + buka intent WhatsApp langsung
+      simpanPdfAman(pdfBlob, namaFileBersih);
+      bukaWhatsAppAman("", pesanWa);
+      return true;
     }
 
     async function unduhPdfSptPersisIndex7(mode = "download") {
@@ -7455,42 +6058,6 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       }))
     };
 
-
-    // Simpan pilihan pelaksana dan nominal RILL secara terpisah dari payload PDF.
-    const RILL_STATE_KEY = "onitu_rill_state_v1";
-    function simpanRillState() {
-      try {
-        localStorage.setItem(RILL_STATE_KEY, JSON.stringify({
-          selectedEmpId: rillState.selectedEmpId,
-          items: rillState.items,
-          savedAt: Date.now()
-        }));
-      } catch (e) {
-        console.warn("Gagal menyimpan isian biaya RILL:", e);
-      }
-    }
-    function pulihkanRillState() {
-      try {
-        const raw = localStorage.getItem(RILL_STATE_KEY);
-        if (!raw) return;
-        const saved = JSON.parse(raw);
-        if (saved && Array.isArray(saved.items)) {
-          rillState.items = RILL_ITEMS_CONFIG.map((cfg, idx) => {
-            const old = saved.items.find(item => Number(item.no) === cfg.no) || saved.items[idx] || {};
-            return {
-              no: cfg.no,
-              satuan: Math.max(0, Number(old.satuan) || 0),
-              qty: Math.max(0, Number(old.qty) || 0),
-              tanpaBuktiHotel: cfg.no === 6 ? old.tanpaBuktiHotel !== false : false
-            };
-          });
-        }
-        if (saved.selectedEmpId) rillState.selectedEmpId = String(saved.selectedEmpId);
-      } catch (e) {
-        console.warn("Gagal memulihkan isian biaya RILL:", e);
-      }
-    }
-
     function formatRupiah(num) {
       const val = Math.round(Number(num) || 0);
       return val.toLocaleString("id-ID");
@@ -7504,7 +6071,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       document.documentElement.setAttribute("data-theme", mode);
       const knob = document.getElementById("os27ThemeKnob");
       if (knob) knob.textContent = mode === "dark" ? "🌙" : "☀️";
-      try { localStorage.setItem("onitu_clean_daylight_theme", mode); } catch (_) {}
+      try { localStorage.setItem("onitu_os27_theme", mode); } catch (_) {}
     }
     function toggleOs27Theme() {
       const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
@@ -7512,13 +6079,12 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
     }
     (function initSavedTheme() {
       try {
-        const saved = localStorage.getItem("onitu_clean_daylight_theme") || "light";
+        const saved = localStorage.getItem("onitu_os27_theme") || "light";
         applyOs27Theme(saved);
       } catch (_) {}
     })();
 
     function switchOnituModule(mod) {
-  try { localStorage.setItem("onitu_active_module_v1", mod); } catch (_) {}
   const wsDash = document.getElementById("workspaceDash");
   const wsPegawai = document.getElementById("workspacePegawai");
   const wsSpt = document.getElementById("workspaceSpt");
@@ -7658,11 +6224,11 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
         itemUangHarian.qty = jmlHari;
       }
 
-      // Item 6 (Penginapan): jumlah malam mengikuti lama perjalanan.
-      // Status saklar tidak dipaksa ON agar pilihan OFF pengguna tetap tersimpan.
+      // Item 6 (Penginapan) otomatis (jmlHari - 1) malam/hari dan otomatis ceklist Tanpa Bukti Hotel
       const itemPenginapan = rillState.items.find(it => it.no === 6);
       if (itemPenginapan) {
         itemPenginapan.qty = Math.max(0, jmlHari - 1);
+        itemPenginapan.tanpaBuktiHotel = true;
       }
 
       if (document.getElementById("rillCostContainer")) {
@@ -7690,7 +6256,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
         selPegawai.value = "";
         rillState.selectedEmpId = null;
       } else {
-        if (wrapPegawai) wrapPegawai.style.display = "block";
+        if (wrapPegawai) wrapPegawai.style.display = terpilihSpt.length > 1 ? "block" : "none";
         selPegawai.innerHTML = terpilihSpt
           .map(p => `<option value="${escapeHtml(String(p.id))}">${escapeHtml(p.nama)}</option>`)
           .join("");
@@ -7703,7 +6269,6 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       }
 
       pilihPegawaiRill();
-      renderRillPelaksanaPopup(terpilihSpt);
 
       const bend = getBendaharaAktif();
       if (elBendahara) {
@@ -7720,58 +6285,14 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       const selPegawai = document.getElementById("rillSelectPegawai");
       const valId = selPegawai?.value || "";
       rillState.selectedEmpId = valId || null;
-      simpanRillState();
-      try {
-        if (valId) {
-          localStorage.setItem("onitu_rill_emp_id_v1", String(valId));
-        }
-      } catch (_) {}
-	  const emp = valId
+
+      const emp = valId
         ? masterPegawai.find(p => String(p.id) === String(valId))
         : null;
-	  if (document.getElementById("rillNama")) document.getElementById("rillNama").value = emp?.nama || "";
+
+      if (document.getElementById("rillNama")) document.getElementById("rillNama").value = emp?.nama || "";
       if (document.getElementById("rillPangkat")) document.getElementById("rillPangkat").value = emp?.pangkatGol || "";
       if (document.getElementById("rillJabatan")) document.getElementById("rillJabatan").value = emp?.jabatan || "";
-      const labelTerpilih = document.getElementById("rillPelaksanaTerpilih");
-      if (labelTerpilih) labelTerpilih.textContent = emp?.nama || "Pilih Pelaksana SPD";
-      document.querySelectorAll("#rillPelaksanaPopup .rill-pelaksana-option").forEach(btn => {
-        btn.setAttribute("aria-checked", String(String(btn.dataset.empId) === String(valId)));
-      });
-    }
-
-    function renderRillPelaksanaPopup(pegawaiList) {
-      const popup = document.getElementById("rillPelaksanaPopup");
-      if (!popup) return;
-      popup.innerHTML = (pegawaiList || []).map(p => {
-        const id = String(p.id);
-        const aktif = id === String(rillState.selectedEmpId || "");
-        return `<button type="button" class="rill-pelaksana-option" role="radio" aria-checked="${aktif}" data-emp-id="${escapeHtml(id)}" onclick="pilihPelaksanaRillPopup('${escapeHtml(id)}')">
-          <span class="rill-pelaksana-switch" aria-hidden="true"></span>
-          <span class="rill-pelaksana-name">${escapeHtml(p.nama || "")}</span>
-        </button>`;
-      }).join("");
-    }
-
-    function toggleRillPelaksanaPopup() {
-      const popup = document.getElementById("rillPelaksanaPopup");
-      const trigger = document.getElementById("rillPelaksanaTrigger");
-      if (!popup || !trigger) return;
-      const akanBuka = popup.hidden;
-      popup.hidden = !akanBuka;
-      trigger.setAttribute("aria-expanded", String(akanBuka));
-    }
-
-    function pilihPelaksanaRillPopup(empId) {
-      const selPegawai = document.getElementById("rillSelectPegawai");
-      if (!selPegawai) return;
-      const ada = Array.from(selPegawai.options).some(opt => String(opt.value) === String(empId));
-      if (!ada) return;
-      selPegawai.value = String(empId);
-      pilihPegawaiRill();
-      const popup = document.getElementById("rillPelaksanaPopup");
-      const trigger = document.getElementById("rillPelaksanaTrigger");
-      if (popup) popup.hidden = true;
-      if (trigger) trigger.setAttribute("aria-expanded", "false");
     }
 
     function hitungSubtotalRillItem(it) {
@@ -7798,15 +6319,7 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
           <div class="rill-cost-row">
             <div class="rill-cost-head">
               <span>${escapeHtml(cfg.label)}</span>
-              ${cfg.isHotel ? `
-                <div class="rill-hotel-head-controls">
-                  ${it.tanpaBuktiHotel ? `<span class="rill-hotel-percent">30%</span>` : ""}
-                  <label class="rill-hotel-switch" title="Aktifkan jika tidak ada bukti/tagihan hotel">
-                    <input type="checkbox" role="switch" aria-label="Tanpa bukti hotel, hitung otomatis 30%" ${it.tanpaBuktiHotel ? "checked" : ""} onchange="toggleRillHotel30(${idx}, this.checked)" />
-                    <span class="rill-hotel-switch-track"><span class="rill-hotel-switch-thumb"></span></span>
-                  </label>
-                </div>
-              ` : ""}
+              ${cfg.isHotel && it.tanpaBuktiHotel ? `<span style="font-size:10px; padding:1px 6px; border-radius:99px; background:#fef3c7; color:#92400e; border:1px solid #fcd34d;">30%</span>` : ""}
             </div>
             <div class="rill-cost-inputs ${cfg.hasQty ? '' : 'no-qty'}">
               <input type="text" class="glass-input" inputmode="numeric" placeholder="Tarif (Rp)"
@@ -7821,6 +6334,15 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
               ` : ''}
               <div class="rill-subtotal-pill" id="rillSub_${cfg.no}">Rp ${formatRupiah(subtotal)}</div>
             </div>
+            ${cfg.isHotel ? `
+              <div class="rill-hotel-toggle">
+                <label style="display:flex; align-items:center; gap:5px; cursor:pointer;">
+                  <input type="checkbox" ${it.tanpaBuktiHotel ? "checked" : ""} onchange="toggleRillHotel30(${idx}, this.checked)" />
+                  <span>Tanpa Bukti Hotel (Otomatis 30%)</span>
+                </label>
+                <span id="rillHotelNote" style="font-size:10.5px; opacity:.85;">${it.tanpaBuktiHotel ? "Dihitung 30%" : "Dihitung 100%"}</span>
+              </div>
+            ` : ""}
           </div>
         `;
       }).join("");
@@ -7836,7 +6358,6 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       const pill = document.getElementById(`rillSub_${rillState.items[idx].no}`);
       if (pill) pill.textContent = `Rp ${formatRupiah(sub)}`;
       updateRillGrandTotal();
-      simpanRillState();
     }
 
     function updateRillItemQty(idx, val) {
@@ -7845,12 +6366,10 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
       const pill = document.getElementById(`rillSub_${rillState.items[idx].no}`);
       if (pill) pill.textContent = `Rp ${formatRupiah(sub)}`;
       updateRillGrandTotal();
-      simpanRillState();
     }
 
     function toggleRillHotel30(idx, checked) {
       rillState.items[idx].tanpaBuktiHotel = !!checked;
-      simpanRillState();
       renderRillCostForm();
     }
 
@@ -7880,7 +6399,6 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
           it.qty = 1;
         }
       });
-      simpanRillState();
       renderRillCostForm();
     }
 
@@ -7970,12 +6488,6 @@ if (y + tinggiBlokTtd > (isF4 ? 320 : 286)) {
 
 function bukaDokumenHtml(fileName) {
       try {
-          localStorage.setItem("onitu_active_module_v1", "RILL");
-          simpanRillState();
-		  localStorage.setItem("onitu_selected_ids_v1", JSON.stringify(selectedIds));
-        if (rillState.selectedEmpId) {
-          localStorage.setItem("onitu_rill_emp_id_v1", String(rillState.selectedEmpId));
-        }
         const payload = getRillPayloadData();
         localStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
         sessionStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
@@ -8162,7 +6674,7 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       list.innerHTML = groupsToShow.map(g => `
         <div class="v53-group">
-          <h3>${escapeHtml(g)}</h3>
+          <h3>${escapeHtml(g)} (${grouped[g].length})</h3>
           ${grouped[g].map(p => {
             const masterIdx = masterPegawai.findIndex(x => String(x.id) === String(p.id));
             const jabTamb = getJabatanTambahanPegawai(p);
@@ -8195,7 +6707,7 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       document.getElementById("v53EditIndex").value = String(index);
       const isEdit = index >= 0 && masterPegawai[index];
-      document.getElementById("v53FormTitle").textContent = isEdit ? "Edit Data Pegawai" : "Tambah Pegawai";
+      document.getElementById("v53FormTitle").textContent = isEdit ? "Edit Data Pegawai" : "Tambah Pegawai Baru";
 
       if (isEdit) {
         const p = masterPegawai[index];
@@ -8410,19 +6922,6 @@ Object.keys(grouped).forEach(namaKelompok => {
     // 9. INISIALISASI HALAMAN
     // =========================================================================
     function initOnituApp() {
-	// PULIHKAN PILIHAN PEGAWAI & PELAKSANA RILL SEBELUM RENDER
-      try {
-        const savedIds = JSON.parse(localStorage.getItem("onitu_selected_ids_v1") || "[]");
-        if (Array.isArray(savedIds) && savedIds.length > 0) {
-          selectedIds = savedIds;
-        }
-        const savedRillEmp = localStorage.getItem("onitu_rill_emp_id_v1");
-        if (savedRillEmp) {
-          rillState.selectedEmpId = savedRillEmp;
-        }
-      } catch (_) {}
-      pulihkanRillState();
-
       const now = new Date();
       const elDate = document.getElementById("pageDate");
       if (elDate) {
@@ -8450,16 +6949,8 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       cekKoneksiSupabase();
 
-      // Pulihkan modul terakhir; setelah kembali dari PDF, tetap berada di RILL.
-      try {
-        const modulTerakhir = localStorage.getItem("onitu_active_module_v1");
-        if (["DASH", "PEGAWAI", "SPT", "RILL", "LHP"].includes(modulTerakhir)) {
-          switchOnituModule(modulTerakhir);
-        }
-      } catch (_) {}
-
       // Tutup modal saat klik backdrop
-      ["modalTempatTujuan", "modalPilihPegawai", "modalPilihPejabat", "modalPilihJenisSpt", "v53MasterModal", "v53FormOverlay"].forEach(id => {
+      ["modalTempatTujuan", "modalPilihPegawai", "modalPilihPejabat", "v53MasterModal", "v53FormOverlay"].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         el.addEventListener("click", (e) => {
@@ -8471,31 +6962,8 @@ Object.keys(grouped).forEach(namaKelompok => {
       });
     }
 
-  document.addEventListener("DOMContentLoaded", initOnituApp);
-
-// Auto-hide bottom nav saat scroll ke bawah di menu Pegawai, SPT, RILL, LHP
-(function() {
-  let lastScrollY = window.scrollY;
-  window.addEventListener("scroll", function() {
-    const bottomNav = document.querySelector(".onitu-bottom-nav");
-    if (!bottomNav) return;
-
-    const isHome = document.getElementById("navBtnDash")?.classList.contains("active");
-    if (isHome) {
-      bottomNav.classList.remove("nav-auto-hidden");
-      return;
-    }
-
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > lastScrollY && currentScrollY > 60) {
-      bottomNav.classList.add("nav-auto-hidden");
-    } else if (currentScrollY < lastScrollY) {
-      bottomNav.classList.remove("nav-auto-hidden");
-    }
-    lastScrollY = currentScrollY <= 0 ? 0 : currentScrollY;
-  }, { passive: true });
-})();
-</script>
+    document.addEventListener("DOMContentLoaded", initOnituApp);
+  </script>
 
   <!-- FLOATING BOTTOM NAVIGATION BAR (PEGAWAI DI ANTARA HOME DAN SPT) -->
   <nav class="onitu-bottom-nav" role="tablist" aria-label="Pilih Modul Dokumen">
@@ -8515,1330 +6983,6 @@ Object.keys(grouped).forEach(namaKelompok => {
       <span class="nav-ico">📄</span><span>LHP</span>
     </button>
   </nav>
-  
-<script>
-(function initCustomSelects() {
-  document.querySelectorAll('.v53-form-grid select').forEach(select => {
-    if (select.dataset.csReady) return;
-    select.dataset.csReady = '1';
-
-    const wrap = document.createElement('div');
-    wrap.className = 'cs-wrap';
-
-    const trigger = document.createElement('button');
-    trigger.type = 'button';
-    trigger.className = 'cs-trigger';
-
-    const menu = document.createElement('div');
-    menu.className = 'cs-menu';
-
-    const syncLabel = () => {
-      const opt = select.options[select.selectedIndex];
-      trigger.textContent = opt ? opt.textContent : '';
-      menu.querySelectorAll('.cs-item').forEach((el, i) => {
-        el.classList.toggle('active', i === select.selectedIndex);
-      });
-    };
-
-    Array.from(select.options).forEach((opt, idx) => {
-      const item = document.createElement('div');
-      item.className = 'cs-item';
-      item.textContent = opt.textContent;
-      item.addEventListener('click', (e) => {
-        e.stopPropagation();
-        select.selectedIndex = idx;
-        select.dispatchEvent(new Event('change', { bubbles: true }));
-        syncLabel();
-        wrap.classList.remove('open');
-      });
-      menu.appendChild(item);
-    });
-
-    trigger.addEventListener('click', (e) => {
-      e.stopPropagation();
-      document.querySelectorAll('.cs-wrap.open').forEach(w => {
-        if (w !== wrap) w.classList.remove('open');
-      });
-      wrap.classList.toggle('open');
-    });
-
-    select.addEventListener('change', syncLabel);
-    syncLabel();
-
-    wrap.appendChild(trigger);
-    wrap.appendChild(menu);
-    select.parentNode.insertBefore(wrap, select.nextSibling);
-  });
-
-  document.addEventListener('click', () => {
-    document.querySelectorAll('.cs-wrap.open').forEach(w => w.classList.remove('open'));
-  });
-})();
-
-// === BIO KONDI: JAM WITA, CUACA TIRAWUTA & SENSOR ===
-function updateJamBioKondi() {
-  const now = new Date();
-  const wita = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Makassar' }));
-  const jam = String(wita.getHours()).padStart(2, '0');
-  const mnt = String(wita.getMinutes()).padStart(2, '0');
-  const elJam = document.getElementById('bk-jam');
-  if (elJam) elJam.textContent = `${jam}:${mnt}`;
-
-  const h = wita.getHours();
-  let ketWaktu = 'Malam Hari';
-  if (h >= 5 && h < 11) ketWaktu = 'Pagi Hari';
-  else if (h >= 11 && h < 15) ketWaktu = 'Siang Hari';
-  else if (h >= 15 && h < 18) ketWaktu = 'Sore Hari';
-  const elKet = document.getElementById('bk-waktu-ket');
-  if (elKet) elKet.textContent = ketWaktu;
-
-  const menitHari = h * 60 + wita.getMinutes();
-  const t = Math.max(0, Math.min(1, (menitHari - 360) / (1080 - 360)));
-  const cx = (1 - t) * (1 - t) * 18 + 2 * (1 - t) * t * 150 + t * t * 282;
-  const cy = (1 - t) * (1 - t) * 55 + 2 * (1 - t) * t * (-5) + t * t * 55;
-  const dot = document.getElementById('bk-sun-dot');
-  if (dot) {
-    dot.setAttribute('cx', cx.toFixed(1));
-    dot.setAttribute('cy', cy.toFixed(1));
-  }
-}
-
-async function muatCuacaTirawuta() {
-  try {
-    const url = 'https://api.open-meteo.com/v1/forecast?latitude=-4.0289&longitude=121.8894&current=temperature_2m,relative_humidity_2m,surface_pressure,wind_speed_10m,wind_direction_10m,weather_code,is_day&daily=sunrise,sunset&timezone=Asia%2FMakassar&forecast_days=2';
-    const res = await fetch(url);
-    const data = await res.json();
-    const cur = data.current;
-    const suhu = Math.round(cur.temperature_2m);
-    const lembap = Math.round(cur.relative_humidity_2m);
-    const tekanan = Math.round(cur.surface_pressure);
-    const angin = Math.round(cur.wind_speed_10m);
-    const arahList = ['Utara', 'Timur Laut', 'Timur', 'Tenggara', 'Selatan', 'Barat Daya', 'Barat', 'Barat Laut'];
-    const arah = arahList[Math.round(cur.wind_direction_10m / 45) % 8];
-    const isDay = cur.is_day === 1;
-
-    let ikon = isDay ? '⛅' : '☁️🌙';
-    let ket = 'Cerah Berawan';
-    if (cur.weather_code === 0) { ikon = isDay ? '☀️' : '🌙'; ket = 'Cerah'; }
-    else if (cur.weather_code >= 51 && cur.weather_code <= 67) { ikon = '🌧️'; ket = 'Hujan Ringan'; }
-    else if (cur.weather_code >= 80) { ikon = '⛈️'; ket = 'Hujan Lebat'; }
-
-    if (document.getElementById('bk-suhu')) document.getElementById('bk-suhu').textContent = `${suhu}°C`;
-    if (document.getElementById('bk-cuaca-ikon')) document.getElementById('bk-cuaca-ikon').textContent = ikon;
-    if (document.getElementById('bk-cuaca-ket')) document.getElementById('bk-cuaca-ket').textContent = `${ket} • ${suhu <= 26 ? 'Sejuk' : 'Hangat'}`;
-    if (document.getElementById('bk-cuaca-detail')) document.getElementById('bk-cuaca-detail').textContent = `Kelembapan ${lembap}% • ${tekanan} hPa`;
-    if (document.getElementById('bk-angin')) document.getElementById('bk-angin').textContent = `${angin} km/j • ${arah}`;
-    if (document.getElementById('bk-angin-ket')) document.getElementById('bk-angin-ket').textContent = angin <= 15 ? 'Angin Sepoi / Stabil' : 'Angin Cukup Kencang';
-
-    if (data.daily && data.daily.sunrise) {
-      document.getElementById('bk-terbit').textContent = data.daily.sunrise[0].split('T')[1];
-      document.getElementById('bk-terbenam').textContent = data.daily.sunset[0].split('T')[1];
-      if (data.daily.sunrise[1]) {
-        document.getElementById('bk-terbit-besok').textContent = `Hari berikutnya: Terbit ${data.daily.sunrise[1].split('T')[1]} WITA`;
-      }
-    }
-  } catch (e) {
-    console.warn('Gagal memuat cuaca Tirawuta:', e);
-  }
-}
-
-if (navigator.geolocation) {
-  navigator.geolocation.getCurrentPosition(pos => {
-    if (pos.coords.altitude !== null && document.getElementById('bk-ketinggian')) {
-      document.getElementById('bk-ketinggian').textContent = `⛰ ${Math.round(pos.coords.altitude)} MDPL`;
-    }
-  });
-}
-
-updateJamBioKondi();
-setInterval(updateJamBioKondi, 15000);
-muatCuacaTirawuta();
-</script>
-	
-<script>
-(function () {
-    const DRAFT_KEY = "onitu_auto_draft_v1";
-
-    function simpanDraftOtomatis() {
-        const data = {};
-        document.querySelectorAll("input, textarea, select").forEach((el) => {
-            if (!el.id || el.type === "file" || el.type === "password") return;
-            data[el.id] = (el.type === "checkbox" || el.type === "radio") ? el.checked : el.value;
-        });
-
-        // Simpan juga ID halaman/tab yang sedang aktif (kalau ada elemen dengan class .active)
-        const tabAktif = document.querySelector(".tab-pane.active, .page.active, .section.active, [data-page].active");
-        const payload = {
-            fields: data,
-            activeId: tabAktif ? tabAktif.id : null,
-            savedAt: Date.now()
-        };
-        try {
-            localStorage.setItem(DRAFT_KEY, JSON.stringify(payload));
-        } catch (e) {}
-    }
-
-    function pulihkanDraftOtomatis() {
-        let raw;
-        try {
-            raw = localStorage.getItem(DRAFT_KEY);
-            if (!raw) return;
-        } catch (e) {
-            return;
-        }
-
-        let payload;
-        try {
-            payload = JSON.parse(raw);
-        } catch (e) {
-            return;
-        }
-
-        // Pulihkan isian form
-        if (payload && payload.fields) {
-            Object.entries(payload.fields).forEach(([id, val]) => {
-                const el = document.getElementById(id);
-                if (!el) return;
-                if (el.type === "checkbox" || el.type === "radio") {
-                    el.checked = Boolean(val);
-                } else {
-                    el.value = val;
-                }
-                el.dispatchEvent(new Event("change", { bubbles: true }));
-            });
-			        // Pulihkan daftar Pegawai yang Ditugaskan
-        try {
-            const savedIds = localStorage.getItem("onitu_selected_ids_v1");
-            if (savedIds && typeof selectedIds !== "undefined") {
-                const parsed = JSON.parse(savedIds);
-                if (Array.isArray(parsed)) {
-                    selectedIds = parsed;
-                    if (typeof renderAssignedEmployees === "function") {
-                        renderAssignedEmployees();
-                    }
-                }
-            }
-        } catch (e) {}
-
-        }
-    }
-
-    // Simpan otomatis setiap kali user mengetik, memilih dropdown, atau sebelum meninggalkan halaman
-    document.addEventListener("input", simpanDraftOtomatis, true);
-    document.addEventListener("change", simpanDraftOtomatis, true);
-    document.addEventListener("visibilitychange", () => {
-        if (document.visibilityState === "hidden") {
-            simpanDraftOtomatis();
-            if (typeof simpanRillState === "function") simpanRillState();
-        }
-    });
-    window.addEventListener("pagehide", () => {
-        simpanDraftOtomatis();
-        if (typeof simpanRillState === "function") simpanRillState();
-    });
-
-    // Pulihkan otomatis saat halaman selesai dimuat
-    window.addEventListener("DOMContentLoaded", () => {
-        setTimeout(pulihkanDraftOtomatis, 300);
-    });
-})();
-</script>
-	
-<style>
-/* Kunci posisi hanya saat sedang tampil (tidak memaksa muncul saat sudah login) */
-#loginScreen,
-#loginSuperAdmin {
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    padding-top: 110px !important;
-}
-
-/* Hilangkan bingkai kotak halaman login */
-.login-card,
-.auth-card,
-#loginCard,
-#loginScreen > div,
-#loginSuperAdmin > div {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-}
-
-/* Logo kumbang 100px tanpa bingkai */
-.login-logo,
-.login-logo-box,
-.login-icon,
-.auth-logo,
-#loginCard img,
-#loginScreen img,
-#loginSuperAdmin img {
-    width: 100px !important;
-    height: auto !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-}
-</style>
-	
-<style>
-/* 1. Atur jarak tepi atas layar ke logo = 110px (tanpa memaksa display:flex) */
-#loginSuperAdmin {
-    flex-direction: column;
-    justify-content: flex-start !important;
-    align-items: center !important;
-    padding-top: 110px !important;
-}
-
-/* 2. Hilangkan bingkai kotak putih besar */
-#loginSuperAdmin > div {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    padding: 0 24px !important;
-    margin-top: 0 !important;
-}
-
-/* 3. Hilangkan bingkai kotak 84px di belakang logo kumbang & bebaskan ukurannya */
-#loginSuperAdmin > div > div:first-child {
-    width: auto !important;
-    height: auto !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    margin: 0 auto 28px auto !important;
-    padding: 0 !important;
-    overflow: visible !important;
-}
-
-/* 4. Ukuran logo kumbang tepat 100px dan tanpa bingkai */
-#loginSuperAdmin > div > div:first-child img {
-    width: 100px !important;
-    height: auto !important;
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    display: block !important;
-    margin: 0 auto !important;
-}
-</style>
-	
-
-<style>
-/* ==========================================
-   ONITU LOGIN - PEARL OCEAN GLASS
-   ========================================== */
-
-/* 1. HILANGKAN BINGKAI LUAR LOGIN */
-#loginSuperAdmin {
-    background: linear-gradient(
-        145deg,
-        #e4f4ff 0%,
-        #eff8ff 50%,
-        #e6f5ff 100%
-    ) !important;
-}
-
-/* 2. LOGO KUMBANG - TETAP DI ATAS */
-#loginSuperAdmin > img.login-logo {
-    position: absolute !important;
-    top: 14% !important;
-    left: 50% !important;
-    width: 125px !important;
-    height: 125px !important;
-    object-fit: contain !important;
-    transform: translateX(-50%) !important;
-    display: block !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    z-index: 10 !important;
-}
-
-/* 3. KONTEN LOGIN TANPA KOTAK PEMBUNGKUS */
-#loginSuperAdmin > .login-content {
-    position: absolute !important;
-    top: 46% !important;
-    left: 50% !important;
-    width: calc(100% - 48px) !important;
-    max-width: 500px !important;
-    transform: translateX(-50%) !important;
-
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-
-    border-radius: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-}
-
-/* 4. HILANGKAN BINGKAI PADA BAGIAN JUDUL */
-#loginSuperAdmin > .login-content > div:first-child {
-    background: transparent !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-}
-
-/* 5. RESPONSIF HP */
-@media (max-width: 600px) {
-    #loginSuperAdmin > img.login-logo {
-        top: 14% !important;
-        width: 125px !important;
-        height: 125px !important;
-    }
-
-    #loginSuperAdmin > .login-content {
-        top: 46% !important;
-        width: calc(100% - 48px) !important;
-        max-width: 500px !important;
-    }
-}
-
-/* 6. RESPONSIF TABLET DAN PC */
-@media (min-width: 601px) {
-    #loginSuperAdmin > img.login-logo {
-        top: 12% !important;
-        width: 125px !important;
-        height: 125px !important;
-    }
-
-    #loginSuperAdmin > .login-content {
-        top: 42% !important;
-        width: calc(100% - 48px) !important;
-        max-width: 460px !important;
-    }
-}
-	
-/* FINAL FIX - HAPUS BINGKAI PUTIH LOGIN */
-#loginSuperAdmin .login-content {
-    background: none !important;
-    background-color: transparent !important;
-    background-image: none !important;
-    border: 0 !important;
-    outline: 0 !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    padding: 0 !important;
-}
-
-/* Hilangkan lapisan dekoratif pembungkus */
-#loginSuperAdmin .login-content::before,
-#loginSuperAdmin .login-content::after {
-    content: none !important;
-    display: none !important;
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-/* Pastikan bagian judul transparan */
-#loginSuperAdmin .login-content > div:first-child {
-    background: none !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-/* Pertahankan warna putih kolom input */
-#loginSuperAdmin input {
-    background-color: rgba(255,255,255,0.85) !important;
-}
-
-/* FINAL OVERRIDE - HILANGKAN SEMUA BINGKAI LOGIN (MENGALAHKAN ATURAN DATA-THEME) */
-html[data-theme="dark"] #loginSuperAdmin > div.login-content,
-html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content,
-html[data-theme="dark"] #loginSuperAdmin > div.login-content > div,
-html:not([data-theme="dark"]) #loginSuperAdmin > div.login-content > div,
-#loginSuperAdmin > div.login-content,
-#loginSuperAdmin > div.login-content > div {
-    background: transparent !important;
-    background-color: transparent !important;
-    background-image: none !important;
-    border: none !important;
-    outline: none !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
-    border-radius: 0 !important;
-}
-
-/* Hilangkan dekorasi pembungkus */
-#loginSuperAdmin > div.login-content::before,
-#loginSuperAdmin > div.login-content::after {
-    display: none !important;
-    content: none !important;
-}
-
-/* Pertahankan tampilan kolom input */
-#loginSuperAdmin .login-content input {
-    background: rgba(255,255,255,0.85) !important;
-    border: 1px solid #9ca3af !important;
-    border-radius: 14px !important;
-}
-
-/* Pertahankan tombol login */
-#loginSuperAdmin .login-content button {
-    background-color: #078fc5 !important;
-    border-radius: 12px !important;
-}
-	
-</style>
-	<style>
-  /* Custom Modal Pengganti alert() */
-  #customAlertOverlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.72);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    display: none;
-    align-items: center;
-    justify-content: center;
-    z-index: 99999;
-    padding: 20px;
-  }
-  #customAlertBox {
-    width: 100%;
-    max-width: 340px;
-    background: #0f172a;
-    color: #f8fafc;
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    border-radius: 28px;
-    padding: 24px 22px 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
-    font-family: inherit;
-  }
-  html:not([data-theme="dark"]) #customAlertBox {
-    background: #ffffff;
-    color: #0f172a;
-    border-color: #cbd5e1;
-  }
-  #customAlertMessage {
-    font-size: 14px;
-    line-height: 1.5;
-    margin-bottom: 18px;
-  }
-  #customAlertBtn {
-    width: 100%;
-    padding: 12px 16px;
-    border: none;
-    border-radius: 999px;
-    background: #078fc5;
-    color: #ffffff;
-    font-weight: 600;
-    font-size: 14px;
-    cursor: pointer;
-  }
-	.theme-switch,
-#themeToggle {
-  display: none !important;
-}
-html, body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: hidden !important;
-  touch-action: pan-y;
-  -webkit-text-size-adjust: 100%;
-}
-
-input, select, textarea {
-  font-size: 16px !important;
-}	
-</style>
-
-<div id="customAlertOverlay">
-  <div id="customAlertBox">
-    <div id="customAlertMessage"></div>
-    <button id="customAlertBtn" type="button">OKE</button>
-  </div>
-</div>
-
-<script>
-  window.alert = function(pesan) {
-    const overlay = document.getElementById('customAlertOverlay');
-    const msg = document.getElementById('customAlertMessage');
-    const btn = document.getElementById('customAlertBtn');
-    if (!overlay || !msg || !btn) return;
-    msg.textContent = pesan;
-    overlay.style.display = 'flex';
-    btn.onclick = () => {
-      overlay.style.display = 'none';
-    };
-  };
-	function terapkanTemaOtomatis(sunriseStr = "05:41", sunsetStr = "18:03") {
-  const sekarang = new Date();
-  const menitSekarang = sekarang.getHours() * 60 + sekarang.getMinutes();
-
-  const [srJam, srMnt] = sunriseStr.split(":").map(Number);
-  const [ssJam, ssMnt] = sunsetStr.split(":").map(Number);
-
-  const menitTerbit = srJam * 60 + srMnt;
-  const menitTerbenam = ssJam * 60 + ssMnt;
-
-  const isSiang = menitSekarang >= menitTerbit && menitSekarang < menitTerbenam;
-  document.documentElement.setAttribute("data-theme", isSiang ? "light" : "dark");
-}
-
-// Clean Daylight: tema dipilih melalui tombol mode yang sudah ada.
-  // Tidak ada pergantian otomatis siang/malam agar tampilan tidak berubah sendiri.
-</script>
-<script>
-  document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
-  document.addEventListener('touchmove', function (e) {
-    if (e.touches.length > 1) {
-      e.preventDefault();
-    }
-  }, { passive: false });
-</script>
-
-<style id="onitu-clean-daylight-theme">
-/* ONITU — CLEAN DAYLIGHT
-   Penyesuaian visual saja: tidak mengubah layout, fungsi, data, atau proses PDF. */
-:root {
-  --bg-deep: #eaf2fb;
-  --bg-mid: #f8fbff;
-  --card-bg: rgba(255,255,255,.88);
-  --card-border: rgba(148,181,215,.48);
-  --input-bg: #ffffff;
-  --accent-blue: #1d4ed8;
-  --accent-cyan: #38bdf8;
-  --accent-glow: rgba(29,78,216,.16);
-  --text-main: #172b4d;
-  --text-muted: #64748b;
-}
-html:not([data-theme="dark"]) {
-  background: #eef5fc !important;
-  color-scheme: light;
-}
-html:not([data-theme="dark"]) body {
-  background:
-    radial-gradient(ellipse 620px 360px at 8% 2%, rgba(255,255,255,.98) 0%, rgba(255,255,255,0) 72%),
-    radial-gradient(ellipse 560px 430px at 94% 8%, rgba(191,220,250,.42) 0%, rgba(191,220,250,0) 72%),
-    linear-gradient(135deg,#f8fbff 0%,#eef5fc 55%,#e5effa 100%) !important;
-  color: #172b4d !important;
-}
-html:not([data-theme="dark"]) .topbar {
-  background: rgba(255,255,255,.88) !important;
-  border-bottom-color: rgba(148,181,215,.48) !important;
-  box-shadow: 0 5px 18px rgba(36,74,115,.07), inset 0 1px 0 #fff !important;
-}
-html:not([data-theme="dark"]) .glass-card,
-html:not([data-theme="dark"]) .master-style-card {
-  background: linear-gradient(155deg,rgba(255,255,255,.96) 0%,rgba(250,253,255,.91) 58%,rgba(239,247,255,.88) 100%) !important;
-  border-color: rgba(160,188,218,.58) !important;
-  box-shadow: 0 10px 26px rgba(36,74,115,.08), inset 0 1px 0 rgba(255,255,255,.98) !important;
-}
-html:not([data-theme="dark"]) .stat-box,
-html:not([data-theme="dark"]) .dasar-item,
-html:not([data-theme="dark"]) .emp-row,
-html:not([data-theme="dark"]) .assigned-empty-state,
-html:not([data-theme="dark"]) .rill-cost-row,
-html:not([data-theme="dark"]) .rill-archive-item {
-  background: rgba(255,255,255,.94) !important;
-  border-color: rgba(167,192,220,.55) !important;
-  box-shadow: 0 3px 10px rgba(36,74,115,.045), inset 0 1px 0 #fff !important;
-}
-html:not([data-theme="dark"]) .glass-input,
-html:not([data-theme="dark"]) .glass-select,
-html:not([data-theme="dark"]) .glass-textarea,
-html:not([data-theme="dark"]) .v53-form-grid input,
-html:not([data-theme="dark"]) .v53-form-grid select,
-html:not([data-theme="dark"]) .tgl-dmy-wrap input[type="date"] {
-  background: #fff !important;
-  border-color: #c5d6e9 !important;
-  color: #172b4d !important;
-}
-html:not([data-theme="dark"]) .card-title,
-html:not([data-theme="dark"]) .brand-instansi-utama,
-html:not([data-theme="dark"]) .page-header-left h2,
-html:not([data-theme="dark"]) .emp-name,
-html:not([data-theme="dark"]) .stat-num,
-html:not([data-theme="dark"]) .dash-menu-title,
-html:not([data-theme="dark"]) .dash-stat-num {
-  color: #172b4d !important;
-}
-html:not([data-theme="dark"]) .onitu-header-year,
-html:not([data-theme="dark"]) .onitu-header-date,
-html:not([data-theme="dark"]) label.field-label,
-html:not([data-theme="dark"]) .stat-label,
-html:not([data-theme="dark"]) .selected-counter-bar {
-  color: #64748b !important;
-}
-html:not([data-theme="dark"]) .btn-primary,
-html:not([data-theme="dark"]) .btn-download-big,
-html:not([data-theme="dark"]) .signer-tab.active,
-html:not([data-theme="dark"]) .tte-option.active,
-html:not([data-theme="dark"]) .onitu-nav-btn.active,
-html:not([data-theme="dark"]) .onitu-bottom-nav .onitu-nav-btn.active {
-  background: linear-gradient(135deg,#1d4ed8 0%,#1677e8 55%,#38bdf8 100%) !important;
-  color: #fff !important;
-  box-shadow: 0 5px 14px rgba(29,78,216,.20), inset 0 1px 0 rgba(255,255,255,.5) !important;
-}
-html:not([data-theme="dark"]) .onitu-bottom-nav {
-  background: linear-gradient(145deg,rgba(255,255,255,.98),rgba(241,247,255,.97)) !important;
-  border-color: rgba(160,188,218,.62) !important;
-  box-shadow: 0 10px 28px rgba(36,74,115,.12), inset 0 1px 0 #fff !important;
-}
-html:not([data-theme="dark"]) .rill-subtotal-pill,
-html:not([data-theme="dark"]) .rill-total-box {
-  background: linear-gradient(135deg,#eaf4ff,#f7fbff) !important;
-  border-color: #b8d7f5 !important;
-  color: #1d4ed8 !important;
-}
-html:not([data-theme="dark"]) body::after {
-  background: linear-gradient(to bottom,rgba(238,245,252,0) 0%,rgba(238,245,252,.88) 42%,#e5effa 100%) !important;
-}
-</style>
-
-
-<style id="onitu-clean-daylight-home-layout">
-/* HOME ONLY — susunan Bento mengikuti referensi Clean Daylight.
-   Tidak mengubah markup/fungsi modul Pegawai, SPT, RILL, atau LHP. */
-html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap {
-  gap: 12px !important;
-  padding: 8px 2px calc(92px + env(safe-area-inset-bottom)) !important;
-  height: calc(100dvh - 158px) !important;
-  overflow: hidden !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-grid-top {
-  display: grid !important;
-  grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-  grid-template-rows: minmax(178px,1.35fr) minmax(112px,.85fr) !important;
-  gap: 11px !important;
-  flex: 1 1 auto !important;
-  min-height: 0 !important;
-  margin-bottom: 0 !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-right-stack {
-  display: contents !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card {
-  grid-column: 1 / -1 !important;
-  min-height: 0 !important;
-  height: auto !important;
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) minmax(110px,.9fr) !important;
-  grid-template-rows: 1fr auto !important;
-  align-items: center !important;
-  gap: 4px 10px !important;
-  padding: 18px 20px !important;
-  border: 1px solid rgba(255,255,255,.92) !important;
-  border-radius: 24px !important;
-  color: #102b55 !important;
-  background: linear-gradient(130deg,#d9efff 0%,#a9dcff 48%,#42a9f5 100%) !important;
-  box-shadow: 0 9px 24px rgba(45,120,190,.14), inset 0 1px 0 rgba(255,255,255,.95) !important;
-  overflow: hidden !important;
-  position: relative !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card > div:first-child {
-  grid-column: 1;
-  grid-row: 1;
-  align-self: start;
-  z-index: 1;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card > div:last-child {
-  grid-column: 1;
-  grid-row: 2;
-  align-self: end;
-  z-index: 1;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-weather-icon {
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
-  font-size: clamp(62px,16vw,92px) !important;
-  margin: 0 !important;
-  filter: drop-shadow(0 8px 12px rgba(29,78,216,.18)) !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-loc,
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-weather-desc,
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-weather-meta {
-  color: #17365f !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-weather-card .bk-temp {
-  color: #102b55 !important;
-  font-size: clamp(42px,11vw,54px) !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card {
-  min-width: 0 !important;
-  min-height: 0 !important;
-  height: auto !important;
-  padding: 13px 14px !important;
-  justify-content: center !important;
-  border-radius: 20px !important;
-  background: rgba(255,255,255,.91) !important;
-  border: 1px solid rgba(255,255,255,.96) !important;
-  box-shadow: 0 6px 18px rgba(45,83,125,.09), inset 0 1px 0 #fff !important;
-  color: #142b50 !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card .bk-mini-icon {
-  background: #e7f2ff !important;
-  color: #1d4ed8 !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-clock-zone,
-html:not([data-theme="dark"]) #workspaceDash .bk-alt-val,
-html:not([data-theme="dark"]) #workspaceDash .bk-mini-foot {
-  color: #64748b !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap > .bk-card {
-  flex: 0 0 auto !important;
-  padding: 15px 18px !important;
-  min-height: 138px !important;
-  border-radius: 22px !important;
-  background: rgba(255,255,255,.94) !important;
-  border: 1px solid rgba(255,255,255,.98) !important;
-  box-shadow: 0 7px 20px rgba(45,83,125,.09), inset 0 1px 0 #fff !important;
-  color: #172b4d !important;
-}
-html:not([data-theme="dark"]) #workspaceDash .bk-sun-arc {
-  height: 54px !important;
-  margin: 4px 0 0 !important;
-}
-@media (max-width: 420px) {
-  html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap {
-    height: calc(100dvh - 150px) !important;
-    gap: 10px !important;
-  }
-  html:not([data-theme="dark"]) #workspaceDash .bk-grid-top {
-    grid-template-rows: minmax(168px,1.3fr) minmax(108px,.8fr) !important;
-    gap: 9px !important;
-  }
-  html:not([data-theme="dark"]) #workspaceDash .bk-weather-card {
-    padding: 15px 16px !important;
-  }
-  html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card {
-    padding: 11px 12px !important;
-  }
-}
-</style>
-
-<style id="onitu-home-card-order-final">
-/* HOME ONLY: cuaca satu baris penuh; jam dan angin berdampingan; matahari di bawahnya. */
-@media (min-width: 1px) {
-  html:not([data-theme="dark"]) #workspaceDash .bk-grid-top {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
-    grid-template-rows: minmax(178px, 1.35fr) minmax(112px, .85fr) !important;
-    align-items: stretch !important;
-  }
-  html:not([data-theme="dark"]) #workspaceDash .bk-weather-card {
-    grid-column: 1 / 3 !important;
-    grid-row: 1 !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-  html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card:first-child {
-    grid-column: 1 !important;
-    grid-row: 2 !important;
-  }
-  html:not([data-theme="dark"]) #workspaceDash .bk-right-stack > .bk-card:last-child {
-    grid-column: 2 !important;
-    grid-row: 2 !important;
-  }
-  html:not([data-theme="dark"]) #workspaceDash .biokondi-wrap > .bk-card {
-    width: 100% !important;
-    box-sizing: border-box !important;
-    align-self: stretch !important;
-  }
-}
-</style>
-
-
-<style id="onitu-home-layout-all-themes-and-rill-compact">
-/* HOME ONLY: tata letak tetap sama pada mode terang maupun gelap.
-   Cuaca penuh di atas, jam + angin berdampingan, siklus matahari di bawah. */
-#workspaceDash .biokondi-wrap > .bk-grid-top {
-  display: grid !important;
-  grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
-  grid-template-rows: auto auto !important;
-  grid-auto-flow: row !important;
-  align-items: stretch !important;
-  gap: 11px !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  flex: 0 0 auto !important;
-  min-height: 0 !important;
-  margin-bottom: 0 !important;
-}
-#workspaceDash .bk-right-stack {
-  display: contents !important;
-}
-#workspaceDash .bk-weather-card {
-  grid-column: 1 / -1 !important;
-  grid-row: 1 !important;
-  width: 100% !important;
-  min-width: 0 !important;
-  min-height: 210px !important;
-  height: auto !important;
-  box-sizing: border-box !important;
-}
-#workspaceDash .bk-right-stack > .bk-card:first-child {
-  grid-column: 1 !important;
-  grid-row: 2 !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-#workspaceDash .bk-right-stack > .bk-card:last-child {
-  grid-column: 2 !important;
-  grid-row: 2 !important;
-  min-width: 0 !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-#workspaceDash .biokondi-wrap > .bk-card {
-  width: 100% !important;
-  min-width: 0 !important;
-  box-sizing: border-box !important;
-}
-@media (max-width: 420px) {
-  #workspaceDash .bk-weather-card {
-    min-height: 190px !important;
-  }
-  #workspaceDash .bk-grid-top {
-    gap: 9px !important;
-  }
-}
-
-/* RILL ONLY: kurangi ketebalan/ruang kartu Pelaksanaan Perjalanan.
-   Fungsi dropdown dan pilihan pelaksana tidak diubah. */
-#workspaceRill .rill-pelaksanaan-section {
-  padding: 7px 10px 9px !important;
-  border-width: 1px !important;
-  border-radius: 12px !important;
-  margin-bottom: 7px !important;
-}
-#workspaceRill .rill-pelaksanaan-heading {
-  margin-bottom: 5px !important;
-}
-#workspaceRill .rill-pelaksana-trigger {
-  min-height: 48px !important;
-  padding: 9px 13px !important;
-  border-width: 1px !important;
-  border-radius: 13px !important;
-}
-html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section {
-  padding: 7px 10px 9px !important;
-  border-width: 1px !important;
-  border-radius: 12px !important;
-  margin-bottom: 7px !important;
-}
-</style>
-
-
-
-<style id="onitu-rill-mobile-cost-grid">
-/*
- * ONITU RILL — tata letak biaya khusus HP.
- * Hanya mengubah urutan dan susunan kartu; tidak mengubah data/fungsi RILL.
- * Urutan visual: 1,2 / 3,4 / 5,7 / 6 (Penginapan penuh).
- */
-@media (max-width: 600px) {
-  #workspaceRill #rillCostContainer {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    align-content: start !important;
-    align-items: stretch !important;
-    gap: 9px !important;
-    overflow: visible !important;
-    max-height: none !important;
-  }
-
-  #workspaceRill #rillCostContainer > .rill-cost-row {
-    min-width: 0 !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-    margin: 0 !important;
-    order: 0;
-  }
-
-  /* Uang Harian: tarif lebih lebar, jumlah hari lebih ringkas. */
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(1) .rill-cost-inputs {
-    grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.7fr) !important;
-    gap: 7px !important;
-  }
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(1) .rill-cost-inputs input {
-    min-width: 0 !important;
-    width: 100% !important;
-    box-sizing: border-box !important;
-  }
-
-  /* Baris 1: Uang Harian | Representase */
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(1) { order: 1; }
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(2) { order: 2; }
-
-  /* Baris 2: Transport Bandara | Transport */
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(3) { order: 3; }
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(4) { order: 4; }
-
-  /* Baris 3: Tiket | Kontribusi */
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(5) { order: 5; }
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(7) { order: 6; }
-
-  /* Baris 4: Penginapan — tetap satu kartu penuh */
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(6) {
-    order: 7;
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-  }
-
-  /* Judul panjang tetap boleh membungkus tanpa merusak lebar kartu. */
-  #workspaceRill #rillCostContainer .rill-cost-head,
-  #workspaceRill #rillCostContainer .rill-cost-head span {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  /* Penginapan mempertahankan input tarif + jumlah berdampingan,
-     hasil penuh, checkbox, dan keterangan 30%. */
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(6) .rill-cost-inputs {
-    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr) !important;
-  }
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(6) .rill-subtotal-pill {
-    grid-column: 1 / -1 !important;
-  }
-}
-
-/* Tablet/PC tidak disentuh: tetap memakai tata letak bawaan file. */
-</style>
-
-<style id="onitu-rill-hotel-switch-default-on">
-/* Saklar Penginapan: default ON, badge 30% hijau hanya saat ON. */
-#workspaceRill .rill-hotel-head-controls {
-  display: inline-flex; align-items: center; justify-content: flex-end;
-  gap: 7px; flex: 0 0 auto;
-}
-#workspaceRill .rill-hotel-percent {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-width: 34px; padding: 2px 8px; border-radius: 999px;
-  background: #dcfce7; color: #166534; border: 1px solid #86efac;
-  font-size: 10px; line-height: 1.35; font-weight: 800; white-space: nowrap;
-}
-#workspaceRill .rill-hotel-switch {
-  position: relative; display: inline-flex; width: 39px; height: 22px;
-  flex: 0 0 39px; cursor: pointer; -webkit-tap-highlight-color: transparent;
-}
-#workspaceRill .rill-hotel-switch input {
-  position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none;
-}
-#workspaceRill .rill-hotel-switch-track {
-  position: absolute; inset: 0; border-radius: 999px; background: #64748b;
-  border: 1px solid rgba(148,163,184,.65);
-  transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
-}
-#workspaceRill .rill-hotel-switch-thumb {
-  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
-  border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.28);
-  transition: transform .18s ease;
-}
-#workspaceRill .rill-hotel-switch input:checked + .rill-hotel-switch-track {
-  background: #16a34a; border-color: #4ade80; box-shadow: 0 0 8px rgba(34,197,94,.28);
-}
-#workspaceRill .rill-hotel-switch input:checked + .rill-hotel-switch-track .rill-hotel-switch-thumb {
-  transform: translateX(17px);
-}
-#workspaceRill .rill-hotel-switch input:focus-visible + .rill-hotel-switch-track {
-  outline: 2px solid #38bdf8; outline-offset: 2px;
-}
-@media (max-width: 600px) {
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(6) .rill-cost-head {
-    align-items: center !important;
-  }
-}
-</style>
-
-
-<style id="onitu-rill-mobile-transport-title-tidy-v4">
-/* RILL HP V4: judul Transport Bandara dibuat lebih ringkas secara visual.
-   Teks sumber tetap utuh; tidak mengubah konfigurasi, perhitungan, atau PDF. */
-@media (max-width: 600px) {
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(3) .rill-cost-head {
-    align-items: flex-start !important;
-    margin-bottom: 5px !important;
-    gap: 4px !important;
-  }
-
-  #workspaceRill #rillCostContainer > .rill-cost-row:nth-child(3) .rill-cost-head > span:first-child {
-    display: block !important;
-    flex: 1 1 auto !important;
-    min-width: 0 !important;
-    font-size: 10px !important;
-    line-height: 1.15 !important;
-    letter-spacing: -0.2px !important;
-    font-weight: 700 !important;
-    overflow-wrap: break-word !important;
-    word-break: normal !important;
-    text-wrap: pretty;
-  }
-}
-</style>
-
-<style id="onitu-rill-hide-pelaksana-helper-label">
-/* RILL: sembunyikan teks petunjuk saja; dropdown dan pemilihan pegawai tetap aktif. */
-#workspaceRill .rill-pelaksana-picker > .field-label {
-  display: none !important;
-}
-
-/* Rapikan jarak picker di bawah judul Pelaksanaan Perjalanan. */
-#workspaceRill .rill-pelaksana-picker {
-  margin-top: 0 !important;
-  margin-bottom: 4px !important;
-}
-
-#workspaceRill .rill-pelaksanaan-heading {
-  margin-bottom: 5px !important;
-}
-
-#workspaceRill .rill-pelaksana-trigger {
-  width: 100% !important;
-  box-sizing: border-box !important;
-}
-</style>
-
-
-
-<style id="onitu-rill-pegawai-picker-compact-v1">
-/* RILL HP: ringkas tinggi dropdown nama pegawai; fungsi pemilihan tetap sama. */
-@media (max-width: 600px) {
-  #workspaceRill .rill-pelaksana-trigger {
-    min-height: 46px !important;
-    height: auto !important;
-    padding: 8px 12px !important;
-    border-radius: 13px !important;
-    font-size: 16px !important;
-    line-height: 1.2 !important;
-    gap: 8px !important;
-  }
-
-  #workspaceRill .rill-pelaksana-chevron {
-    font-size: 17px !important;
-  }
-
-  #workspaceRill .rill-pelaksanaan-heading {
-    margin-bottom: 6px !important;
-  }
-}
-</style>
-
-
-
-<!-- PERBAIKAN TERBATAS: SCROLL KHUSUS DAFTAR PEGAWAI -->
-<style id="onitu-pegawai-inner-scroll-fix">
-  /* Header, ringkasan, dan tombol tambah tetap di luar area scroll. */
-  #workspacePegawai #v53MasterList {
-    margin-top: 12px !important; /* Turunkan kotak daftar sedikit dari ringkasan. */
-    max-height: min(52vh, 520px);
-    overflow-y: auto;
-    overflow-x: hidden;
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-gutter: stable;
-  }
-  #workspacePegawai #v53MasterList::-webkit-scrollbar { width: 6px; }
-  #workspacePegawai #v53MasterList::-webkit-scrollbar-thumb {
-    background: rgba(100, 170, 220, .55);
-    border-radius: 10px;
-  }
-  @media (max-width: 700px) {
-    #workspacePegawai #v53MasterList { max-height: 46vh; }
-  }
-</style>
-
-
-<style id="onitu-unified-bottom-gap-v6">
-@media (max-width: 600px) {
-  /* 1. Pastikan halaman non-Home (Pegawai, SPT, RILL, LHP) BISA DISCROLL */
-  html,
-  body:not(.home-no-scroll) {
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
-    height: auto !important;
-    min-height: 100dvh !important;
-    -webkit-overflow-scrolling: touch !important;
-  }
-
-  /* 2. Jarak bawah seragam untuk semua menu non-Home (Header & jarak atas tidak disentuh) */
-  body:not(.home-no-scroll) {
-    padding-bottom: calc(84px + env(safe-area-inset-bottom)) !important;
-  }
-
-  /* 3. Khusus Home (tidak discroll), rapikan hanya jarak bawah kartu terakhir ke nav */
-  body.home-no-scroll #workspaceDash .biokondi-wrap {
-    padding-bottom: 12px !important;
-    margin-bottom: 0 !important;
-  }
-
-  /* 4. Lepas kunci overflow pada keempat workspace agar ikut scroll body */
-  #workspacePegawai,
-  #workspaceSpt,
-  #workspaceRill,
-  #workspaceLhp {
-    box-sizing: border-box !important;
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 0 !important;
-    overflow: visible !important;
-    touch-action: pan-y !important;
-  }
-
-  /* 5. Khusus Data Pegawai: lepas overflow & padding sisa di wrapper list */
-  #workspacePegawai[style],
-  #workspacePegawai > *,
-  #workspacePegawai #v53MasterList,
-  #workspacePegawai .v53-list-wrap,
-  #workspacePegawai .pegawai-list,
-  #workspacePegawai .pegawai-page-container {
-    height: auto !important;
-    min-height: 0 !important;
-    max-height: none !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 0 !important;
-    overflow: visible !important;
-    touch-action: pan-y !important;
-  }
-
-  /* 6. Pastikan kolom kartu terakhir SPT, RILL, LHP tidak menambah ruang bawah */
-  #workspaceSpt > .col-stack,
-  #workspaceRill > .col-stack,
-  #workspaceLhp > .col-stack,
-  #workspaceSpt > .col-stack > *:last-child,
-  #workspaceRill > .col-stack > *:last-child,
-  #workspaceLhp > .col-stack > *:last-child {
-    height: auto !important;
-    min-height: 0 !important;
-    padding-bottom: 0 !important;
-    margin-bottom: 0 !important;
-  }
-
-  #workspaceLhp:not(.workspace-hidden) {
-    display: grid !important;
-    align-content: start !important;
-    grid-auto-rows: max-content !important;
-    height: auto !important;
-    min-height: 0 !important;
-    overflow: visible !important;
-  }
-
-  /* 7. Posisi bar navigasi bawah tetap */
-  .onitu-bottom-nav {
-    bottom: calc(8px + env(safe-area-inset-bottom)) !important;
-  }
-}
-</style>
-
-
-<style id="onitu-pegawai-card-border-radius-v1">
-/* Perbaikan visual terbatas: kotak kelompok Data Pegawai. */
-#workspacePegawai #v53MasterList .v53-group {
-  box-sizing: border-box !important;
-  border: 1px solid rgba(102, 135, 164, 0.42) !important;
-  border-radius: 22px !important;
-  overflow: hidden !important;
-}
-html[data-theme="dark"] #workspacePegawai #v53MasterList .v53-group {
-  border-color: rgba(148, 197, 233, 0.30) !important;
-  border-radius: 22px !important;
-}
-</style>
-
-
-
-<style id="onitu-pegawai-card-style-v8">
-@media (max-width: 600px) {
-  /* Pembungkus Data Pegawai: bingkai jelas dan sudut membulat. */
-  #workspacePegawai > .card,
-  #workspacePegawai .pegawai-page-container,
-  #workspacePegawai .v53-list-wrap {
-    background: rgba(255, 255, 255, 0.92) !important;
-    border: 1.5px solid #cbd5e1 !important;
-    border-radius: 20px !important;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
-    padding: 14px !important;
-  }
-
-  /* Kartu kelompok jabatan sesuai struktur aktual: .v53-group. */
-  #workspacePegawai #v53MasterList .v53-group {
-    box-sizing: border-box !important;
-    background: #ffffff !important;
-    border: 1.5px solid #cbd5e1 !important;
-    border-radius: 16px !important;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
-    margin-bottom: 12px !important;
-    overflow: hidden !important;
-  }
-
-  /* Garis pemisah antarbaris pegawai di dalam kelompok. */
-  #workspacePegawai #v53MasterList .v53-group .v53-emp-row + .v53-emp-row {
-    border-top: 1px solid #e2e8f0 !important;
-  }
-
-  /* Kotak ringkasan angka. */
-  /* Bingkai hanya untuk kartu statistik terluar.
-     Jangan terapkan ke label, angka, baris nilai, atau badge di dalamnya. */
-  #workspacePegawai .stat-box {
-    border: 1.5px solid #dbe4ef !important;
-    border-radius: 14px !important;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
-  }
-
-  /* Kotak header Data Pegawai + Tambah Pegawai (versi lebih tegas & membulat) */
-  #workspacePegawai .card-header,
-  #workspacePegawai .pegawai-header,
-  #workspacePegawai .v53-header,
-  #workspacePegawai .v53-master-head,
-  #workspacePegawai > .card > div:first-child {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    min-height: 62px !important;
-    padding: 10px 14px !important;
-    margin: 0 0 12px 0 !important;
-    border: 1px solid rgba(148, 163, 184, 0.55) !important;
-    border-radius: 16px !important;
-    background: rgba(255, 255, 255, 0.96) !important;
-    box-shadow: 0 8px 20px rgba(36, 74, 115, 0.08), inset 0 1px 0 #ffffff !important;
-    box-sizing: border-box !important;
-    gap: 10px !important;
-    overflow: visible !important;
-  }
-
-  /* Tombol Tambah Pegawai: hilangkan margin/offset bawaan. */
-  #workspacePegawai .btn-tambah-pegawai,
-  #workspacePegawai #btnTambahPegawaiPopup,
-  #workspacePegawai button[onclick*="Tambah" i],
-  #workspacePegawai button[onclick*="add" i] {
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 40px !important;
-    margin: 0 !important;
-    padding: 0 18px !important;
-    line-height: 1 !important;
-    vertical-align: middle !important;
-    transform: none !important;
-    align-self: center !important;
-  }
-}
-</style>
 
 </body>
 </html>
