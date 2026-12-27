@@ -4123,29 +4123,11 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
               <label class="field-label">Tanggal SPT</label>
               <input type="date" id="tglDitetapkan" class="glass-input" />
             </div>
-            <div>
+            <div hidden>
               <label class="field-label">Nomor Surat Tugas</label>
               <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
             </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- KOLOM TENGAH -->
-    <div class="col-stack">
-     
-      <!-- PENANDATANGANAN SPT -->
-      <div class="glass-card master-style-card card-bottom-sym">
-        <div>
-          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-            <div class="card-title">Penandatanganan SPT</div>
-            <label class="ttd-switch" title="ON: TTE | OFF: TTB">
-              <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
-              <span class="ttd-slider"></span>
-            </label>
-          </div>
-
-          <div class="signer-tabs">
+			  <div class="signer-tabs">
             <button type="button" class="signer-tab" onclick="setJenisSpt('BAPPEDA', this)">
               <strong>BAPPEDA</strong>
               <span>Kepala Badan</span>
@@ -4158,6 +4140,23 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
               <strong>BUPATI</strong>
               <span>Kepala Daerah</span>
             </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM TENGAH -->
+    <div class="col-stack">
+     
+      <!-- PENANDATANGANAN SPT -->
+      <div class="glass-card master-style-card card-bottom-sym" hidden>
+        <div>
+          <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+            <div class="card-title">Penandatanganan SPT</div>
+            <label class="ttd-switch" title="ON: TTE | OFF: TTB">
+              <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
+              <span class="ttd-slider"></span>
+            </label>
           </div>
 
           <div class="form-grid-2" style="margin-bottom:10px;">
@@ -4195,8 +4194,12 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
     <div class="col-stack">
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card master-style-card card-grow">
-        <div class="card-header">
+        <div class="card-header" style="display:flex; align-items:center; justify-content:space-between;">
           <div class="card-title">💾 Unduh SPT</div>
+			<label class="ttd-switch" title="ON: TTE | OFF: TTB">
+    <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
+    <span class="ttd-slider"></span>
+</label>
         </div>
         <div style="display: none;">
   <label class="field-label">Margins</label>
