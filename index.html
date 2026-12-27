@@ -3927,9 +3927,45 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
       .rill-subtotal-pill { grid-column: 1 / -1 !important; width: 100% !important; }
       .popup-pegawai-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     }
+	  
+/* Perbesar tulisan & saklar di dalam popup Pejabat */
+#modalPilihPejabat #modalPejabatList {
+    gap: 12px !important;
+    transform: none !important;
+}
 
+/* Kotak tiap baris pejabat */
+#modalPilihPejabat #modalPejabatList > * {
+    padding: 14px 16px !important;
+    min-height: 62px !important;
+    align-items: center !important;
+}
 
-  
+/* Tulisan jabatan (baris atas: Bupati Kolaka Timur, dll) */
+#modalPilihPejabat #modalPejabatList strong,
+#modalPilihPejabat #modalPejabatList b,
+#modalPilihPejabat #modalPejabatList .pejabat-title,
+#modalPilihPejabat #modalPejabatList > * > div:first-child > div:first-child {
+    font-size: 16px !important;
+    line-height: 1.3 !important;
+}
+
+/* Tulisan nama (baris bawah: Abdul Azis / H. Yosep Sahaka) */
+#modalPilihPejabat #modalPejabatList small,
+#modalPilihPejabat #modalPejabatList span,
+#modalPilihPejabat #modalPejabatList > * > div:first-child > div:last-child {
+    font-size: 14px !important;
+    line-height: 1.3 !important;
+}
+
+/* Perbesar ukuran saklar di sebelah kanan */
+#modalPilihPejabat #modalPejabatList .ttd-switch,
+#modalPilihPejabat #modalPejabatList label {
+    transform: scale(1.22) !important;
+    transform-origin: right center !important;
+    flex-shrink: 0 !important;
+}
+
 </style>
 </head>
 <body>
