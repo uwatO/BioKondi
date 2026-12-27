@@ -18,7 +18,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
-  <!-- <script src="arial-normal.js"></script> -->
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -3929,20 +3928,7 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
       .popup-pegawai-stats { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
     }
 
-    /* Saklar TTE / TTB */
-    .ttd-switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; cursor: pointer; }
-    .ttd-switch input { opacity: 0; width: 0; height: 0; }
-    .ttd-slider { position: absolute; inset: 0; background-color: #cbd5e1; border-radius: 999px; transition: 0.25s; }
-    .ttd-slider::before {
-      content: ""; position: absolute; height: 20px; width: 20px; left: 3px; bottom: 3px;
-      background-color: #ffffff; border-radius: 50%; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: 0.25s;
-    }
-    .ttd-switch input:checked + .ttd-slider { background: linear-gradient(135deg, #00A8E8, #0077b6); }
-    .ttd-switch input:checked + .ttd-slider::before { transform: translateX(22px); }
-    .lhp-textarea { width:100%; min-height:62px; height:62px; resize:vertical; box-sizing:border-box; padding:8px 11px; line-height:1.35; }
-    .popup-pegawai-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 8px; }
-    .popup-stat-filter { text-align: left; cursor: pointer; padding: 7px 9px !important; }
-    .popup-stat-filter.active { border-color: #0284c7 !important; background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 100%) !important; }
+
   
 </style>
 </head>
@@ -4541,10 +4527,6 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
         .replace(/"/g, "&quot;");
     }
 
-    function getDaftarUser() {
-      try { return JSON.parse(localStorage.getItem("onitu_users") || "[]"); }
-      catch { return []; }
-    }
 
     function terapkanSesiLogin(role, nama) {
       const gate = document.getElementById("loginSuperAdmin");
@@ -4592,35 +4574,7 @@ function prosesLogoutOnitu() {
   document.getElementById("loginSuperAdmin").style.display = "flex";
 }
 
-    function togglePasswordVisibility(inputId, tombol) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      const tampil = input.type === "password";
-      input.type = tampil ? "text" : "password";
-      tombol.textContent = tampil ? "◉" : "👁";
-    }
 
-    function simpanUserBaru() {
-      const username = document.getElementById("usrUsername").value.trim();
-      const nama = document.getElementById("usrFullname").value.trim();
-      const pass = document.getElementById("usrPass").value;
-      const konfirm = document.getElementById("usrConfirm").value;
-      const aktif = document.getElementById("usrAktif").checked;
-
-      if (!username || !pass) return alert("Username dan Password wajib diisi.");
-      if (pass !== konfirm) return alert("Konfirmasi Password tidak cocok.");
-      if (username.toLowerCase() === SUPER_ADMIN_USER) return alert("Username sudah dipakai Super Admin.");
-
-      const daftar = getDaftarUser().filter(x => x.username !== username);
-      daftar.push({ username, nama: nama || username, password: pass, aktif });
-      localStorage.setItem("onitu_users", JSON.stringify(daftar));
-
-      document.getElementById("usrUsername").value = "";
-      document.getElementById("usrFullname").value = "";
-      document.getElementById("usrPass").value = "";
-      document.getElementById("usrConfirm").value = "";
-      alert(`User '${username}' berhasil disimpan.`);
-    }
 
     // =========================================================================
     // 2. DATA MASTER PEGAWAI & KONFIGURASI SPT
@@ -4852,10 +4806,6 @@ function prosesLogoutOnitu() {
       renderModalPegawai();
     }
 
-    function kosongkanPilihan() {
-      selectedIds = [];
-      renderAssignedEmployees();
-    }
 
     function posisikanPopupKeAnchor(popupEl, anchorEl, placement = "below") {
       if (!popupEl) return;
@@ -5858,33 +5808,6 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       });
     }
 
-    async function ubahGambarLampiranKePdf(file, formatKertas) {
-      const { jsPDF } = window.jspdf;
-      const dataUrl = await bacaFileSebagaiDataUrl(file);
-      const img = await muatGambarDariDataUrl(dataUrl);
-      const maxSide = 1800;
-      const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
-      const canvas = document.createElement("canvas");
-      canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
-      canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
-      const ctx = canvas.getContext("2d", { alpha: false });
-      ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const jpegData = canvas.toDataURL("image/jpeg", 0.68);
-
-      const isF4 = String(formatKertas).toUpperCase() === "F4";
-      const page = isF4 ? [210, 330] : "a4";
-      const docLampiran = new jsPDF({ orientation: "portrait", unit: "mm", format: page, compress: true });
-      const pageW = isF4 ? 210 : 210;
-      const pageH = isF4 ? 330 : 297;
-      const margin = 10;
-      const ratio = Math.min((pageW - margin * 2) / canvas.width, (pageH - margin * 2) / canvas.height);
-      const drawW = canvas.width * ratio;
-      const drawH = canvas.height * ratio;
-      docLampiran.addImage(jpegData, "JPEG", (pageW - drawW) / 2, (pageH - drawH) / 2, drawW, drawH, undefined, "MEDIUM");
-      return docLampiran.output("arraybuffer");
-    }
 
     async function gabungkanSptDenganLampiran(docSpt, files) {
       if (!window.PDFLib || !window.PDFLib.PDFDocument) {
@@ -6141,55 +6064,6 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       set("lhpJabatan", jabatan.join(", "));
     }
 
-    function unduhPdfLhp() {
-      if (!window.jspdf?.jsPDF) { alert("Pustaka PDF belum tersedia. Periksa koneksi internet lalu coba lagi."); return; }
-      const get = id => (document.getElementById(id)?.value || "").trim();
-      const required = ["lhpHasil", "lhpCapaian", "lhpSaran"];
-      const missing = required.filter(id => !get(id));
-      if (missing.length) { alert("Lengkapi bagian III. Hasil, IV. Manfaat yang diperoleh, dan V. Kesimpulan dan Saran sebelum mencetak LHP."); return; }
-      if (!get("lhpNama")) { alert("Pilih pegawai yang ditugaskan pada modul SPT terlebih dahulu."); return; }
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
-      const pageW = 210, left = 20, right = 190;
-      let y = 18;
-      const line = (label, value) => {
-        doc.setFont("helvetica", "bold"); doc.text(label, left, y);
-        doc.setFont("helvetica", "normal");
-        const lines = doc.splitTextToSize(value || "-", 115);
-        doc.text(lines, 72, y); y += Math.max(7, lines.length * 5.5);
-      };
-      const section = (title, value) => {
-        y += 2; doc.setFont("helvetica", "bold"); doc.text(title, left, y); y += 6;
-        doc.setFont("helvetica", "normal");
-        const lines = doc.splitTextToSize(value || "-", 170);
-        lines.forEach(txt => { if (y > 275) { doc.addPage(); y = 20; } doc.text(txt, left, y); y += 5.2; });
-        y += 4;
-      };
-      doc.setFont("helvetica", "bold"); doc.setFontSize(14);
-      doc.text("LAPORAN HASIL PERJALANAN DINAS", pageW/2, y, { align:"center" }); y += 7;
-      doc.setFontSize(10); doc.setFont("helvetica", "normal");
-      doc.text("BAPPEDA LITBANG KAB. KOLAKA TIMUR", pageW/2, y, { align:"center" }); y += 5;
-      doc.setDrawColor(40); doc.line(left, y, right, y); y += 9;
-      doc.setFontSize(10);
-      line("Nama Pelaksana", get("lhpNama"));
-      line("Jabatan", get("lhpJabatan"));
-      line("Tempat Tujuan", get("lhpTujuan"));
-      line("Tanggal Berangkat", get("lhpBerangkat"));
-      line("Tanggal Kembali", get("lhpKembali"));
-      line("Tanggal Laporan", get("lhpTanggal"));
-      section("I. DASAR", get("lhpDasar"));
-      section("II. MAKSUD DAN TUJUAN", get("lhpMaksud"));
-      section("III. HASIL", get("lhpHasil"));
-      section("IV. MANFAAT YANG DIPEROLEH", get("lhpCapaian"));
-      section("V. KESIMPULAN DAN SARAN", get("lhpSaran"));
-      if (y > 245) { doc.addPage(); y = 20; }
-      y += 8; doc.text("Tirawuta, " + (get("lhpTanggal") || "........................"), right, y, { align:"right" });
-      y += 8; doc.text("Pelaksana Perjalanan Dinas,", right, y, { align:"right" });
-      y += 24; doc.setFont("helvetica", "bold"); doc.text(get("lhpNama"), right, y, { align:"right" });
-      doc.setFont("helvetica", "normal");
-      const safe = (get("lhpNama") || "Pelaksana").replace(/[^a-z0-9]+/gi,"_").replace(/^_|_$/g,"");
-      doc.save(`LHP_${safe || "Perjalanan_Dinas"}.pdf`);
-    }
 
     function getJumlahHariSptAngka() {
       const t1Val = document.getElementById("tglBerangkat")?.value;
@@ -6387,21 +6261,6 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       return total;
     }
 
-    function resetBiayaRill() {
-      const jmlHari = getJumlahHariSptAngka();
-      rillState.items.forEach(it => {
-        it.satuan = 0;
-        if (it.no === 1) {
-          it.qty = jmlHari;
-        } else if (it.no === 6) {
-          it.qty = Math.max(0, jmlHari - 1);
-          it.tanpaBuktiHotel = true;
-        } else {
-          it.qty = 1;
-        }
-      });
-      renderRillCostForm();
-    }
 
     function getRillPayloadData() {
       const empId = document.getElementById("rillSelectPegawai")?.value || rillState.selectedEmpId || "";
@@ -6557,17 +6416,6 @@ function bukaDokumenHtml(fileName) {
     }
 
 
-    function bukaMasterPegawaiV53() {
-      const modal = document.getElementById("v53MasterModal");
-      if (!modal) return;
-      modal.classList.add("open");
-      modal.setAttribute("aria-hidden", "false");
-      updateStatistik();
-      renderMasterPegawaiV53();
-      const dialog = modal.querySelector(".v53-master-dialog");
-      const anchor = document.getElementById("btnNavDataPegawai");
-      requestAnimationFrame(() => posisikanPopupKeAnchor(dialog, anchor, "below"));
-    }
 
     function tutupMasterPegawaiV53() {
       const modal = document.getElementById("v53MasterModal");
