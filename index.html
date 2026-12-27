@@ -5199,6 +5199,21 @@ html.dark #modalPilihPejabat .modal-emp-item strong {
   justify-content: space-between !important;
   z-index: 950 !important;
 }
+
+/* === PERBAIKAN KOTAK DATA PEGAWAI (MEMBULAT & TEGAS) === */
+#workspacePegawai header.v53-master-head {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 60px !important;
+  padding: 10px 14px !important;
+  margin: 0 0 12px 0 !important;
+  border: 1px solid rgba(148, 163, 184, 0.55) !important;
+  border-radius: 16px !important;
+  background: rgba(255, 255, 255, 0.96) !important;
+  box-shadow: 0 8px 20px rgba(36, 74, 115, 0.08), inset 0 1px 0 #ffffff !important;
+  box-sizing: border-box !important;
+}
 </style>
 </head>
 <body>
@@ -9759,9 +9774,7 @@ html[data-theme="dark"] #workspacePegawai #v53MasterList .v53-group {
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04) !important;
   }
 
-  /* Kotak header Data Pegawai + Tambah Pegawai.
-     Selector .v53-master-head dipertahankan karena itulah class header
-     yang digunakan oleh struktur HTML aktual ONITU. */
+  /* Kotak header Data Pegawai + Tambah Pegawai (versi lebih tegas & membulat) */
   #workspacePegawai .card-header,
   #workspacePegawai .pegawai-header,
   #workspacePegawai .v53-header,
@@ -9772,12 +9785,14 @@ html[data-theme="dark"] #workspacePegawai #v53MasterList .v53-group {
     justify-content: space-between !important;
     min-height: 62px !important;
     padding: 10px 14px !important;
-    margin: 0 !important;
-    border: 1.5px solid #cbd5e1 !important;
+    margin: 0 0 12px 0 !important;
+    border: 1px solid rgba(148, 163, 184, 0.55) !important;
     border-radius: 16px !important;
-    background: #ffffff !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 8px 20px rgba(36, 74, 115, 0.08), inset 0 1px 0 #ffffff !important;
     box-sizing: border-box !important;
     gap: 10px !important;
+    overflow: visible !important;
   }
 
   /* Tombol Tambah Pegawai: hilangkan margin/offset bawaan. */
