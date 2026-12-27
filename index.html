@@ -4127,17 +4127,20 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
               <label class="field-label">Nomor Surat Tugas</label>
               <input type="text" id="nomorUrutSpt" class="glass-input" placeholder="Kosongkan jika belum ada" />
             </div>
-			  <div class="signer-tabs">
-            <button type="button" class="signer-tab" onclick="setJenisSpt('BAPPEDA', this)">
-              <strong>BAPPEDA</strong>
-              </button>
-            <button type="button" class="signer-tab" onclick="setJenisSpt('SEKDA', this)">
-              <strong>SEKDA</strong>
-              </button>
-            <button type="button" class="signer-tab" onclick="setJenisSpt('BUPATI', this)">
-              <strong>BUPATI</strong>
-              </button>
-          </div>
+			  <div>
+    <label class="field-label">Penandatangan</label>
+    <div class="signer-tabs" style="margin:0; padding:3px; height:42px; align-items:stretch;">
+        <button type="button" class="signer-tab" style="padding:0 4px; font-size:11px; display:flex; align-items:center; justify-content:center;" onclick="setJenisSpt('BAPPEDA', this)">
+            <strong>BAPPEDA</strong>
+        </button>
+        <button type="button" class="signer-tab" style="padding:0 4px; font-size:11px; display:flex; align-items:center; justify-content:center;" onclick="setJenisSpt('SEKDA', this)">
+            <strong>SEKDA</strong>
+        </button>
+        <button type="button" class="signer-tab" style="padding:0 4px; font-size:11px; display:flex; align-items:center; justify-content:center;" onclick="setJenisSpt('BUPATI', this)">
+            <strong>BUPATI</strong>
+        </button>
+    </div>
+</div>
         </div>
       </div>
     </div>
@@ -4146,7 +4149,7 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
     <div class="col-stack">
      
       <!-- PENANDATANGANAN SPT -->
-      <div class="glass-card master-style-card card-bottom-sym" hidden>
+      <div class="glass-card master-style-card card-bottom-sym" style="display: none !important;">
         <div>
           <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
             <div class="card-title">Penandatanganan SPT</div>
