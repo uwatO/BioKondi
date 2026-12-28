@@ -4488,31 +4488,21 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
     <!-- KOLOM KANAN RILL: PENANDATANGAN, ARSIP & UNDUH PDF F4 -->
     <div class="col-stack">
    
-      <!-- PENANDATANGAN RILL -->
-      <div class="glass-card master-style-card">
-        <div class="card-header">
-          <div class="card-title">✒️ Penandatangan</div>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-      <div>
-        <label class="field-label">Bendahara</label>
-        <input type="text" id="rillBendaharaNama" class="glass-input" readonly value="Otomatis dari Master Pegawai" style="font-size:12.5px;" />
+    <!-- PENANDATANGAN RILL (disembunyikan agar nilai & fungsi cetak tetap aman) -->
+      <div style="display:none;" aria-hidden="true">
+        <input type="text" id="rillBendaharaNama" readonly value="Otomatis dari Master Pegawai" />
+        <input type="text" id="rillMengetahuiNama" readonly value="Otomatis dari Master Pegawai" />
       </div>
-      <div>
-        <label class="field-label">Kepala Badan</label>
-        <input type="text" id="rillMengetahuiNama" class="glass-input" readonly value="Otomatis dari Master Pegawai" style="font-size:12.5px;" />
-      </div>
-    </div>
 
-      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
-        <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px;" onclick="bukaDokumenHtml('rill.html')">
+      <!-- TOMBOL RILL & TBK (tanpa card pembungkus, seragam dengan tombol LHP & SPD) -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+        <button type="button" class="btn-download-big" onclick="bukaDokumenHtml('rill.html')">
           RILL
         </button>
-        <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('tbk.html')">
+        <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('tbk.html')">
           TBK
         </button>
-        </div>
-    </div>
+      </div>
 
   </main>
 <!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
