@@ -6776,11 +6776,14 @@ Object.keys(grouped).forEach(namaKelompok => {
     }
 
     function tutupFormMasterV53() {
-      const overlay = document.getElementById("v53FormOverlay");
-      if (!overlay) return;
-      overlay.classList.remove("open");
-      overlay.setAttribute("aria-hidden", "true");
+    const overlay = document.getElementById("v53FormOverlay");
+    if (!overlay) return;
+    if (document.activeElement && overlay.contains(document.activeElement)) {
+        document.activeElement.blur();
     }
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+}
 
     async function hapusPegawaiV53(index) {
       const emp = masterPegawai[index];
