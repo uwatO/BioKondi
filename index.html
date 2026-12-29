@@ -4538,41 +4538,41 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
 
   </main>
 <!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
-  <main class="workspace-grid workspace-hidden" id="workspaceLhp" style="grid-template-columns: 1fr; max-width: 720px; overflow: hidden; overscroll-behavior: none; touch-action: none; padding-bottom: calc(96px + env(safe-area-inset-bottom)) !important;">
-    <div class="col-stack" style="gap: 8px !important;">
+  <main class="workspace-grid workspace-hidden" id="workspaceLhp" style="grid-template-columns: 1fr; max-width: 720px; height: calc(100dvh - 76px); display: flex; flex-direction: column; overflow: hidden; overscroll-behavior: none; touch-action: none; padding-bottom: calc(78px + env(safe-area-inset-bottom)) !important;">
+    <div class="col-stack" style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px !important;">
       <!-- ISIAN LHP -->
-      <div class="glass-card master-style-card" id="rillLhpCard" style="padding: 12px 14px !important; margin-bottom: 0 !important;">
-        <div class="card-header" style="margin-bottom: 6px !important;">
+      <div class="glass-card master-style-card" id="rillLhpCard" style="flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 14px 16px !important; margin-bottom: 0 !important;">
+        <div class="card-header" style="margin-bottom: 8px !important; flex-shrink: 0;">
           <div class="card-title">📑 Laporan Hasil Perjalanan</div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:5px;">
-          <div>
-            <label class="field-label" style="margin-bottom:2px; display:block;">Dasar Surat</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpDasar" placeholder="Otomatis dari Dasar Surat SPT..." readonly style="height:54px !important; min-height:54px !important; max-height:54px !important; padding:6px 10px !important; font-size:12px !important; line-height:1.28 !important;"></textarea>
+        <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px;">
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column;">
+            <label class="field-label" style="margin-bottom:3px; display:block; flex-shrink:0;">Dasar Surat</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpDasar" placeholder="Otomatis dari Dasar Surat SPT..." readonly style="flex:1; min-height:0 !important; height:auto !important; max-height:none !important; padding:8px 10px !important; font-size:12.5px !important; line-height:1.35 !important; resize:none;"></textarea>
           </div>
-          <div>
-            <label class="field-label" style="margin-bottom:2px; display:block;">Maksud Perjalanan</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpMaksud" placeholder="Otomatis dari Maksud Perjalanan SPT..." readonly style="height:48px !important; min-height:48px !important; max-height:48px !important; padding:6px 10px !important; font-size:12px !important; line-height:1.28 !important;"></textarea>
+          <div style="flex: 1; min-height: 0; display: flex; flex-direction: column;">
+            <label class="field-label" style="margin-bottom:3px; display:block; flex-shrink:0;">Maksud Perjalanan</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpMaksud" placeholder="Otomatis dari Maksud Perjalanan SPT..." readonly style="flex:1; min-height:0 !important; height:auto !important; max-height:none !important; padding:8px 10px !important; font-size:12.5px !important; line-height:1.35 !important; resize:none;"></textarea>
           </div>
-          <div>
-            <label class="field-label" style="margin-bottom:2px; display:block;">Hasil</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpHasil" placeholder="Tuliskan hasil pelaksanaan perjalanan dinas..." style="height:50px !important; min-height:50px !important; max-height:50px !important; padding:6px 10px !important; font-size:12px !important; line-height:1.28 !important;"></textarea>
+          <div style="flex: 1.2; min-height: 0; display: flex; flex-direction: column;">
+            <label class="field-label" style="margin-bottom:3px; display:block; flex-shrink:0;">Hasil</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpHasil" placeholder="Tuliskan hasil pelaksanaan perjalanan dinas..." style="flex:1; min-height:0 !important; height:auto !important; max-height:none !important; padding:8px 10px !important; font-size:12.5px !important; line-height:1.35 !important; resize:none;"></textarea>
           </div>
-          <div>
-            <label class="field-label" style="margin-bottom:2px; display:block;">Manfaat yang diperoleh</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpCapaian" placeholder="Tuliskan manfaat yang diperoleh dari perjalanan dinas..." style="height:50px !important; min-height:50px !important; max-height:50px !important; padding:6px 10px !important; font-size:12px !important; line-height:1.28 !important;"></textarea>
+          <div style="flex: 1.2; min-height: 0; display: flex; flex-direction: column;">
+            <label class="field-label" style="margin-bottom:3px; display:block; flex-shrink:0;">Manfaat yang diperoleh</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpCapaian" placeholder="Tuliskan manfaat yang diperoleh dari perjalanan dinas..." style="flex:1; min-height:0 !important; height:auto !important; max-height:none !important; padding:8px 10px !important; font-size:12.5px !important; line-height:1.35 !important; resize:none;"></textarea>
           </div>
-          <div>
-            <label class="field-label" style="margin-bottom:2px; display:block;">Kesimpulan dan Saran</label>
-            <textarea class="glass-textarea lhp-textarea" id="lhpSaran" placeholder="Tuliskan kesimpulan dan saran..." style="height:50px !important; min-height:50px !important; max-height:50px !important; padding:6px 10px !important; font-size:12px !important; line-height:1.28 !important;"></textarea>
+          <div style="flex: 1.2; min-height: 0; display: flex; flex-direction: column;">
+            <label class="field-label" style="margin-bottom:3px; display:block; flex-shrink:0;">Kesimpulan dan Saran</label>
+            <textarea class="glass-textarea lhp-textarea" id="lhpSaran" placeholder="Tuliskan kesimpulan dan saran..." style="flex:1; min-height:0 !important; height:auto !important; max-height:none !important; padding:8px 10px !important; font-size:12.5px !important; line-height:1.35 !important; resize:none;"></textarea>
           </div>
         </div>
       </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button type="button" class="btn-download-big" style="height:44px !important; background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="bukaDokumenHtml('lhp.html')">
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; flex-shrink:0;">
+        <button type="button" class="btn-download-big" style="height:46px !important; background:linear-gradient(135deg, #334155 0%, #1e40af 100%) !important;" onclick="bukaDokumenHtml('lhp.html')">
           Cetak
         </button>
-        <button type="button" class="btn-download-big" style="height:44px !important; font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="bukaDokumenHtml('spd.html')">
+        <button type="button" class="btn-download-big" style="height:46px !important; font-size:12px; padding:0 6px; background:linear-gradient(135deg, #075985 0%, #0369a1 100%) !important;" onclick="bukaDokumenHtml('spd.html')">
           SPD
         </button>
       </div>
