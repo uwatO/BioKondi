@@ -4136,9 +4136,9 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
         <img src="./onitu-kumbang.webp" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/uwato/onitu/main/onitu-kumbang.webp';" alt="Logo ONITU" style="width:72px;height:72px;object-fit:contain;" />
       </div>
       <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
-        <h2 style="color:#0f172a; font-size:1.25rem; line-height:1.2; margin:0;">Welcome, Onitu!</h2>
-        <p style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">🪓</p>
-        <strong style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Sign in to Pasaku</strong>
+        <h2 style="color:#0f172a; font-size:1.25rem; line-height:1.2; margin:0;">Welcome, Pasaku!</h2>
+        <p style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;"></p>
+        <strong style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Sign in to Sumaku</strong>
       </div>
 
       <div style="text-align:left;margin-bottom:12px;">
@@ -4204,7 +4204,7 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
             <span id="dashClock" style="font-size:48px; font-weight:800; letter-spacing:-0.5px; line-height:1;">--:--</span>
             <span style="padding:4px 12px; border-radius:8px; background:rgba(2,132,199,0.12); color:#0284c7; font-size:13px; font-weight:700;">WITA</span>
           </div>
-          <div style="font-size:15px; font-weight:700; margin-top:4px;">Bappeda Litbang Kab. Kolaka Timur</div>
+          <div style="font-size:15px; font-weight:700; margin-top:4px;">SUMAKU TAWARO MEDAI</div>
           <div style="font-size:13px; color:#64748b;">📍 Tirawuta, Kolaka Timur</div>
         </div>
         <!-- GAMBAR KUMBANG TRANSPARAN -->
@@ -4437,8 +4437,8 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
             Download
           </button>
           <button type="button" id="btnShareWaSpt" class="btn-download-big" style="background:linear-gradient(135deg, #16a34a 0%, #22c55e 100%) !important;" onclick="unduhPdfSptPersisIndex7('wa')">
-            Send via WhatsApp
-          </button>
+            WhatsApp
+          </button
         </div>
       </div>
     </div>
@@ -6925,7 +6925,7 @@ Object.keys(grouped).forEach(namaKelompok => {
       if (online === true) {
         el.style.background = "rgba(34,197,94,0.18)";
         el.style.color = "#15803d";
-        el.textContent = text || "🟢 ONITU-CLOUD";
+        el.textContent = text || "🟢 UWATO-CLOUD";
       } else if (online === false) {
         el.style.background = "rgba(239,68,68,0.18)";
         el.style.color = "#b91c1c";
@@ -6969,7 +6969,7 @@ Object.keys(grouped).forEach(namaKelompok => {
           renderAssignedEmployees();
           renderRillDropdowns();
         }
-        setStatusNetBadge(true, "🟢 ONITU-CLOUD");
+        setStatusNetBadge(true, "🟢 UWATO-CLOUD");
       } catch (e) {
         setStatusNetBadge(false, "🔴 Mode Lokal");
       }
@@ -7097,10 +7097,10 @@ async function loadTirawutaWeather() {
   <!-- FLOATING BOTTOM NAVIGATION BAR (PEGAWAI DI ANTARA HOME DAN SPT) -->
   <nav class="onitu-bottom-nav" role="tablist" aria-label="Pilih Modul Dokumen">
     <button type="button" class="onitu-nav-btn active" id="navBtnDash" onclick="switchOnituModule('DASH')">
-      <span class="nav-ico">🏠</span><span>Home</span>
+      <span class="nav-ico">🏠</span><span>HOME</span>
     </button>
     <button type="button" class="onitu-nav-btn" id="navBtnPegawai" onclick="switchOnituModule('PEGAWAI')">
-      <span class="nav-ico">👥</span><span>Pegawai</span>
+      <span class="nav-ico">👥</span><span>PEGAWAI</span>
     </button>
     <button type="button" class="onitu-nav-btn" id="navBtnSpt" onclick="switchOnituModule('SPT')">
       <span class="nav-ico">📋</span><span>SPT</span>
