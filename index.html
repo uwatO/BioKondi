@@ -4191,66 +4191,85 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
   <!-- MAIN 3-COLUMN WORKSPACE (MODUL SPT - TAMPIL AWAL) -->
   
   <!-- DASHBOARD UTAMA (iOS 27 LIQUID GLASS — TAMPIL AWAL) -->
-  <section class="dashboard-container" id="workspaceDash">
-    <div class="dash-stats-row">
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">Total Pegawai</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatTotal">38</span>
-          <span class="stat-badge-asn">ASN</span>
+    <!-- DASHBOARD UTAMA — KONSEP 1: BENTO KONTEKSTUAL TIRAWUTA -->
+<section class="dashboard-container" id="workspaceDash" style="display:flex; flex-direction:column; gap:12px; padding-bottom:0; margin-bottom:0; min-height:calc(100vh - 180px);">
+
+    <!-- KARTU SAPAAN & JAM -->
+   <div class="glass-card" style="flex:1; justify-content:center; padding:22px 20px; border-radius:22px; display:flex; flex-direction:column; gap:8px; margin-bottom:0;">
+      <!-- BARIS ATAS: KIRI (TEKS & JAM) + KANAN (GAMBAR KUMBANG) -->
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+        <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
+          <div id="dashGreeting" style="font-size:17px; font-weight:700; color:#0284c7;">Selamat Pagi</div>
+          <div style="display:flex; align-items:baseline; gap:10px;">
+            <span id="dashClock" style="font-size:48px; font-weight:800; letter-spacing:-0.5px; line-height:1;">--:--</span>
+            <span style="padding:4px 12px; border-radius:8px; background:rgba(2,132,199,0.12); color:#0284c7; font-size:13px; font-weight:700;">WITA</span>
+          </div>
+          <div style="font-size:15px; font-weight:700; margin-top:4px;">Bappeda Litbang Kab. Kolaka Timur</div>
+          <div style="font-size:13px; color:#64748b;">📍 Tirawuta, Kolaka Timur</div>
+        </div>
+        <!-- GAMBAR KUMBANG TRANSPARAN -->
+        <img src="onitu-kumbang.webp" alt="Logo ONITU" style="width:76px; height:76px; object-fit:contain; flex-shrink:0; filter:drop-shadow(0 6px 10px rgba(0,0,0,0.12));">
+      </div>
+
+      <hr style="border:none; border-top:1px solid rgba(148,163,184,0.22); margin:12px 0 8px;">
+      <div id="dashQuote" style="font-size:13.5px; color:#475569; line-height:1.5; text-align:justify;">
+        Kumbang sagu adalah serangga dari kelompok kumbang yang dikenal memiliki larva yang hidup dan berkembang di dalam batang pohon sagu yang membusuk atau mengalami pelapukan. Kumbang ini termasuk keluarga Curculionidae (kumbang moncong), khususnya genus Rhynchophorus.
+      </div>
+    </div>
+
+    <!-- DUA KARTU: CUACA TIRAWUTA & SIKLUS MATAHARI -->
+<div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:0;">
+      
+      <!-- CUACA -->
+            <div class="glass-card" style="padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; justify-content:center; gap:10px; margin-bottom:0;">
+        <div style="font-size:14px; font-weight:700;">Cuaca Tirawuta</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="dashWeatherIcon" style="font-size:36px; line-height:1;">⛅</span>
+          <span id="dashTemp" style="font-size:30px; font-weight:800;">--°C</span>
+        </div>
+        <div id="dashWeatherDesc" style="font-size:13.5px; font-weight:600; color:#475569;">Memuat...</div>
+        <div style="font-size:12px; color:#64748b;">Elevation: 142 MDPL</div>
+      </div>
+
+      <!-- SIKLUS MATAHARI -->
+            <div class="glass-card" style="padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; justify-content:center; gap:14px; margin-bottom:0;">
+        <div style="font-size:14px; font-weight:700;">Siklus Matahari</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:26px;">🌅</span>
+          <div>
+            <div style="font-size:12px; color:#64748b;">Terbit:</div>
+            <div id="dashSunrise" style="font-size:14.5px; font-weight:700;">05:45 WITA</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span style="font-size:26px;">🌇</span>
+          <div>
+            <div style="font-size:12px; color:#64748b;">Terbenam:</div>
+            <div id="dashSunset" style="font-size:14.5px; font-weight:700;">17:58 WITA</div>
+          </div>
         </div>
       </div>
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">PNS</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatPns">16</span>
-          <span class="stat-badge-aktif">Aktif</span>
+    </div>
+  
+    <!-- KARTU INFO LOKASI & LINGKUNGAN (JARAK BAWAH DISAMAKAN DENGAN MENU SPT) -->
+    <div class="glass-card" style="flex:1; justify-content:center; padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; gap:16px; margin-bottom:0;">
+      <div style="font-size:15px; font-weight:700;">📍 Info Lokasi &amp; Lingkungan</div>
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; text-align:left;">
+        <div>
+          <div style="font-size:12px; color:#64748b; margin-bottom:4px;">⛰️ Ketinggian</div>
+          <div style="font-size:16px; font-weight:800;">142 MDPL</div>
         </div>
-      </div>
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">PPPK Penuh Waktu</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatPppkPenuh">13</span>
-          <span class="stat-badge-aktif">Aktif</span>
+        <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
+          <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💧 Kelembapan</div>
+          <div id="dashHumidity" style="font-size:16px; font-weight:800;">--%</div>
         </div>
-      </div>
-      <div class="glass-card dash-stat-card">
-        <div class="dash-stat-label">PPPK Paruh Waktu</div>
-        <div class="dash-stat-val-row">
-          <span class="dash-stat-num" id="dashStatPppkParuh">9</span>
-          <span class="stat-badge-warn">Aktif</span>
+        <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
+          <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💨 Angin</div>
+          <div id="dashWind" style="font-size:16px; font-weight:800;">-- km/j</div>
         </div>
       </div>
     </div>
 
-    <div class="dash-menu-grid">
-      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('SPT')">
-        <div class="dash-menu-top">
-          <span class="dash-menu-icon spt">📋</span>
-          <span class="dash-menu-arrow">→</span>
-        </div>
-        <div class="dash-menu-title">SPT / Surat Tugas</div>
-        <div class="dash-menu-desc">Susun dasar surat, pilih pegawai, atur tujuan &amp; tanggal, lalu unduh atau kirim PDF lewat WhatsApp.</div>
-      </button>
-
-      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('RILL')">
-        <div class="dash-menu-top">
-          <span class="dash-menu-icon rill">💳</span>
-          <span class="dash-menu-arrow">→</span>
-        </div>
-        <div class="dash-menu-title">RINCIAN (RILL / TBK / SPD)</div>
-        <div class="dash-menu-desc">Hitung 7 poin biaya riil, aturan 30% penginapan tanpa bukti hotel, serta cetak RILL, TBK, dan SPD.</div>
-      </button>
-
-      <button type="button" class="glass-card dash-menu-card" onclick="switchOnituModule('LHP')">
-        <div class="dash-menu-top">
-          <span class="dash-menu-icon lhp">📄</span>
-          <span class="dash-menu-arrow">→</span>
-        </div>
-        <div class="dash-menu-title">Laporan Hasil Perjalanan (LHP)</div>
-        <div class="dash-menu-desc">Isi hasil kegiatan, manfaat yang diperoleh, kesimpulan dan saran, lalu cetak dokumen LHP.</div>
-      </button>
-    </div>
   </section>
 
   <main class="workspace-grid workspace-hidden" id="workspaceSpt">
@@ -4488,21 +4507,31 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
     <!-- KOLOM KANAN RILL: PENANDATANGAN, ARSIP & UNDUH PDF F4 -->
     <div class="col-stack">
    
-    <!-- PENANDATANGAN RILL (disembunyikan agar nilai & fungsi cetak tetap aman) -->
-      <div style="display:none;" aria-hidden="true">
-        <input type="text" id="rillBendaharaNama" readonly value="Otomatis dari Master Pegawai" />
-        <input type="text" id="rillMengetahuiNama" readonly value="Otomatis dari Master Pegawai" />
+      <!-- PENANDATANGAN RILL -->
+      <div class="glass-card master-style-card">
+        <div class="card-header">
+          <div class="card-title">✒️ Penandatangan</div>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
+      <div>
+        <label class="field-label">Bendahara</label>
+        <input type="text" id="rillBendaharaNama" class="glass-input" readonly value="Otomatis dari Master Pegawai" style="font-size:12.5px;" />
       </div>
+      <div>
+        <label class="field-label">Kepala Badan</label>
+        <input type="text" id="rillMengetahuiNama" class="glass-input" readonly value="Otomatis dari Master Pegawai" style="font-size:12.5px;" />
+      </div>
+    </div>
 
-      <!-- TOMBOL RILL & TBK (tanpa card pembungkus, seragam dengan tombol LHP & SPD) -->
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button type="button" class="btn-download-big" onclick="bukaDokumenHtml('rill.html')">
+      <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
+        <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px;" onclick="bukaDokumenHtml('rill.html')">
           RILL
         </button>
-        <button type="button" class="btn-download-big" style="background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('tbk.html')">
+        <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('tbk.html')">
           TBK
         </button>
-      </div>
+        </div>
+    </div>
 
   </main>
 <!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
@@ -6950,6 +6979,69 @@ Object.keys(grouped).forEach(namaKelompok => {
       const token = (window.crypto?.randomUUID?.() || (Date.now() + "-" + Math.random().toString(36).slice(2)));
       localStorage.setItem("onitu_session_token", token);
     }
+    
+function updateDashClock() {
+  const now = new Date();
+  const wita = new Date(now.toLocaleString("en-US", { timeZone: "Asia/Makassar" }));
+  const h = wita.getHours();
+  const m = String(wita.getMinutes()).padStart(2, "0");
+  const hh = String(h).padStart(2, "0");
+
+  const elClock = document.getElementById("dashClock");
+  if (elClock) elClock.textContent = `${hh}:${m}`;
+
+  const elGreet = document.getElementById("dashGreeting");
+  if (elGreet) {
+    if (h >= 4 && h < 11) elGreet.textContent = "Selamat Pagi";
+    else if (h >= 11 && h < 15) elGreet.textContent = "Selamat Siang";
+    else if (h >= 15 && h < 18) elGreet.textContent = "Selamat Sore";
+    else elGreet.textContent = "Selamat Malam";
+  }
+}
+
+async function loadTirawutaWeather() {
+  try {
+    const url = "https://api.open-meteo.com/v1/forecast?latitude=-4.0167&longitude=121.8667&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=sunrise,sunset&timezone=Asia%2FMakassar";
+    const res = await fetch(url);
+    const data = await res.json();
+    const cur = data.current;
+
+    const elTemp = document.getElementById("dashTemp");
+    if (elTemp) elTemp.textContent = `${Math.round(cur.temperature_2m)}°C`;
+
+    const elHum = document.getElementById("dashHumidity");
+    if (elHum) elHum.textContent = `${cur.relative_humidity_2m}%`;
+
+    const elWind = document.getElementById("dashWind");
+    if (elWind) elWind.textContent = `${Math.round(cur.wind_speed_10m)} km/j`;
+
+    const code = cur.weather_code;
+    let icon = "⛅", desc = "Berawan";
+    if (code === 0) { icon = "☀️"; desc = "Cerah"; }
+    else if (code <= 3) { icon = "⛅"; desc = "Cerah Berawan"; }
+    else if (code <= 48) { icon = "☁️"; desc = "Berkabut"; }
+    else if (code <= 67) { icon = "🌧️"; desc = "Hujan"; }
+    else if (code <= 82) { icon = "🌦️"; desc = "Hujan Lokal"; }
+    else { icon = "⛈️"; desc = "Hujan Petir"; }
+
+    const elIcon = document.getElementById("dashWeatherIcon");
+    if (elIcon) elIcon.textContent = icon;
+    const elDesc = document.getElementById("dashWeatherDesc");
+    if (elDesc) elDesc.textContent = desc;
+
+    if (data.daily && data.daily.sunrise && data.daily.sunrise[0]) {
+      const sr = data.daily.sunrise[0].split("T")[1].slice(0, 5);
+      const ss = data.daily.sunset[0].split("T")[1].slice(0, 5);
+      const elSr = document.getElementById("dashSunrise");
+      if (elSr) elSr.textContent = `${sr} WITA`;
+      const elSs = document.getElementById("dashSunset");
+      if (elSs) elSs.textContent = `${ss} WITA`;
+    }
+  } catch (e) {
+    const elDesc = document.getElementById("dashWeatherDesc");
+    if (elDesc) elDesc.textContent = "Offline";
+  }
+}
 
     // =========================================================================
     // 9. INISIALISASI HALAMAN
@@ -6981,6 +7073,10 @@ Object.keys(grouped).forEach(namaKelompok => {
       } catch (_) {}
 
       cekKoneksiSupabase();
+      updateDashClock();
+      setInterval(updateDashClock, 1000);
+      loadTirawutaWeather();
+      setInterval(loadTirawutaWeather, 15 * 60 * 1000);
 
       // Tutup modal saat klik backdrop
       ["modalTempatTujuan", "modalPilihPegawai", "modalPilihPejabat", "v53MasterModal", "v53FormOverlay"].forEach(id => {
