@@ -5046,13 +5046,13 @@ function prosesLogoutOnitu() {
 
     const daftarPejabat = {
       BAPPEDA: [
-        { label: "Kepala Badan", namaTte: "FERRY ARMEINUS", namaBasah: "Ferry Armeinus, S.T., M.Eng.Sc.", nip: "19770515 200112 1 006", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Kepala Badan" }
+        { label: "Kepala Badan", namaTte: "FERRY ARMEINUS", namaBasah: "FERRY ARMEINUS, S.T., M.Eng.Sc.", nip: "19770515 200112 1 006", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Kepala Badan" }
       ],
       SEKDA: [
-        { label: "Sekretaris Daerah", namaTte: "RISMANTO RUNDA", namaBasah: "Rismanto Runda, S.Sos., M.M.", nip: "19800708 201001 1 016", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Daerah," }
+        { label: "Sekretaris Daerah", namaTte: "RISMANTO RUNDA", namaBasah: "RISMANTO RUNDA, S.Sos., M.M.", nip: "19800708 201001 1 016", pangkat: "Pembina Tk. I, Gol. IV/b", jabatan: "Sekretaris Daerah," }
       ],
       BUPATI: [
-  { label: "Bupati Kolaka Timur", namaTampil: "ABDUL AZIS-NON AKTIF", namaTte: "ABDUL AZIS", namaBasah: "Abdul Azis", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
+  { label: "Bupati Kolaka Timur", namaTampil: "ABDUL AZIS-NON AKTIF", namaTte: "ABDUL AZIS-NON AKTIF", namaBasah: "Abdul Azis-Non Aktif", nip: "", pangkat: "", jabatan: "Bupati Kolaka Timur" },
   { label: "Plt. Bupati Kolaka Timur", namaTampil: "H. YOSEP SAHAKA", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Plt. Bupati Kolaka Timur" },
   { label: "Wakil Bupati Kolaka Timur", namaTampil: "H. YOSEP SAHAKA", namaTte: "H. YOSEP SAHAKA", namaBasah: "H. Yosep Sahaka, S.Pd., M.Pd.", nip: "", pangkat: "", jabatan: "Wakil Bupati Kolaka Timur" }
 		]
@@ -5935,7 +5935,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         y = yGarisSekda + 1.20 + ROW_STD + 1.2;
       } else {
         const koltimData = await loadImgAsDataUrl(LOGO_KOLTIM);
-        const logoBappedaW = 27.07, logoBappedaH = 29.40;
+        const logoBappedaW = 24.40, logoBappedaH = 26.50;
         const textCenterX = 117;
 
         let kopY = y + ROW_STD;
@@ -5951,7 +5951,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         kopY += ROW_STD;
         doc.text("PENELITIAN DAN PENGEMBANGAN", textCenterX, kopY, { align: "center" });
 
-        kopY += ROW_STD;
+        kopY += 4.2;
         doc.setFont("helvetica", "normal");
         doc.setFontSize(9);
         doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,", textCenterX, kopY, { align: "center" });
@@ -5959,8 +5959,8 @@ Object.keys(grouped).forEach(namaKelompok => {
         kopY += 4.2;
         doc.text("Sulawesi Tenggara. Pos-el: bappeda@kolakatimurkab.go.id", textCenterX, kopY, { align: "center" });
 
-        y = kopY + ROW_SPASI;
-        if (koltimData) doc.addImage(koltimData, "PNG", leftM, y - logoBappedaH, logoBappedaW, logoBappedaH, undefined, "FAST");
+        y = kopY + 1;
+        if (koltimData) doc.addImage(koltimData, "PNG", leftM, y - logoBappedaH - 0.8, logoBappedaW, logoBappedaH, undefined, "FAST");
         doc.setLineWidth(0.35);
         doc.line(leftM, y, rightM, y);
         doc.setLineWidth(1.0);
@@ -5993,7 +5993,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         dasarValid.forEach((teksDasar, idx) => {
           if (y > (isF4 ? 293 : 260)) { doc.addPage(); y = 20; }
           doc.text(`${idx + 1}.`, colNumX, y);
-          const gapAfter = idx === dasarValid.length - 1 ? 4 : 1.5;
+          const gapAfter = idx === dasarValid.length - 1 ? 4 : 0;
           y = renderJustifiedTextJsPdf(doc, teksDasar, colBodyX, y, bodyMaxW, lineH, pageBottom) + gapAfter;
         });
       }
@@ -6051,19 +6051,22 @@ Object.keys(grouped).forEach(namaKelompok => {
       const valTgl2 = document.getElementById("tglKembali").value;
       const tgl1 = formatTanggalIndo(valTgl1);
       const tgl2 = formatTanggalIndo(valTgl2);
-      const lama = document.getElementById("lamaPerjalanan").value.toLowerCase();
+      const lama = document.getElementById("lamaPerjalanan").value.trim();
 
-     const rentangTanggalText = (valTgl1 === valTgl2)
-  ? `pada ${tgl1}`
-  : `pada ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
+      const rentangTanggalText = (valTgl1 === valTgl2)
+        ? `pada ${tgl1}`
+        : `pada ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
+      const durasiText = lama
+        ? `, ${lama.replace(/^Selama/i, "selama").replace(/Hari$/i, "hari").replace(/ /g, "\u00A0")}`
+        : "";
 
      const kalimatUntuk = maksud
-  ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan dilaksanakan di ${tujuan} ${rentangTanggalText}.`
-  : `MASUKAN MAKSUD PERJALANAN ANDA ${tujuan} ${rentangTanggalText}.`;
+        ? `${maksud.endsWith(".") ? maksud : maksud + "."} Kegiatan dilaksanakan di ${tujuan} ${rentangTanggalText}${durasiText}.`
+        : `MASUKAN MAKSUD PERJALANAN ANDA ${tujuan} ${rentangTanggalText}${durasiText}.`;
 
       doc.text("Untuk", colLabelX, y);
       doc.text(":", colColonX, y);
-      y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 8;
+      y = renderJustifiedTextJsPdf(doc, kalimatUntuk, colNumX, y, rightM - colNumX, lineH, pageBottom) + 4;
 
       const tinggiBlokTtd = (ROW_STD * 2) + ROW_SPASI + ROW_STD + (isBasah ? ROW_BASAH : ROW_TTE_QR) + (ROW_STD * 3);
       if (y + tinggiBlokTtd > (isF4 ? 315 : 282)) {
@@ -6092,8 +6095,19 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       y += ROW_STD + ROW_SPASI;
 
-      const jabSignLines = doc.splitTextToSize(pejabat.jabatan || "", rightM - signX);
-      doc.text(jabSignLines, signX, y);
+      const jabatanTeks = pejabat.jabatan || "";
+      let jabSignLines;
+      if (jenisSpt === "BUPATI" && /^Plt\.\s+/i.test(jabatanTeks)) {
+        const matchPlt = jabatanTeks.match(/^(Plt\.\s+)/i);
+        const prefixPlt = matchPlt[1];
+        const sisaJabatan = jabatanTeks.slice(prefixPlt.length);
+        doc.text(prefixPlt.trim(), signX - doc.getTextWidth(prefixPlt), y);
+        jabSignLines = doc.splitTextToSize(sisaJabatan, rightM - signX);
+        doc.text(jabSignLines, signX, y);
+      } else {
+        jabSignLines = doc.splitTextToSize(jabatanTeks, rightM - signX);
+        doc.text(jabSignLines, signX, y);
+      }
 
       y += (jabSignLines.length * ROW_STD) + (isBasah ? ROW_BASAH : ROW_TTE_QR);
 
@@ -6141,8 +6155,13 @@ const tglNamaFile = formatTglNamaFile(
   document.getElementById("tglKembali")?.value
 );
 
-const prefixJenis = jenisSpt === "BUPATI" ? "SPT Bupati" : "SPT";
-const namaFilePdf = `${prefixJenis} ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
+const labelJenisFile = jenisSpt === "BUPATI"
+  ? "Bupati"
+  : jenisSpt === "SEKDA"
+    ? "Sekda"
+    : "Bappeda";
+const namaDasarFile = `SPT ${labelJenisFile} ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}`.replace(/(\.pdf)+$/i, "");
+const namaFilePdf = `${namaDasarFile}.pdf`;
       const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
 
       const btnUnduh = document.getElementById("btnDownloadSpt");
@@ -6301,7 +6320,7 @@ const namaFilePdf = `${prefixJenis} ${tujuanNamaFile}${tglNamaFile ? " " + tglNa
         return;
       }
       if (!jenisSpt || !daftarPejabat[jenisSpt]) {
-        alert("Silakan pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
+        alert("Pilih Penandatanganan SPT (BAPPEDA, SEKDA, atau BUPATI) terlebih dahulu.");
         return;
       }
 
