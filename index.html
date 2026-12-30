@@ -4595,7 +4595,13 @@ html[data-theme="dark"] #v53FormOverlay .v53-form-card footer {
   </div>
 </div>
         <div style="margin:10px 0 12px; padding:10px; border:1px solid rgba(120,165,190,.42); border-radius:12px; background:rgba(255,255,255,.42);">
-          <label class="field-label" for="sptLampiranInput">Lampiran Surat</label>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <label class="field-label" for="sptLampiranInput" style="margin-bottom:0;">Lampiran Surat</label>
+            <button type="button" id="btnHapusLampiranSpt" onclick="hapusLampiranSpt()"
+              style="display:none; padding:3px 9px; font-size:11px; font-weight:700; border-radius:8px; border:1px solid #fecaca; background:#fef2f2; color:#dc2626; cursor:pointer;">
+              Hapus Lampiran
+            </button>
+          </div>
           <input type="file" id="sptLampiranInput" accept="application/pdf,.pdf" multiple
             style="display:block; width:100%; max-width:100%; margin-top:6px; font-size:12px;"
             onchange="tampilkanDaftarLampiranSpt()" />
@@ -6135,7 +6141,8 @@ const tglNamaFile = formatTglNamaFile(
   document.getElementById("tglKembali")?.value
 );
 
-const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
+const prefixJenis = jenisSpt === "BUPATI" ? "SPT Bupati" : "SPT";
+const namaFilePdf = `${prefixJenis} ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""}.pdf`;
       const ukuranKb = (doc.output("blob").size / 1024).toFixed(1);
 
       const btnUnduh = document.getElementById("btnDownloadSpt");
@@ -6149,14 +6156,23 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
     function tampilkanDaftarLampiranSpt() {
       const input = document.getElementById("sptLampiranInput");
       const info = document.getElementById("sptLampiranInfo");
+      const btnHapus = document.getElementById("btnHapusLampiranSpt");
       if (!input || !info) return;
       const files = Array.from(input.files || []);
       if (!files.length) {
         info.textContent = "Tidak ada lampiran dipilih. SPT akan diunduh tanpa lampiran.";
+        if (btnHapus) btnHapus.style.display = "none";
         return;
       }
       const totalMB = files.reduce((sum, file) => sum + file.size, 0) / (1024 * 1024);
       info.textContent = `${files.length} lampiran dipilih (${totalMB.toFixed(2)} MB). Lampiran PDF akan diletakkan setelah seluruh halaman SPT.`;
+      if (btnHapus) btnHapus.style.display = "inline-block";
+    }
+
+    function hapusLampiranSpt() {
+      const input = document.getElementById("sptLampiranInput");
+      if (input) input.value = "";
+      tampilkanDaftarLampiranSpt();
     }
 
     function bacaFileSebagaiDataUrl(file) {
