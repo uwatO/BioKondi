@@ -4125,6 +4125,30 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
   margin-bottom: 0 !important;
   padding-bottom: 6px !important;
 }
+	  
+/* Hilangkan bayangan kotak biru saat disentuh di HP */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+[role="button"],
+.bottom-nav-btn,
+.onitu-nav-btn {
+  -webkit-tap-highlight-color: transparent !important;
+  outline: none !important;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button:focus,
+button:focus-visible,
+button:active {
+  outline: none !important;
+  box-shadow: none;
+}
+	  
 </style>
 </head>
 <body>
@@ -4136,13 +4160,13 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
       <img src="https://uwato.github.io/BioKondi/Lambang_Kabupaten_Kolaka_Timur.png" alt="Logo ONITU" style="width:72px;height:72px;object-fit:contain;" />
       </div>
       <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
-        <h2 style="color:#0f172a; font-size:1.25rem; line-height:1.2; margin:0;">Welcome</h2>
+        <h2 style="color:#0f172a; font-size:1.25rem; line-height:1.2; margin:0;">Selamat Datang</h2>
         <p style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;"> </p>
         <strong style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Sign in </strong>
       </div>
 
       <div style="text-align:left;margin-bottom:12px;">
-        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Username</label>
+        <label style="display:block;font-size:0.8rem;font-weight:600;color:#1e293b;margin-bottom:4px;">Email</label>
         <input type="text" id="loginSaUser" placeholder="Masukkan username..." style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid #94a3b8;" />
       </div>
 
@@ -4219,7 +4243,7 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
         <div id="dashQuote" style="font-size:13px; color:inherit; opacity:0.88; line-height:1.3; text-align:justify;">
         <p style="margin:0 0 4px 0; font-weight:700; opacity:1;">Sejarah Singkat Kab. Kolaka Timur</p>
         <p style="margin:0 0 5px 0;">Dorongan otonomi baru menguat pada akhir 2006 lewat terbentuknya Forum Percepatan Pembentukan Kabupaten Kolaka Timur (23 Desember 2006) dan Tim 9 Pemekaran, lalu berlanjut ke pengajuan aspirasi ke pusat hingga pengesahan RUU Daerah Otonomi Baru oleh DPR RI pada Desember 2012.</p>
-        <p style="margin:0;">Berdirinya Kabupaten (2013) Dasar hukumnya resmi terbit melalui UU No. 8 Tahun 2013 di sejumlah rujukan profil/catatan tanggal berdirinya merujuk pada 11 Januari 2013.</p>
+        <p style="margin:0;">Dasar hukumnya resmi Berdirinya Kabupaten terbit melalui UU No. 8 Tahun 2013 di sejumlah rujukan profil/catatan tanggal berdirinya merujuk pada 11 Januari 2013.</p>
       </div>
 
     </div>
