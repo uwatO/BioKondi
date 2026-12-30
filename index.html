@@ -5750,8 +5750,8 @@ Object.keys(grouped).forEach(namaKelompok => {
 
         doc.setFont("helvetica", "normal");
         doc.setFontSize(8);
-        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur,", textCenterX, 44.55, { align: "center" });
-        doc.text("Sulawesi Tenggara 93582, Laman www.kolakatimurkab.go.id, Pos-el: setda@kolakatimurkab.go.id", textCenterX, 44.55 + (9.78 * PT_TO_MM), { align: "center" });
+        doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur, Sulawesi Tenggara 93582,,", textCenterX, 44.55, { align: "center" });
+        doc.text("Laman www.kolakatimurkab.go.id, Pos-el: setda@kolakatimurkab.go.id", textCenterX, 44.55 + (9.78 * PT_TO_MM), { align: "center" });
 
         const yGarisSekda = 44.55 + (9.78 * PT_TO_MM) + ROW_SPASI;
         doc.setLineWidth(0.30);
@@ -5783,7 +5783,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         doc.text("Kompleks Perkantoran Bupati Kolaka Timur, Lalingato, Tirawuta, Kolaka Timur, Sulawesi Tenggara,", textCenterX, kopY, { align: "center" });
 
         kopY += 4.2;
-        doc.text("Email: bappeda@kolakatimurkab.go.id", textCenterX, kopY, { align: "center" });
+        doc.text("Pos-el: bappeda@kolakatimurkab.go.id", textCenterX, kopY, { align: "center" });
 
         y = kopY + ROW_SPASI;
         if (koltimData) doc.addImage(koltimData, "PNG", leftM, y - logoBappedaH, logoBappedaW, logoBappedaH, undefined, "FAST");
