@@ -2,12 +2,12 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>BIO KONDI</title>
-  <meta name="theme-color" content="#078ecb" />
+  <meta name="theme-color" id="metaThemeColor" content="#0a1220" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="BIO KONDI" />
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" href="./onitu-kumbang.webp" />
@@ -4149,6 +4149,168 @@ button:active {
   box-shadow: none;
 }
 	  
+
+/* =========================================================
+   FIX STATUS BAR, HEADER TEMA & KOTAK LOGO BENTO
+   ========================================================= */
+header.topbar {
+  padding-top: calc(8px + env(safe-area-inset-top)) !important;
+  background: linear-gradient(120deg, rgba(240, 248, 255, 0.94), rgba(226, 241, 252, 0.92)) !important;
+  border-bottom: 1px solid rgba(132, 178, 212, 0.45) !important;
+}
+
+html[data-theme="dark"] header.topbar {
+  background: linear-gradient(120deg, rgba(10, 18, 32, 0.94), rgba(15, 25, 42, 0.92)) !important;
+  border-bottom: 1px solid rgba(148, 197, 233, 0.16) !important;
+}
+
+/* Kunci tinggi kotak logo agar jarak ke Info Lokasi & Navigasi tidak bergeser */
+.dash-logo-card {
+  height: 158px !important;
+  min-height: 158px !important;
+  max-height: 158px !important;
+  padding: 16px !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-bottom: 0 !important;
+}
+
+.dash-logo-card img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Widget cuaca ringkas di kanan area jam */
+.dash-weather-mini {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  text-align: right;
+  flex-shrink: 0;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(132, 178, 212, 0.35);
+}
+
+html[data-theme="dark"] .dash-weather-mini {
+  background: rgba(15, 23, 42, 0.48);
+  border-color: rgba(148, 197, 233, 0.18);
+}
+    
+/* =========================================================
+   FIX KONTRAS MODE GELAP: ASN, RILL & LAMPIRAN SPT
+   ========================================================= */
+
+/* 1. Header "Data Pegawai" di Tab ASN */
+html[data-theme="dark"] #workspacePegawai .v53-master-head {
+  background: linear-gradient(155deg, rgba(22, 34, 54, 0.88), rgba(15, 25, 42, 0.84)) !important;
+  border: 1.5px solid rgba(56, 189, 248, 0.45) !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32) !important;
+}
+html[data-theme="dark"] #workspacePegawai .v53-master-head h2 {
+  color: #f8fafc !important;
+}
+
+/* 2. Kotak "Pelaksanaan Perjalanan" di Tab RILL */
+html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section {
+  background: rgba(15, 23, 42, 0.58) !important;
+  border: 1px solid rgba(148, 197, 233, 0.2) !important;
+}
+html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section .card-title {
+  color: #f8fafc !important;
+}
+html[data-theme="dark"] #workspaceRill .rill-pelaksanaan-section .field-label {
+  color: #cbd5e1 !important;
+}
+
+/* 3. Kotak "Lampiran Surat" di Tab SPT (menimpa inline style) */
+html[data-theme="dark"] #workspaceSpt div:has(> #sptLampiranInput) {
+  background: rgba(15, 23, 42, 0.58) !important;
+  border: 1px solid rgba(148, 197, 233, 0.22) !important;
+}
+html[data-theme="dark"] #workspaceSpt #sptLampiranInput {
+  color: #e2e8f0 !important;
+}
+html[data-theme="dark"] #workspaceSpt #sptLampiranInfo {
+  color: #94a3b8 !important;
+}
+html[data-theme="dark"] #workspaceSpt #sptLampiranInput::file-selector-button {
+  background: rgba(30, 45, 70, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 197, 233, 0.3);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+}
+ /* =========================================================
+   KUNCI HEADER UTAMA SAJA (FIXED TOP) DI SEMUA MENU
+   ========================================================= */
+header.topbar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  z-index: 950 !important;
+}
+
+/* Beri jarak atas pada isi halaman agar tidak tertutup header */
+body {
+  padding-top: calc(76px + env(safe-area-inset-top)) !important;
+}
+
+ /* =========================================================
+   FIX POPUP EDIT & TAMBAH PEGAWAI (MODE GELAP + TOMBOL BAWAH)
+   ========================================================= */
+
+/* 1. Hapus latar terang & rapikan header popup di mode gelap */
+html[data-theme="dark"] #v53FormOverlay .v53-form-card header {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(148, 197, 233, 0.2) !important;
+}
+
+html[data-theme="dark"] #v53FormOverlay .v53-form-card header .card-title {
+  color: #f8fafc !important;
+}
+
+/* 2. Pastikan popup bisa di-scroll rapi & tombol Batal/Simpan tidak terpotong */
+#v53FormOverlay .v53-form-card {
+  display: flex !important;
+  flex-direction: column !important;
+  max-height: 88dvh !important;
+  overflow-y: auto !important;
+  padding-bottom: 12px !important;
+}
+
+#v53FormOverlay .v53-form-card .v53-form-grid {
+  gap: 8px !important;
+}
+
+#v53FormOverlay .v53-form-card footer {
+  position: sticky !important;
+  bottom: -12px !important;
+  z-index: 5 !important;
+  margin-top: 10px !important;
+  padding: 10px 0 6px !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(242, 249, 255, 0.98)) !important;
+}
+
+html[data-theme="dark"] #v53FormOverlay .v53-form-card footer {
+  background: linear-gradient(155deg, rgba(20, 32, 52, 0.98), rgba(12, 21, 36, 0.98)) !important;
+  border-top: 1px solid rgba(148, 197, 233, 0.2) !important;
+}
+       
 </style>
 </head>
 <body>
@@ -4161,8 +4323,8 @@ button:active {
       </div>
       <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:20px;">
         <h2 style="color:#0f172a; font-size:1.25rem; line-height:1.2; margin:0;">Selamat Datang</h2>
-        <p style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;"> </p>
-        <strong style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Sign in </strong>
+        <p style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Silahkan Login</p>
+        <strong style="color:#475569; font-size:0.82rem; line-height:1.2; margin:0;">Untuk Membuat Surat Tugas</strong>
       </div>
 
       <div style="text-align:left;margin-bottom:12px;">
@@ -4218,90 +4380,68 @@ button:active {
     <!-- DASHBOARD UTAMA — KONSEP 1: BENTO KONTEKSTUAL TIRAWUTA -->
 <section class="dashboard-container" id="workspaceDash" style="display:flex; flex-direction:column; gap:10px; padding-bottom:0; margin-bottom:0; overflow:hidden; overscroll-behavior:none; touch-action:none;">
 
-    <!-- KARTU SAPAAN & JAM -->
-   <div class="glass-card" style="padding:12px 18px; border-radius:22px; display:flex; flex-direction:column; gap:4px; margin-bottom:0;">
-      <!-- BARIS ATAS: KIRI (TEKS & JAM) + KANAN (GAMBAR KUMBANG) -->
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
-        <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
-          <div id="dashGreeting" style="font-size:17px; font-weight:700; color:#0284c7;">Selamat Pagi</div>
-          <div style="display:flex; align-items:baseline; gap:10px;">
-            <span id="dashClock" style="font-size:48px; font-weight:800; letter-spacing:-0.5px; line-height:1;">--:--</span>
-            <span style="padding:4px 12px; border-radius:8px; background:rgba(2,132,199,0.12); color:#0284c7; font-size:13px; font-weight:700;">WITA</span>
-          </div>
-          <div style="font-size:15px; font-weight:700; margin-top:4px;"> </div>
-          <div style="font-size:13px; color:#64748b;">📍 Tirawuta, Kolaka Timur</div>
+  <!-- KARTU SAPAAN, JAM & CUACA RINGKAS -->
+  <div class="glass-card" style="padding:12px 18px; border-radius:22px; display:flex; flex-direction:column; gap:4px; margin-bottom:0;">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:12px;">
+      <!-- KIRI: SAPAAN & JAM -->
+      <div style="display:flex; flex-direction:column; gap:6px; min-width:0;">
+        <div id="dashGreeting" style="font-size:17px; font-weight:700; color:#0284c7;">Selamat Pagi</div>
+        <div style="display:flex; align-items:baseline; gap:10px;">
+          <span id="dashClock" style="font-size:46px; font-weight:800; letter-spacing:-0.5px; line-height:1;">--:--</span>
+          <span style="padding:4px 10px; border-radius:8px; background:rgba(2,132,199,0.12); color:#0284c7; font-size:12px; font-weight:700;">WITA</span>
         </div>
-		  
-        <!-- LOGO KOLTIM & HUT 14 -->
-<div style="display:flex; align-items:center; gap:8px; flex-shrink:0; margin-right:16px;">
-  <img src="https://uwato.github.io/BioKondi/Lambang_Kabupaten_Kolaka_Timur.png" alt="Logo Koltim" style="width:52px; height:52px; object-fit:contain;" />
-  <img src="https://uwato.github.io/BioKondi/HUT_14_Koltim.png" alt="HUT 14 Koltim" style="width:58px; height:58px; object-fit:contain;" />
-</div>
-</div>
-
-      <hr style="border:none; border-top:1px solid rgba(148,163,184,0.22); margin:2px 0 4px;">
-        <div id="dashQuote" style="font-size:13px; color:inherit; opacity:0.88; line-height:1.3; text-align:justify;">
-        <p style="margin:0 0 4px 0; font-weight:700; opacity:1;">Selayang Pandang Kab. Kolaka Timur</p>
-        <p style="margin:0 0 5px 0;">Kabupaten Kolaka Timur adalah daerah otonom di Sulawesi Tenggara hasil pemekaran Kabupaten Kolaka. Resmi berdiri pada 11 Januari 2013 melalui UU No. 8 Tahun 2013 dengan ibu kota di Tirawuta, wilayah ini memiliki slogan Wonua Sorume.</p>
-        <p style="margin:0;">Saat ini, Kolaka Timur menaungi 12 kecamatan, 16 kelurahan, dan 117 desa yang terus berkembang dengan potensi unggulan di sektor pertanian, perkebunan, dan pariwisata alam.</p>
+        <div style="font-size:12.5px; color:#64748b; margin-top:2px;">📍 Tirawuta, Kolaka Timur</div>
       </div>
 
-    </div>
-
-    <!-- DUA KARTU: CUACA TIRAWUTA & SIKLUS MATAHARI -->
-<div style="flex:1; display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:0;">
-      
-      <!-- CUACA -->
-            <div class="glass-card" style="padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; justify-content:center; gap:10px; margin-bottom:0;">
-        <div style="font-size:14px; font-weight:700;">Cuaca Tirawuta</div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span id="dashWeatherIcon" style="font-size:36px; line-height:1;">⛅</span>
-          <span id="dashTemp" style="font-size:30px; font-weight:800;">--°C</span>
+      <!-- KANAN: WIDGET CUACA RINGKAS (PENGGANTI LOGO) -->
+      <div class="dash-weather-mini">
+        <div style="display:flex; align-items:center; gap:6px;">
+          <span id="dashWeatherIcon" style="font-size:28px; line-height:1;">⛅</span>
+          <span id="dashTemp" style="font-size:24px; font-weight:800; line-height:1;">--°C</span>
         </div>
-        <div id="dashWeatherDesc" style="font-size:13.5px; font-weight:600; color:#475569;">Memuat...</div>
-        <div style="font-size:12px; color:#64748b;">Elevation: 142 MDPL</div>
-      </div>
-
-      <!-- SIKLUS MATAHARI -->
-            <div class="glass-card" style="padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; justify-content:center; gap:14px; margin-bottom:0;">
-        <div style="font-size:14px; font-weight:700;">Siklus Matahari</div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:26px;">🌅</span>
-          <div>
-            <div style="font-size:12px; color:#64748b;">Terbit:</div>
-            <div id="dashSunrise" style="font-size:14.5px; font-weight:700;">05:45 WITA</div>
-          </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span style="font-size:26px;">🌇</span>
-          <div>
-            <div style="font-size:12px; color:#64748b;">Terbenam:</div>
-            <div id="dashSunset" style="font-size:14.5px; font-weight:700;">17:58 WITA</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  
-    <!-- KARTU INFO LOKASI & LINGKUNGAN (JARAK BAWAH DISAMAKAN DENGAN MENU SPT) -->
-    <div class="glass-card" style="flex:1; justify-content:center; padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; gap:16px; margin-bottom:0;">
-      <div style="font-size:15px; font-weight:700;">📍 Info Lokasi &amp; Lingkungan</div>
-      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; text-align:left;">
-        <div>
-          <div style="font-size:12px; color:#64748b; margin-bottom:4px;">⛰️ Ketinggian</div>
-          <div style="font-size:16px; font-weight:800;">142 MDPL</div>
-        </div>
-        <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
-          <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💧 Kelembapan</div>
-          <div id="dashHumidity" style="font-size:16px; font-weight:800;">--%</div>
-        </div>
-        <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
-          <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💨 Angin</div>
-          <div id="dashWind" style="font-size:16px; font-weight:800;">-- km/j</div>
-        </div>
+        <div id="dashWeatherDesc" style="font-size:11.5px; font-weight:700; opacity:0.88;">Memuat...</div>
+        <div style="font-size:10px; color:#64748b;">142 MDPL</div>
       </div>
     </div>
 
-  </section>
+    <hr style="border:none; border-top:1px solid rgba(148,163,184,0.22); margin:4px 0;">
+    <div id="dashQuote" style="font-size:13px; color:inherit; opacity:0.88; line-height:1.35; text-align:justify;">
+      <p style="margin:0 0 4px 0; font-weight:700; opacity:1;">Selayang Pandang Kab. Kolaka Timur</p>
+      <p style="margin:0 0 5px 0;">Kabupaten Kolaka Timur adalah daerah otonom di Sulawesi Tenggara hasil pemekaran Kabupaten Kolaka. Resmi berdiri pada 11 Januari 2013 melalui UU No. 8 Tahun 2013 dengan ibu kota di Tirawuta, wilayah ini memiliki slogan Wonua Sorume.</p>
+      <p style="margin:0;">Saat ini, Kolaka Timur menaungi 12 kecamatan, 16 kelurahan, dan 117 desa yang terus berkembang dengan potensi unggulan di sektor pertanian, perkebunan, dan pariwisata alam.</p>
+    </div>
+  </div>
+
+  <!-- DUA KOTAK TENGAH: KHUSUS LOGO KOLTIM & HUT 14 (TANPA TEKS, TINGGI TERKUNCI) -->
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:0;">
+    <div class="glass-card dash-logo-card">
+      <img src="https://uwato.github.io/BioKondi/Lambang_Kabupaten_Kolaka_Timur.png" alt="Logo Kabupaten Kolaka Timur" />
+    </div>
+    <div class="glass-card dash-logo-card">
+      <img src="https://uwato.github.io/BioKondi/HUT_14_Koltim.png" alt="Logo HUT ke-14 Kolaka Timur" />
+    </div>
+  </div>
+
+  <!-- KARTU INFO LOKASI & LINGKUNGAN (TIDAK BERGESER) -->
+  <div class="glass-card" style="flex:1; justify-content:center; padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; gap:16px; margin-bottom:0;">
+    <div style="font-size:15px; font-weight:700;">📍 Info Lokasi &amp; Lingkungan</div>
+    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; text-align:left;">
+      <div>
+        <div style="font-size:12px; color:#64748b; margin-bottom:4px;">⛰️ Ketinggian</div>
+        <div style="font-size:16px; font-weight:800;">142 MDPL</div>
+      </div>
+      <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
+        <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💧 Kelembapan</div>
+        <div id="dashHumidity" style="font-size:16px; font-weight:800;">--%</div>
+      </div>
+      <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
+        <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💨 Angin</div>
+        <div id="dashWind" style="font-size:16px; font-weight:800;">-- km/j</div>
+      </div>
+    </div>
+  </div>
+
+</section>
 
   <main class="workspace-grid workspace-hidden" id="workspaceSpt">
 
@@ -6224,6 +6364,10 @@ const namaFilePdf = `SPT ${tujuanNamaFile}${tglNamaFile ? " " + tglNamaFile : ""
       document.documentElement.setAttribute("data-theme", mode);
       const knob = document.getElementById("os27ThemeKnob");
       if (knob) knob.textContent = mode === "dark" ? "🌙" : "☀️";
+      const metaTheme = document.getElementById("metaThemeColor");
+      if (metaTheme) {
+        metaTheme.setAttribute("content", mode === "dark" ? "#0a1220" : "#eaf4fb");
+      }
       try { localStorage.setItem("onitu_os27_theme", mode); } catch (_) {}
     }
     function toggleOs27Theme() {
