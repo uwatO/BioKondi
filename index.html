@@ -4496,7 +4496,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
     <div class="brand-group">
       <div class="onitu-brand-stack">
         <div class="brand-instansi-utama">PEMERINTAH KAB. KOLAKA TIMUR | BAPPEDA LITBANG</div>
-        <div id="pageYear" class="onitu-header-year">Tahun Anggaran 2027</div>
+        <div id="pageYear" class="onitu-header-year">Tahun Anggaran</div>
         <div class="onitu-header-date" id="pageDate" style="display:block; font-size:9.5px; color:#0284c7; font-weight:700; margin-top:1px;"></div>
       </div>
     </div>
@@ -5185,7 +5185,7 @@ function prosesLogoutOnitu() {
 
     let selectedIds = [];
     let dasarSuratList = [
-      "Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kab. Kolaka Timur Tahun Anggaran 2026.",
+      `Dokumen Pelaksanaan Anggaran Satuan Kerja Perangkat Daerah (DPA-SKPD) Bappeda Litbang Kab. Kolaka Timur Tahun Anggaran ${new Date().getFullYear()}.`,
       ""
     ];
     let jenisSpt = "";
@@ -7497,6 +7497,7 @@ async function loadTirawutaWeather() {
   });
 })();
 </script>
+	
 <script>
   // Nonaktifkan klik kanan di seluruh halaman termasuk textarea & input
   document.addEventListener('contextmenu', function (e) {
@@ -7509,6 +7510,14 @@ async function loadTirawutaWeather() {
       e.preventDefault();
     });
   });
+</script>
+<script>
+  (function () {
+    const elYear = document.getElementById("pageYear");
+    if (elYear) {
+      elYear.textContent = "Tahun Anggaran " + new Date().getFullYear();
+    }
+  })();
 </script>
 	
 </body>
