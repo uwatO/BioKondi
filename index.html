@@ -4426,6 +4426,33 @@ html[data-theme="dark"] #workspacePegawai .v53-actions button.danger {
   background: rgba(239, 68, 68, 0.2) !important;
   border-color: rgba(248, 113, 113, 0.3) !important;
 }
+	  
+/* =========================================
+   OPSI 1: IKON SEJAJAR NAMA, NIP & GOL. FULL
+   ========================================= */
+
+#workspacePegawai .v53-emp-row {
+  position: relative !important;
+  padding-right: 10px !important; /* kembalikan lebar penuh untuk NIP, Gol & Jabatan */
+}
+
+/* Hanya baris nama saja yang diberi ruang kanan agar tidak menabrak ikon */
+#workspacePegawai .v53-emp-row > div > div:first-child,
+#workspacePegawai .v53-emp-row .emp-name,
+#workspacePegawai .v53-emp-row strong {
+  padding-right: 72px !important;
+}
+
+#workspacePegawai .v53-actions {
+  position: absolute !important;
+  top: 6px !important;    /* naikkan agar sejajar pas dengan baris Nama */
+  right: 8px !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
 
 </style>
 </head>
