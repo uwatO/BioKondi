@@ -4311,56 +4311,51 @@ html[data-theme="dark"] #v53FormOverlay .v53-form-card footer {
   border-top: 1px solid rgba(148, 197, 233, 0.2) !important;
 }
 /* =========================================
-   BUNGKUS & SCROLL DALAMAN DAFTAR PEGAWAI
+   KUNCI TOTAL TAB PEGAWAI (ANTI IKUT NAIK)
    ========================================= */
 
-/* Kunci keseluruhan bagian Pegawai agar pas 1 layar */
 #workspacePegawai {
-  display: flex;
-  flex-direction: column;
-  /* Sesuaikan angka 155px dengan tinggi header atas & navigasi bawah */
-  height: calc(100dvh - 155px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  max-height: calc(100dvh - 155px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-  overflow: hidden;
-  gap: 10px;
+  position: fixed !important;
+  top: calc(76px + env(safe-area-inset-top)) !important; /* tepat di bawah header utama */
+  bottom: calc(78px + env(safe-area-inset-bottom)) !important; /* tepat di atas nav bawah */
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 10 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  padding: 0 10px 10px 10px !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
 }
 
-/* Header & 4 kotak statistik tetap diam di atas */
+/* Header & 4 kotak statistik terkunci di atas */
 #workspacePegawai .v53-master-head,
 #workspacePegawai .popup-pegawai-stats {
-  flex-shrink: 0;
+  flex-shrink: 0 !important;
   margin-bottom: 0 !important;
 }
 
-/* Wadah daftar pegawai yang bisa di-scroll dari dalam */
+/* Hanya bungkusan daftar pegawai ini yang boleh di-scroll */
 #workspacePegawai #v53MasterList {
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow-y: auto;
-  overflow-x: hidden;
-  -webkit-overflow-scrolling: touch;
-  overscroll-behavior: contain;
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  -webkit-overflow-scrolling: touch !important;
+  overscroll-behavior: contain !important;
 
-  /* Bingkai bungkusan yang rapi */
-  padding: 10px;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.45);
-  border: 1px solid rgba(132, 178, 212, 0.35);
+  padding: 10px !important;
+  border-radius: 18px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+  border: 1px solid rgba(132, 178, 212, 0.35) !important;
 }
 
-/* Penyesuaian warna bungkusan untuk Mode Gelap (Dark Mode) */
 html[data-theme="dark"] #workspacePegawai #v53MasterList {
-  background: rgba(15, 23, 42, 0.45);
-  border-color: rgba(148, 197, 233, 0.18);
-}
-
-/* Kerapian scrollbar di layar HP */
-#workspacePegawai #v53MasterList::-webkit-scrollbar {
-  width: 4px;
-}
-#workspacePegawai #v53MasterList::-webkit-scrollbar-thumb {
-  background: rgba(2, 132, 199, 0.35);
-  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.45) !important;
+  border-color: rgba(148, 197, 233, 0.18) !important;
 }
 	  
 </style>
