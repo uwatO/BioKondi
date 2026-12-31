@@ -4310,14 +4310,19 @@ html[data-theme="dark"] #v53FormOverlay .v53-form-card footer {
   background: linear-gradient(155deg, rgba(20, 32, 52, 0.98), rgba(12, 21, 36, 0.98)) !important;
   border-top: 1px solid rgba(148, 197, 233, 0.2) !important;
 }
+	  
 /* =========================================
    KUNCI TOTAL TAB PEGAWAI (ANTI IKUT NAIK)
    ========================================= */
 
-#workspacePegawai {
+#workspacePegawai.workspace-hidden {
+  display: none !important;
+}
+
+#workspacePegawai:not(.workspace-hidden) {
   position: fixed !important;
-  top: calc(76px + env(safe-area-inset-top)) !important; /* tepat di bawah header utama */
-  bottom: calc(78px + env(safe-area-inset-bottom)) !important; /* tepat di atas nav bawah */
+  top: calc(76px + env(safe-area-inset-top)) !important;
+  bottom: calc(78px + env(safe-area-inset-bottom)) !important;
   left: 0 !important;
   right: 0 !important;
   z-index: 10 !important;
