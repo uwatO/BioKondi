@@ -4363,6 +4363,70 @@ html[data-theme="dark"] #workspacePegawai #v53MasterList {
   border-color: rgba(148, 197, 233, 0.18) !important;
 }
 	  
+   /* =========================================
+   OPSI 1: IKON KECIL EDIT & HAPUS DI POJOK
+   ========================================= */
+
+#workspacePegawai .v53-emp-row {
+  position: relative !important;
+  padding-right: 76px !important; /* ruang aman agar teks tidak menabrak ikon */
+}
+
+#workspacePegawai .v53-actions {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  width: auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  margin: 0 !important;
+}
+
+/* Bentuk dasar tombol ikon */
+#workspacePegawai .v53-actions button {
+  width: 30px !important;
+  height: 30px !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  border-radius: 10px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 0 !important; /* sembunyikan tulisan Edit/Hapus */
+  line-height: 1 !important;
+  border: 1px solid rgba(148, 163, 184, 0.3) !important;
+}
+
+/* Ikon pensil untuk tombol Edit */
+#workspacePegawai .v53-actions button:not(.danger) {
+  background: rgba(224, 242, 254, 0.9) !important;
+}
+#workspacePegawai .v53-actions button:not(.danger)::after {
+  content: "✏️";
+  font-size: 13px !important;
+}
+
+/* Ikon tempat sampah untuk tombol Hapus */
+#workspacePegawai .v53-actions button.danger {
+  background: rgba(254, 226, 226, 0.9) !important;
+  border-color: rgba(248, 113, 113, 0.35) !important;
+}
+#workspacePegawai .v53-actions button.danger::after {
+  content: "🗑️";
+  font-size: 13px !important;
+}
+
+/* Penyesuaian Mode Gelap (Dark Mode) */
+html[data-theme="dark"] #workspacePegawai .v53-actions button:not(.danger) {
+  background: rgba(14, 165, 233, 0.2) !important;
+  border-color: rgba(56, 189, 248, 0.3) !important;
+}
+html[data-theme="dark"] #workspacePegawai .v53-actions button.danger {
+  background: rgba(239, 68, 68, 0.2) !important;
+  border-color: rgba(248, 113, 113, 0.3) !important;
+}
+
 </style>
 </head>
 <body>
