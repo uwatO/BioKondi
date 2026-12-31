@@ -4280,133 +4280,152 @@ html[data-theme="dark"] #popupAksiPegawai .aksi-card {
 }
 
 /* =====================================================================
-   HALAMAN LOGIN — OCEAN BLUE GLASSMORPHISM (LIGHT & DARK MODE)
+   HALAMAN LOGIN — OCEAN BLUE GLASSMORPHISM (TANPA BINGKAI)
    ===================================================================== */
+
+/* 1. Latar Belakang Layar Penuh Halaman Login (Mode Terang) */
 #loginSuperAdmin.login-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 99999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  background: var(--os27-bg-light) !important;
-  background-attachment: fixed !important;
-  backdrop-filter: blur(20px) !important;
-  -webkit-backdrop-filter: blur(20px) !important;
+  position: fixed;                          /* Mengunci layar login agar memenuhi seluruh layar */
+  inset: 0;                                 /* Jarak 0 dari atas, bawah, kiri, dan kanan */
+  z-index: 99999;                           /* Pastikan halaman login selalu berada di paling depan */
+  display: flex;                            /* Mengatur posisi konten agar mudah ditaruh di tengah */
+  align-items: center;                      /* Posisi vertikal tepat di tengah layar */
+  justify-content: center;                  /* Posisi horizontal tepat di tengah layar */
+  padding: 20px;                            /* Jarak aman dari tepi layar (penting untuk layar HP) */
+  background: var(--os27-bg-light) !important; /* Warna gradasi latar belakang utama Ocean Blue */
+  background-attachment: fixed !important;  /* Latar belakang tetap diam tidak ikut bergeser */
+  backdrop-filter: blur(20px) !important;   /* Efek blur kaca di belakang layar login */
+  -webkit-backdrop-filter: blur(20px) !important; /* Efek blur tambahan untuk browser Safari/Chrome HP */
 }
 
+/* 2. Wadah Utama Form Login (Tanpa Bingkai / Transparan) */
 #loginSuperAdmin .login-card {
-  width: 100%;
-  max-width: 380px;
-  padding: 32px 28px;
-  text-align: center;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 249, 255, 0.78) 100%) !important;
-  backdrop-filter: blur(24px) saturate(1.6) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.6) !important;
-  border: 1px solid rgba(125, 211, 252, 0.65) !important;
-  border-radius: 26px !important;
-  box-shadow: 0 20px 44px rgba(3, 105, 161, 0.14), inset 0 1.5px 0 rgba(255, 255, 255, 0.96) !important;
+  width: 100%;                              /* Lebar mengikuti layar */
+  max-width: 380px;                         /* Batas lebar maksimal form di layar PC */
+  padding: 20px 18px;                       /* Ruang dalam (atas-bawah 20px, kiri-kanan 18px) */
+  text-align: center;                       /* Semua teks di tengah */
+  background: transparent !important;       /* Latar belakang kartu dibuat transparan */
+  backdrop-filter: none !important;         /* Matikan efek kaca pada kartu */
+  -webkit-backdrop-filter: none !important;
+  border: none !important;                  /* Hilangkan garis pinggir/bingkai kartu */
+  border-radius: 0 !important;              /* Tanpa sudut melengkung */
+  box-shadow: none !important;              /* Hilangkan bayangan kartu */
 }
 
+/* 3. Wadah / Posisi Logo (Tanpa Bingkai) */
 #loginSuperAdmin .login-logo-wrap {
-  width: 84px;
-  height: 84px;
-  margin: 0 auto 14px;
-  border-radius: 22px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.95), rgba(224, 242, 254, 0.85));
-  border: 1px solid rgba(125, 211, 252, 0.6);
-  display: flex;
+  width: 96px;                              /* Lebar wadah logo (ubah jika ingin lebih besar/kecil) */
+  height: 96px;                             /* Tinggi wadah logo (samakan dengan lebar) */
+  margin: 0 auto 14px;                      /* Posisi: atas 0 (beri minus misal -20px untuk naik), auto (tengah), bawah 14px (jarak ke judul) */
+  border-radius: 0 !important;              /* Tanpa sudut melengkung */
+  background: transparent !important;       /* Latar belakang wadah logo transparan */
+  border: none !important;                  /* Hilangkan bingkai kotak di belakang logo */
+  box-shadow: none !important;              /* Hilangkan bayangan kotak logo */
+  display: flex;                            /* Agar gambar logo tepat di tengah wadah */
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  box-shadow: 0 8px 20px rgba(3, 105, 161, 0.10), inset 0 1px 0 #ffffff;
+  overflow: visible;                        /* Mencegah bagian logo terpotong jika diperbesar */
 }
 
+/* 4. Ukuran Gambar Lambang/Logo */
 #loginSuperAdmin .login-logo-img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
+  width: 86px;                              /* Ukuran lebar asli gambar logo */
+  height: 86px;                             /* Ukuran tinggi asli gambar logo */
+  object-fit: contain;                      /* Menjaga proporsi logo agar tidak gepeng/tertarik */
 }
 
+/* 5. Wadah Judul & Subjudul di Bawah Logo */
 #loginSuperAdmin .login-heading-wrap {
   display: flex;
-  flex-direction: column;
-  gap: 5px;
-  margin-bottom: 22px;
+  flex-direction: column;                   /* Menyusun teks secara vertikal (atas ke bawah) */
+  gap: 5px;                                 /* Jarak antar baris teks judul & subjudul */
+  margin-bottom: 22px;                      /* Jarak antara blok judul dengan kolom input Email */
 }
 
+/* 6. Teks Judul Utama ("Selamat Datang") */
 #loginSuperAdmin .login-title {
-  color: #0f172a;
-  font-size: 1.25rem;
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 0;
+  color: #0f172a;                           /* Warna teks hitam kebiruan gelap */
+  font-size: 1.25rem;                       /* Ukuran huruf judul */
+  font-weight: 800;                         /* Ketebalan huruf (sangat tebal) */
+  line-height: 1.2;                         /* Tinggi baris teks */
+  margin: 0;                                /* Menghilangkan jarak bawaan browser */
 }
 
+/* 7. Teks Subjudul ("Silahkan Login" & "Untuk Membuat Surat Tugas") */
 #loginSuperAdmin .login-subtitle,
 #loginSuperAdmin .login-subtitle-strong {
-  color: #475569;
-  font-size: 0.82rem;
+  color: #475569;                           /* Warna teks abu-abu kebiruan */
+  font-size: 0.82rem;                       /* Ukuran huruf subjudul */
   line-height: 1.2;
   margin: 0;
 }
 
+/* 8. Jarak Antar Kolom Input (Email & Password) */
 #loginSuperAdmin .login-field {
-  text-align: left;
-  margin-bottom: 12px;
+  text-align: left;                         /* Label dan isi input rata kiri */
+  margin-bottom: 12px;                      /* Jarak bawah dari kolom Email ke kolom Password */
 }
 
+/* 9. Jarak Khusus Kolom Terakhir (Password ke Tombol Login) */
 #loginSuperAdmin .login-field-last {
-  margin-bottom: 18px;
+  margin-bottom: 18px;                      /* Jarak bawah dari kolom Password ke tombol Login */
 }
 
+/* 10. Teks Label ("Email" & "Password") */
 #loginSuperAdmin .login-label {
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: #1e293b;
-  margin-bottom: 5px;
+  display: block;                           /* Label menempati baris sendiri di atas kolom input */
+  font-size: 0.8rem;                        /* Ukuran huruf label */
+  font-weight: 600;                         /* Ketebalan huruf sedang-tebal */
+  color: #1e293b;                           /* Warna teks label */
+  margin-bottom: 5px;                       /* Jarak antara label dengan kotak input */
 }
 
+/* 11. Kotak Input (Email & Password) */
 #loginSuperAdmin .login-input {
-  width: 100%;
-  padding: 11px 14px;
-  background: rgba(255, 255, 255, 0.88) !important;
-  border: 1px solid rgba(125, 211, 252, 0.7) !important;
-  border-radius: 14px !important;
-  color: #0f172a !important;
-  box-shadow: inset 0 1px 3px rgba(3, 105, 161, 0.06) !important;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  width: 100%;                              /* Lebar penuh mengikuti wadah form */
+  padding: 11px 14px;                       /* Ruang dalam kotak input (atas-bawah 11px, kiri-kanan 14px) */
+  background: rgba(255, 255, 255, 0.88) !important; /* Warna putih agak transparan */
+  border: 1px solid rgba(125, 211, 252, 0.7) !important; /* Garis tepi biru muda halus */
+  border-radius: 14px !important;           /* Lengkungan sudut kotak input */
+  color: #0f172a !important;                /* Warna teks yang diketik pengguna */
+  box-shadow: inset 0 1px 3px rgba(3, 105, 161, 0.06) !important; /* Bayangan lembut di dalam kotak */
+  transition: border-color 0.2s ease, box-shadow 0.2s ease; /* Animasi halus saat diklik */
 }
 
+/* 12. Efek Saat Kotak Input Sedang Diklik / Aktif */
 #loginSuperAdmin .login-input:focus {
-  border-color: #0284c7 !important;
-  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28) !important;
-  outline: none !important;
+  border-color: #0284c7 !important;         /* Warna garis tepi berubah menjadi biru tegas */
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28) !important; /* Efek cahaya biru lembut di sekeliling kotak */
+  outline: none !important;                 /* Hilangkan garis kotak hitam bawaan browser */
 }
 
+/* 13. Tombol "Login" (Bentuk Kapsul Biru Gradasi) */
 #loginSuperAdmin .btn-login {
-  width: 100%;
-  padding: 12px;
-  background: var(--os27-accent-grad) !important;
-  border: 1px solid rgba(255, 255, 255, 0.55) !important;
-  border-radius: 999px !important;
-  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.5) !important;
-  color: #ffffff !important;
-  font-weight: 700 !important;
-  font-size: 0.95rem;
-  cursor: pointer;
+  width: 100%;                              /* Lebar penuh mengikuti form */
+  padding: 12px;                            /* Tinggi tombol */
+  background: var(--os27-accent-grad) !important; /* Warna gradasi biru Ocean Blue */
+  border: 1px solid rgba(255, 255, 255, 0.55) !important; /* Garis tepi putih mengkilap */
+  border-radius: 999px !important;          /* Membuat tombol berbentuk kapsul bulat penuh */
+  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.34), inset 0 1.5px 0 rgba(255, 255, 255, 0.5) !important; /* Bayangan bawah + kilau atas */
+  color: #ffffff !important;                /* Warna tulisan tombol (putih) */
+  font-weight: 700 !important;              /* Tulisan tombol tebal */
+  font-size: 0.95rem;                       /* Ukuran tulisan tombol */
+  cursor: pointer;                          /* Kursor berubah jadi tangan saat diarahkan di PC */
 }
 
+/* 14. Teks Pesan Error Login Salah */
 #loginSuperAdmin .login-error {
-  color: #dc2626;
-  font-size: 0.82rem;
-  margin-top: 12px;
-  display: none;
+  color: #dc2626;                           /* Warna merah peringatan */
+  font-size: 0.82rem;                       /* Ukuran huruf pesan error */
+  margin-top: 12px;                         /* Jarak dari atas (di bawah tombol Login) */
+  display: none;                            /* Disembunyikan otomatis kecuali login gagal */
 }
 
-/* Mode Gelap untuk Halaman Login */
+/* =====================================================================
+   MODE GELAP — HALAMAN LOGIN (TETAP TANPA BINGKAI)
+   ===================================================================== */
+
+/* 15. Latar Belakang Layar Penuh (Mode Gelap / Midnight Ocean) */
 html[data-theme="dark"] #loginSuperAdmin.login-overlay {
   background:
     radial-gradient(ellipse 720px 420px at 12% 4%, rgba(14, 165, 233, 0.24) 0%, rgba(14, 165, 233, 0) 70%),
@@ -4414,32 +4433,31 @@ html[data-theme="dark"] #loginSuperAdmin.login-overlay {
     linear-gradient(155deg, #040d1a 0%, #081c36 52%, #0c2749 100%) !important;
 }
 
-html[data-theme="dark"] #loginSuperAdmin .login-card {
-  background: linear-gradient(155deg, rgba(14, 38, 68, 0.82) 0%, rgba(6, 19, 38, 0.88) 100%) !important;
-  border-color: rgba(125, 211, 252, 0.24) !important;
-  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
-}
-
+/* 16. Pastikan Kartu & Kotak Logo Tetap Tanpa Bingkai di Mode Gelap */
+html[data-theme="dark"] #loginSuperAdmin .login-card,
 html[data-theme="dark"] #loginSuperAdmin .login-logo-wrap {
-  background: linear-gradient(145deg, rgba(18, 48, 84, 0.9), rgba(10, 28, 52, 0.85));
-  border-color: rgba(125, 211, 252, 0.24);
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
 }
 
+/* 17. Warna Teks Judul & Label di Mode Gelap (Putih Terang) */
 html[data-theme="dark"] #loginSuperAdmin .login-title,
 html[data-theme="dark"] #loginSuperAdmin .login-label {
   color: #f8fafc !important;
 }
 
+/* 18. Warna Teks Subjudul di Mode Gelap (Abu-abu Terang) */
 html[data-theme="dark"] #loginSuperAdmin .login-subtitle,
 html[data-theme="dark"] #loginSuperAdmin .login-subtitle-strong {
   color: #94a3b8 !important;
 }
 
+/* 19. Warna Kotak Input di Mode Gelap (Biru Malam Transparan) */
 html[data-theme="dark"] #loginSuperAdmin .login-input {
   background: rgba(11, 25, 48, 0.84) !important;
   border-color: rgba(125, 211, 252, 0.26) !important;
-  color: #f8fafc !important;
+  color: #f8fafc !important;                /* Teks yang diketik berwarna putih terang */
 }
 
 </style>
