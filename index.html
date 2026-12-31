@@ -3829,6 +3829,7 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
         min-height: 62px !important;
         font-size: 17px !important;
     }
+}
 
 /* Perpanjang area scroll daftar tujuan agar muat lebih banyak baris */
 #modalTempatTujuan .modal-list,
@@ -3901,8 +3902,6 @@ html[data-theme="dark"] { background: #060b14 !important; color-scheme: dark; }
   #modalPilihPejabat #modalPejabatList .employee-switch.active span {
       transform: translateX(22px) !important;
   }
-
-}
 
 /* =========================================================
    SAMAKAN JARAK BAWAH MENU PEGAWAI DENGAN MENU SPT
@@ -4674,7 +4673,6 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
         <button type="button" class="signer-tab" style="padding:0 4px; font-size:11px; display:flex; align-items:center; justify-content:center;" onclick="setJenisSpt('BUPATI', this); bukaModalPilihPejabat();">
     <strong>BUPATI</strong>
 </button>
-        </button>
     </div>
 </div>
         </div>
@@ -4690,7 +4688,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
           <div class="card-header" style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
             <div class="card-title">Penandatanganan SPT</div>
             <label class="ttd-switch" title="ON: TTE | OFF: TTB">
-              <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
+              <input type="checkbox" id="toggleJenisTtdHidden" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
               <span class="ttd-slider"></span>
             </label>
           </div>
@@ -4848,6 +4846,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
     TBK
   </button>
 </div>
+    </div>
 
   </main>
 <!-- MAIN WORKSPACE (MODUL LHP - TERSEMBUNYI AWAL) -->
@@ -4988,7 +4987,6 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
       <div class="v53-master-list" id="v53MasterList"></div>
 
     </section>
-  </div>
 
   <div class="v53-form-overlay" id="v53FormOverlay" aria-hidden="true">
     <form class="v53-form-card" id="v53EmployeeForm">
@@ -5019,7 +5017,6 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
     <option value="III">III</option>
     <option value="IV">IV</option>
 </select>
-          </select>
         </label>
         <label class="v53-wide">Jabatan Utama<input id="v53Jabatan" type="text" placeholder="Jabatan lengkap"></label>
         <label class="v53-wide">Jabatan Tambahan
@@ -7499,14 +7496,22 @@ async function loadTirawutaWeather() {
 </script>
 	
 <script>
-  // Nonaktifkan klik kanan di seluruh halaman termasuk textarea & input
+  // Izinkan paste, copy, cut, dan klik kanan pada 5 kotak isian utama
+  const selectorIzinkanPaste = '#dasarSuratContainer .dasar-input-inline, #maksudPerjalanan, #lhpHasil, #lhpCapaian, #lhpSaran';
+  function bolehAksiTeks(e) {
+    return e.target && typeof e.target.closest === 'function' && !!e.target.closest(selectorIzinkanPaste);
+  }
+
+  // Nonaktifkan klik kanan di luar 5 kotak isian yang diizinkan
   document.addEventListener('contextmenu', function (e) {
+    if (bolehAksiTeks(e)) return;
     e.preventDefault();
   });
 
-  // Nonaktifkan copy (Ctrl+C), cut (Ctrl+X), dan paste (Ctrl+V) di seluruh halaman
+  // Nonaktifkan copy (Ctrl+C), cut (Ctrl+X), dan paste (Ctrl+V) di luar 5 kotak isian yang diizinkan
   ['copy', 'cut', 'paste'].forEach(function (aksi) {
     document.addEventListener(aksi, function (e) {
+      if (bolehAksiTeks(e)) return;
       e.preventDefault();
     });
   });
