@@ -4453,6 +4453,35 @@ html[data-theme="dark"] #workspacePegawai .v53-actions button.danger {
   gap: 6px !important;
   margin: 0 !important;
 }
+/* Bersihkan daftar pegawai: sembunyikan tombol luar */
+#workspacePegawai .v53-actions { display: none !important; }
+#workspacePegawai .v53-emp-row { cursor: pointer !important; padding-right: 12px !important; }
+#workspacePegawai .v53-emp-row > div > div:first-child,
+#workspacePegawai .v53-emp-row .emp-name,
+#workspacePegawai .v53-emp-row strong { padding-right: 0 !important; }
+
+/* Popup Aksi (Edit / Hapus) */
+#popupAksiPegawai {
+  position: fixed; inset: 0; z-index: 9999;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(15, 23, 42, 0.35); backdrop-filter: blur(4px);
+}
+#popupAksiPegawai.open { display: flex; }
+#popupAksiPegawai .aksi-card {
+  width: min(300px, calc(100vw - 32px)); padding: 20px;
+  border-radius: 24px; text-align: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(132, 178, 212, 0.4);
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.18);
+}
+html[data-theme="dark"] #popupAksiPegawai .aksi-card {
+  background: rgba(15, 23, 42, 0.96); color: #f8fafc;
+}
+#popupAksiPegawai .aksi-btn {
+  width: 100%; padding: 12px; margin-top: 10px;
+  border: none; border-radius: 999px; font-weight: 700;
+  font-size: 14px; color: #fff; cursor: pointer;
+}
 
 </style>
 </head>
@@ -7453,6 +7482,42 @@ async function loadTirawutaWeather() {
       <span class="nav-ico">📄</span><span>LHP</span>
     </button>
   </nav>
+	<script>
 
+/* Popup Edit & Hapus saat kartu pegawai diketuk */
+(function () {
+  const modal = document.createElement("div");
+  modal.id = "popupAksiPegawai";
+  modal.innerHTML = `
+    <div class="aksi-card">
+      <div id="aksiPegawaiNama" style="font-weight:800;font-size:16px;margin-bottom:4px;"></div>
+      <div style="font-size:12px;opacity:0.7;margin-bottom:10px;">Pilih tindakan untuk data pegawai ini</div>
+      <button type="button" id="btnAksiEdit" class="aksi-btn" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">✏️ Edit</button>
+      <button type="button" id="btnAksiHapus" class="aksi-btn" style="background:linear-gradient(135deg,#f87171,#ef4444);">🗑️ Hapus</button>
+      <button type="button" id="btnAksiTutup" style="margin-top:12px;background:none;border:none;color:inherit;opacity:0.6;font-size:13px;cursor:pointer;">Batal</button>
+    </div>`;
+  document.body.appendChild(modal);
+
+  let targetIdx = -1;
+  const tutup = () => modal.classList.remove("open");
+
+  modal.addEventListener("click", (e) => { if (e.target === modal) tutup(); });
+  document.getElementById("btnAksiTutup").onclick = tutup;
+  document.getElementById("btnAksiEdit").onclick = () => { tutup(); if (targetIdx >= 0) bukaFormMasterV53(targetIdx); };
+  document.getElementById("btnAksiHapus").onclick = () => { tutup(); if (targetIdx >= 0) hapusPegawaiV53(targetIdx); };
+
+  document.getElementById("v53MasterList")?.addEventListener("click", (e) => {
+    const row = e.target.closest(".v53-emp-row");
+    if (!row) return;
+    const btnEdit = row.querySelector(".v53-actions button:not(.danger)");
+    const match = btnEdit?.getAttribute("onclick")?.match(/\((\d+)\)/);
+    if (!match) return;
+    targetIdx = Number(match[1]);
+    document.getElementById("aksiPegawaiNama").textContent = masterPegawai[targetIdx]?.nama || "Pegawai";
+    modal.classList.add("open");
+  
+  });
+})();
+</script>
 </body>
 </html>
