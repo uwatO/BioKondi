@@ -7497,5 +7497,19 @@ async function loadTirawutaWeather() {
   });
 })();
 </script>
+<script>
+  // Nonaktifkan klik kanan di seluruh halaman termasuk textarea & input
+  document.addEventListener('contextmenu', function (e) {
+    e.preventDefault();
+  });
+
+  // Nonaktifkan copy (Ctrl+C), cut (Ctrl+X), dan paste (Ctrl+V) di seluruh halaman
+  ['copy', 'cut', 'paste'].forEach(function (aksi) {
+    document.addEventListener(aksi, function (e) {
+      e.preventDefault();
+    });
+  });
+</script>
+	
 </body>
 </html>
