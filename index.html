@@ -4310,7 +4310,59 @@ html[data-theme="dark"] #v53FormOverlay .v53-form-card footer {
   background: linear-gradient(155deg, rgba(20, 32, 52, 0.98), rgba(12, 21, 36, 0.98)) !important;
   border-top: 1px solid rgba(148, 197, 233, 0.2) !important;
 }
-       
+/* =========================================
+   BUNGKUS & SCROLL DALAMAN DAFTAR PEGAWAI
+   ========================================= */
+
+/* Kunci keseluruhan bagian Pegawai agar pas 1 layar */
+#workspacePegawai {
+  display: flex;
+  flex-direction: column;
+  /* Sesuaikan angka 155px dengan tinggi header atas & navigasi bawah */
+  height: calc(100dvh - 155px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-height: calc(100dvh - 155px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  overflow: hidden;
+  gap: 10px;
+}
+
+/* Header & 4 kotak statistik tetap diam di atas */
+#workspacePegawai .v53-master-head,
+#workspacePegawai .popup-pegawai-stats {
+  flex-shrink: 0;
+  margin-bottom: 0 !important;
+}
+
+/* Wadah daftar pegawai yang bisa di-scroll dari dalam */
+#workspacePegawai #v53MasterList {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+
+  /* Bingkai bungkusan yang rapi */
+  padding: 10px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(132, 178, 212, 0.35);
+}
+
+/* Penyesuaian warna bungkusan untuk Mode Gelap (Dark Mode) */
+html[data-theme="dark"] #workspacePegawai #v53MasterList {
+  background: rgba(15, 23, 42, 0.45);
+  border-color: rgba(148, 197, 233, 0.18);
+}
+
+/* Kerapian scrollbar di layar HP */
+#workspacePegawai #v53MasterList::-webkit-scrollbar {
+  width: 4px;
+}
+#workspacePegawai #v53MasterList::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.35);
+  border-radius: 999px;
+}
+	  
 </style>
 </head>
 <body>
