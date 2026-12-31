@@ -4468,12 +4468,12 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
   <div id="loginSuperAdmin" class="login-overlay">
     <div class="login-card">
       <div class="login-logo-wrap">
-        <img src="https://uwato.github.io/BioKondi/Lambang_Kabupaten_Kolaka_Timur.png" alt="Logo ONITU" class="login-logo-img" />
+        <img src="https://uwato.github.io/BioKondi/Lambang_Kabupaten_Kolaka_Timur.png" alt="Logo ONITU" class="login-logo-img" style="width: 115px; height: auto; display: block; margin: -45px auto 26px auto;" />
       </div>
       <div class="login-heading-wrap">
         <h2 class="login-title">Selamat Datang</h2>
         <p class="login-subtitle">Silahkan Login</p>
-        <strong class="login-subtitle-strong">Untuk Membuat Surat Tugas</strong>
+        <strong class="login-subtitle-strong">untuk membuat Surat Tugas</strong>
       </div>
 
       <div class="login-field">
@@ -4545,7 +4545,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
       <!-- KANAN: WIDGET CUACA RINGKAS (PENGGANTI LOGO) -->
       <div class="dash-weather-mini">
         <div style="display:flex; align-items:center; gap:6px;">
-          <span id="dashWeatherIcon" style="font-size:28px; line-height:1;">⛅</span>
+          <span id="dashWeatherIcon" style="font-size:28px; line-height:1; display:inline-flex; align-items:center;"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"></path></svg></span>
           <span id="dashTemp" style="font-size:24px; font-weight:800; line-height:1;">--°C</span>
         </div>
         <div id="dashWeatherDesc" style="font-size:11.5px; font-weight:700; opacity:0.88;">Memuat...</div>
@@ -4573,21 +4573,22 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
 
   <!-- KARTU INFO LOKASI & LINGKUNGAN (TIDAK BERGESER) -->
   <div class="glass-card" style="flex:1; justify-content:center; padding:18px 16px; border-radius:20px; display:flex; flex-direction:column; gap:16px; margin-bottom:0;">
-    <div style="font-size:15px; font-weight:700;">🛰️ Parameter Cuaca</div>
-    <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; text-align:left;">
-      <div>
-        <div style="font-size:12px; color:#64748b; margin-bottom:4px;">⛰️ Ketinggian</div>
-        <div style="font-size:16px; font-weight:800;">142 MDPL</div>
+        <div style="font-size:15px; font-weight:700;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>Parameter Cuaca</div>
+        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; text-align:left;">
+          <div>
+            <div style="font-size:12px; color:#64748b; margin-bottom:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M8 3l4 8 5-5 5 15H2L8 3z"></path></svg>Ketinggian</div>
+            <div style="font-size:16px; font-weight:800;">142 MDPL</div>
+          </div>
+          <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
+            <div style="font-size:12px; color:#64748b; margin-bottom:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path></svg>Kelembapan</div>
+            <div id="dashHumidity" style="font-size:16px; font-weight:800;">--%</div>
+          </div>
+          <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
+            <div style="font-size:12px; color:#64748b; margin-bottom:4px;"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"></path></svg>Angin</div>
+            <div id="dashWind" style="font-size:16px; font-weight:800;">-- km/j</div>
+          </div>
+        </div>
       </div>
-      <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
-        <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💧 Kelembapan</div>
-        <div id="dashHumidity" style="font-size:16px; font-weight:800;">--%</div>
-      </div>
-      <div style="border-left:1px solid rgba(148,163,184,0.25); padding-left:10px;">
-        <div style="font-size:12px; color:#64748b; margin-bottom:4px;">💨 Angin</div>
-        <div id="dashWind" style="font-size:16px; font-weight:800;">-- km/j</div>
-      </div>
-    </div>
   </div>
 
 </section>
@@ -4599,7 +4600,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
       <!-- 1. DASAR SURAT -->
       <div class="glass-card master-style-card card-dasar-locked">
         <div class="card-header">
-          <div class="card-title">📝 Dasar Surat</div>
+          <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Dasar Surat</div>
           <button type="button" class="btn-primary" id="btnTambahDasar" onclick="tambahDasarSurat()">Tambah Dasar Surat</button>
         </div>
         <div id="dasarSuratContainer"></div>
@@ -4608,7 +4609,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
       <!-- 2. MAKSUD & TUJUAN PERJALANAN -->
       <div class="glass-card master-style-card card-maksud-locked">
         <div class="card-header">
-          <div class="card-title">🗺️ Maksud Perjalanan</div>
+          <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg>Maksud Perjalanan</div>
         </div>
         <textarea id="maksudPerjalanan" class="glass-textarea" placeholder="Tuliskan maksud dan tujuan perjalanan dinas secara rinci..." oninput="sinkronkanDataSptKeRill()"></textarea>
       </div>
@@ -4616,7 +4617,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
      <!-- PEGAWAI YANG DITUGASKAN -->
       <div class="glass-card master-style-card card-pegawai-locked">
         <div class="card-header">
-          <div class="card-title">👨‍💼 Pegawai yang Ditugaskan</div>
+<div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Pegawai yang Ditugaskan</div>
           <button type="button" class="btn-primary" onclick="bukaModalPilih()">Pilih Pegawai</button>
         </div>
 
@@ -4630,7 +4631,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
       <!-- 3. DETAIL PERJALANAN -->
         <div class="glass-card master-style-card">
           <div class="card-header">
-            <div class="card-title">🗓️ Detail Perjalanan</div>
+            <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>Detail Perjalanan</div>
           </div>
           <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
             <div>
@@ -4730,7 +4731,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
       <!-- UNDUH & SIMPAN SPT -->
       <div class="glass-card master-style-card card-grow">
         <div class="card-header" style="display:flex; align-items:center; justify-content:space-between;">
-          <div class="card-title">💾 Unduh SPT</div>
+          <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>Unduh SPT</div>
 			<label class="ttd-switch" title="ON: TTE | OFF: TTB">
     <input type="checkbox" id="toggleJenisTtd" checked onchange="setJenisTtd(this.checked ? 'TTE' : 'BASAH')">
     <span class="ttd-slider"></span>
@@ -4760,7 +4761,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
         </div>
         <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
           <button type="button" id="btnDownloadSpt" class="btn-download-big" onclick="unduhPdfSptPersisIndex7('download')">
-            Download
+            Download SPT
           </button>
           <button type="button" id="btnShareWaSpt" class="btn-download-big" style="background:linear-gradient(135deg, #16a34a 0%, #22c55e 100%) !important;" onclick="unduhPdfSptPersisIndex7('wa')">
             Send via WhatsApp
@@ -4778,21 +4779,21 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
     <div class="col-stack">
       <div class="glass-card master-style-card card-grow" id="rillBiayaCard">
         <div class="card-header">
-          <div class="card-title">💸 Biaya</div>
+          <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><rect x="2" y="6" width="20" height="12" rx="2"></rect><circle cx="12" cy="12" r="2"></circle><path d="M6 12h.01M18 12h.01"></path></svg>Biaya</div>
         </div>
 
         <section class="rill-pelaksanaan-section" aria-label="Pelaksanaan Perjalanan">
           <div class="card-header rill-pelaksanaan-heading">
-            <div class="card-title">🧾 Pelaksanaan Perjalanan</div>
+            <div class="card-title">Pelaksanaan Perjalanan</div>
           </div>
 
           <div id="rillPilihPelaksanaWrap" style="margin-bottom:8px; display:none;">
-            <label class="field-label">Pilih Pelaksana SPD (Dari Pegawai Ditugaskan / Master)</label>
+            <label class="field-label">Pilih Pelaksana SPD</label>
             <select id="rillSelectPegawai" class="glass-select" onchange="pilihPegawaiRill()"></select>
           </div>
 
           <div class="form-grid-2" style="margin-bottom:0px;">
-            <div>
+            <div style="display:none;">
               <label class="field-label">Pejabat Pelaksana</label>
               <input type="text" id="rillNama" class="glass-input" readonly />
             </div>
@@ -4841,7 +4842,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
 
 <div style="display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;">
   <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px;" onclick="bukaDokumenHtml('rill.html')">
-    RILL
+    RIIL
   </button>
   <button type="button" class="btn-download-big" style="font-size:12px; padding:0 6px; background:linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;" onclick="bukaDokumenHtml('tbk.html')">
     TBK
@@ -4855,7 +4856,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
       <!-- ISIAN LHP -->
       <div class="glass-card master-style-card" id="rillLhpCard" style="padding: 14px 16px !important; margin-bottom: 0 !important;">
         <div class="card-header" style="margin-bottom: 8px !important;">
-          <div class="card-title">📑 Laporan Hasil Perjalanan</div>
+          <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>Laporan Hasil Perjalanan</div>
         </div>
         <div style="display:flex; flex-direction:column; gap:8px;">
           <div>
@@ -4920,7 +4921,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
   <div class="modal-backdrop" id="modalPilihPegawai">
     <div class="modal-box">
       <div class="card-header" style="margin-bottom:6px;">
-        <div class="card-title">🧑‍💼 Pegawai yang Ditugaskan</div>
+        <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>Pegawai yang Ditugaskan</div>
         <button type="button" class="btn-ghost" onclick="tutupModal('modalPilihPegawai')">Tutup</button>
       </div>
       <div class="modal-list" id="modalPegawaiList"></div>
@@ -4931,7 +4932,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
   <div class="modal-backdrop" id="modalPilihPejabat" onclick="if(event.target === this) tutupModal('modalPilihPejabat');">
     <div class="modal-box" style="width:92% !important; max-width:480px !important; margin:auto !important; border-radius:22px !important; padding:24px 20px !important; display:flex !important; flex-direction:column !important; gap:16px !important;">
         <div class="card-header" style="margin-bottom:4px !important;">
-            <div class="card-title" style="font-size:20px !important; font-weight:700 !important;">Pejabat</div>
+            <div class="card-title" style="font-size:20px !important; font-weight:700 !important;">Pejabat Penandatangan</div>
             <button type="button" class="btn-ghost" style="display:none !important;" onclick="tutupModal('modalPilihPejabat')">Tutup</button>
         </div>
         <div class="modal-list" id="modalPejabatList" style="display:flex !important; flex-direction:column !important; gap:12px !important; margin-bottom:12px !important;"></div>
@@ -4945,7 +4946,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
   <section class="dashboard-container workspace-hidden" id="workspacePegawai">
       <header class="v53-master-head" style="padding: 10px 14px;">
   <div style="display:flex; align-items:center; gap:8px;">
-    <h2 style="font-size: 16px; margin: 0;">👩‍💼 Data Pegawai</h2>
+    <h2 style="font-size: 16px; margin: 0;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>Data Pegawai</h2>
   </div>
   <div style="display:flex; align-items:center; gap:6px;">
     <button type="button" class="btn-primary" id="btnTambahPegawaiPopup" onclick="bukaFormMasterV53(-1)" style="font-size: 12px; padding: 6px 12px;">Tambah Pegawai</button>
@@ -4992,9 +4993,8 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
   <div class="v53-form-overlay" id="v53FormOverlay" aria-hidden="true">
     <form class="v53-form-card" id="v53EmployeeForm">
       <header>
-        <div class="card-title">👔 <span id="v53FormTitle">Tambah Pegawai</span></div>
-        <button type="button" class="btn-ghost" onclick="tutupFormMasterV53()">Tutup</button>
-      </header>
+        <div class="card-title"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:6px;"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg><span id="v53FormTitle">Tambah Pegawai</span></div>
+       </header>
       <input type="hidden" id="v53EditIndex" value="-1">
       <div class="v53-form-grid">
         <label>Nama Lengkap &amp; Gelar<input id="v53Nama" type="text" required></label>
@@ -5272,7 +5272,7 @@ function prosesLogoutOnitu() {
         <div class="dasar-item">
           <strong style="color:#64748b;">${idx + 1}.</strong>
           <input type="text" class="dasar-input-inline" value="${escapeHtml(item)}" placeholder="Masukkan dasar surat ke-${idx + 1}..." oninput="dasarSuratList[${idx}] = this.value; isiUlangDataLhp();" />
-          ${idx > 0 ? `<button type="button" class="icon-btn del" title="Hapus" onclick="hapusDasarSurat(${idx})">🚮</button>` : ""}
+         ${idx > 0 ? `<button type="button" class="icon-btn del" title="Hapus" onclick="hapusDasarSurat(${idx})"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></button>` : ""}
         </div>
       `).join("");
     }
@@ -5309,7 +5309,7 @@ function prosesLogoutOnitu() {
         container.innerHTML = terpilih.map(p => `
           <div class="emp-row">
             <div class="emp-name" title="${escapeHtml(p.nama)}">${escapeHtml(p.nama)}</div>
-            <button type="button" class="icon-btn del" title="Hapus dari daftar tugas" onclick="togglePilihPegawai('${escapeHtml(String(p.id))}')">🚮</button>
+            <button type="button" class="icon-btn del" title="Hapus dari daftar tugas" onclick="togglePilihPegawai('${escapeHtml(String(p.id))}')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg></button>
           </div>
         `).join("");
       }
@@ -6476,7 +6476,7 @@ const namaFilePdf = `${namaDasarFile}.pdf`;
       const tombol = document.getElementById(mode === "wa" ? "btnShareWaSpt" : "btnDownloadSpt");
       const inputLampiran = document.getElementById("sptLampiranInput");
       const files = Array.from(inputLampiran?.files || []);
-      const teksAwal = tombol?.textContent || (mode === "wa" ? "💬 Kirim WA" : "📥 Unduh");
+      const teksAwal = tombol?.textContent || (mode === "wa" ? "Kirim WA" : "Unduh");
       try {
         if (tombol) {
           tombol.disabled = true;
@@ -6547,7 +6547,7 @@ const namaFilePdf = `${namaDasarFile}.pdf`;
     function applyOs27Theme(mode) {
       document.documentElement.setAttribute("data-theme", mode);
       const knob = document.getElementById("os27ThemeKnob");
-      if (knob) knob.textContent = mode === "dark" ? "🌙" : "☀️";
+      if (knob) knob.innerHTML = mode === "dark" ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>` : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:auto;"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>`;
       const metaTheme = document.getElementById("metaThemeColor");
       if (metaTheme) {
         metaTheme.setAttribute("content", mode === "dark" ? "#0a1220" : "#eaf4fb");
@@ -7113,7 +7113,7 @@ Object.keys(grouped).forEach(namaKelompok => {
 
       document.getElementById("v53EditIndex").value = String(index);
       const isEdit = index >= 0 && masterPegawai[index];
-      document.getElementById("v53FormTitle").textContent = isEdit ? "Edit Data Pegawai" : "Tambah Pegawai Baru";
+      document.getElementById("v53FormTitle").textContent = isEdit ? "Edit Pegawai" : "Tambah Pegawai";
 
       if (isEdit) {
         const p = masterPegawai[index];
@@ -7269,25 +7269,26 @@ Object.keys(grouped).forEach(namaKelompok => {
     function setStatusNetBadge(online, text) {
       const el = document.getElementById("onituNetStatus");
       if (!el) return;
+      const dot = (c) => `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c};margin-right:6px;vertical-align:middle;"></span>`;
       if (online === true) {
         el.style.background = "rgba(34,197,94,0.18)";
         el.style.color = "#15803d";
-        el.textContent = text || "🟢 UWATO-CLOUD";
+        el.innerHTML = dot("#22c55e") + (text || "UWATO-CLOUD");
       } else if (online === false) {
         el.style.background = "rgba(239,68,68,0.18)";
         el.style.color = "#b91c1c";
-        el.textContent = text || "🔴 Mode Lokal";
+        el.innerHTML = dot("#ef4444") + (text || "Mode Lokal");
       } else {
         el.style.background = "rgba(245,158,11,0.18)";
         el.style.color = "#b45309";
-        el.textContent = text || "🟡 Mengecek DB...";
+        el.innerHTML = dot("#f59e0b") + (text || "Mengecek DB...");
       }
     }
 
     async function cekKoneksiSupabase() {
-      setStatusNetBadge(null, "🟡 Mengecek DB...");
+      setStatusNetBadge(null, "Mengecek DB...");
       if (!window.supabase?.createClient) {
-        setStatusNetBadge(false, "🔴 Mode Lokal");
+        setStatusNetBadge(false, "Mode Lokal");
         return;
       }
       try {
@@ -7297,7 +7298,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         }
         const { data, error } = await supabaseClient.from("master_pegawai").select("*").limit(100);
         if (error) {
-          setStatusNetBadge(false, "🔴 Mode Lokal");
+          setStatusNetBadge(false, "Mode Lokal");
           return;
         }
         if (Array.isArray(data) && data.length > 0) {
@@ -7443,22 +7444,22 @@ async function loadTirawutaWeather() {
 
   <!-- FLOATING BOTTOM NAVIGATION BAR (PEGAWAI DI ANTARA HOME DAN SPT) -->
   <nav class="onitu-bottom-nav" role="tablist" aria-label="Pilih Modul Dokumen">
-    <button type="button" class="onitu-nav-btn active" id="navBtnDash" onclick="switchOnituModule('DASH')">
-      <span class="nav-ico">🏠</span><span>HOME</span>
-    </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnPegawai" onclick="switchOnituModule('PEGAWAI')">
-      <span class="nav-ico">👥</span><span>ASN</span>
-    </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnSpt" onclick="switchOnituModule('SPT')">
-      <span class="nav-ico">📋</span><span>SPT</span>
-    </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnRill" onclick="switchOnituModule('RILL')">
-      <span class="nav-ico">💳</span><span>RILL</span>
-    </button>
-    <button type="button" class="onitu-nav-btn" id="navBtnLhp" onclick="switchOnituModule('LHP')">
-      <span class="nav-ico">📄</span><span>LHP</span>
-    </button>
-  </nav>
+  <button type="button" class="onitu-nav-btn active" id="navBtnDash" onclick="switchOnituModule('DASH')">
+    <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg></span><span>HOME</span>
+  </button>
+  <button type="button" class="onitu-nav-btn" id="navBtnPegawai" onclick="switchOnituModule('PEGAWAI')">
+    <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span><span>ASN</span>
+  </button>
+  <button type="button" class="onitu-nav-btn" id="navBtnSpt" onclick="switchOnituModule('SPT')">
+    <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line></svg></span><span>SPT</span>
+  </button>
+  <button type="button" class="onitu-nav-btn" id="navBtnRill" onclick="switchOnituModule('RILL')">
+    <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line></svg></span><span>RIIL</span>
+  </button>
+  <button type="button" class="onitu-nav-btn" id="navBtnLhp" onclick="switchOnituModule('LHP')">
+    <span class="nav-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg></span><span>LHP</span>
+  </button>
+</nav>
 	<script>
 
 /* Popup Edit & Hapus saat kartu pegawai diketuk */
@@ -7469,8 +7470,8 @@ async function loadTirawutaWeather() {
     <div class="aksi-card">
       <div id="aksiPegawaiNama" style="font-weight:800;font-size:16px;margin-bottom:4px;"></div>
       <div style="font-size:12px;opacity:0.7;margin-bottom:10px;"></div>
-      <button type="button" id="btnAksiEdit" class="aksi-btn" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);">✏️ Edit</button>
-      <button type="button" id="btnAksiHapus" class="aksi-btn" style="background:linear-gradient(135deg,#f87171,#ef4444);">🗑️ Hapus</button>
+      <button type="button" id="btnAksiEdit" class="aksi-btn" style="background:linear-gradient(135deg,#0ea5e9,#0284c7);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>Edit</button>
+      <button type="button" id="btnAksiHapus" class="aksi-btn" style="background:linear-gradient(135deg,#f87171,#ef4444);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:middle;margin-right:4px;"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6"></path><path d="M14 11v6"></path></svg>Hapus</button>
       <button type="button" id="btnAksiTutup" style="margin-top:12px;background:none;border:none;color:inherit;opacity:0.6;font-size:13px;cursor:pointer;">Batal</button>
     </div>`;
   document.body.appendChild(modal);
