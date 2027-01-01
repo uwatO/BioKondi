@@ -5025,7 +5025,7 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
             <option>Kepala Bidang</option>
             <option>Kepala Sub Bagian</option>
             <option>Fungsional Perencana</option>
-            <option>Pelaksana/Staf PNS</option>
+            <option>Pelaksana</option>
             <option>PPPK Penuh Waktu</option>
             <option>PPPK Paruh Waktu</option>
           </select>
@@ -6941,7 +6941,7 @@ function bukaDokumenHtml(fileName) {
       "Kepala Bidang",
       "Kepala Sub Bagian",
       "Fungsional Perencana",
-      "Pelaksana/Staf PNS",
+      "Pelaksana",
       "PPPK Penuh Waktu",
       "PPPK Paruh Waktu"
     ];
@@ -6963,7 +6963,7 @@ function bukaDokumenHtml(fileName) {
       if (jab.includes("kepala bidang")) return "Kepala Bidang";
       if (jab.includes("kepala sub bagian") || jab.includes("kasubag")) return "Kepala Sub Bagian";
       if (jab.includes("fungsional perencana") || jab.includes("perencana ahli")) return "Fungsional Perencana";
-      return "Pelaksana/Staf PNS";
+      return "Pelaksana";
     }
 
         function urutkanPegawaiBerdasarkanKelompok(daftar) {
@@ -7145,7 +7145,7 @@ Object.keys(grouped).forEach(namaKelompok => {
       } else {
         document.getElementById("v53Nama").value = "";
         document.getElementById("v53Nip").value = "";
-        document.getElementById("v53Group").value = "Pelaksana/Staf PNS";
+        document.getElementById("v53Group").value = "Pelaksana";
         document.getElementById("v53Pangkat").value = "";
         document.getElementById("v53Jabatan").value = "Staf Bappeda Litbang";
         document.getElementById("v53JabatanTambahan").value = "";
