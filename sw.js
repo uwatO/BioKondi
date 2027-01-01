@@ -1,9 +1,10 @@
-const CACHE_NAME = "onitu-mu-offline-v13";
+const CACHE_NAME = "onitu-mu-offline-v14";
 
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./bku.html",
+  "./tbk.html",
   "./lhp.html",
   "./rill.html",
   "./spd.html",
@@ -22,9 +23,9 @@ const EXTERNAL_ASSETS = [
   "https://raw.githubusercontent.com/google/fonts/main/ofl/caladea/Caladea-Bold.ttf",
   "https://raw.githubusercontent.com/google/fonts/main/ofl/caladea/Caladea-Italic.ttf",
   "https://raw.githubusercontent.com/google/fonts/main/ofl/caladea/Caladea-BoldItalic.ttf",
-  "https://uwato.github.io/onitu/onitu-kumbang.webp",
-  "https://uwato.github.io/onitu/Lambang_Kabupaten_Kolaka_Timur.png",
-  "https://uwato.github.io/onitu/INDONESIA.png"
+  "https://uwato.github.io/BioKondi/onitu-kumbang.webp",
+  "https://uwato.github.io/BioKondi/Lambang_Kabupaten_Kolaka_Timur.png",
+  "https://uwato.github.io/BioKondi/INDONESIA.png"
 ];
 
 self.addEventListener("install", (event) => {
@@ -84,7 +85,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Untuk navigasi halaman (index.html, bku.html, lhp.html, rill.html, spd.html): Network-First dengan fallback ke cache offline
+  // Untuk navigasi halaman: Network-First dengan fallback ke cache offline
   if (req.mode === "navigate") {
     event.respondWith(
       (async () => {
@@ -112,7 +113,6 @@ self.addEventListener("fetch", (event) => {
     (async () => {
       const cached = await caches.match(req, { ignoreSearch: false });
       if (cached) {
-        // Segarkan cache di latar belakang bila online
         fetch(req)
           .then(async (freshResp) => {
             if (freshResp && (freshResp.ok || freshResp.type === "opaque")) {
