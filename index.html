@@ -5069,7 +5069,6 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
         .replace(/"/g, "&quot;");
     }
 
-
     function terapkanSesiLogin(role, nama) {
       const gate = document.getElementById("loginSuperAdmin");
       if (gate) gate.style.display = "none";
@@ -5115,8 +5114,6 @@ function prosesLogoutOnitu() {
   document.getElementById("loginSaError").style.display = "none";
   document.getElementById("loginSuperAdmin").style.display = "flex";
 }
-
-
 
     // =========================================================================
     // 2. DATA MASTER PEGAWAI & KONFIGURASI SPT
@@ -5346,7 +5343,6 @@ function prosesLogoutOnitu() {
       renderAssignedEmployees();
       renderModalPegawai();
     }
-
 
     function posisikanPopupKeAnchor(popupEl, anchorEl, placement = "below") {
       if (!popupEl) return;
@@ -6639,7 +6635,6 @@ const namaFilePdf = `${namaDasarFile}.pdf`;
       set("lhpJabatan", jabatan.join(", "));
     }
 
-
     function getJumlahHariSptAngka() {
       const t1Val = document.getElementById("tglBerangkat")?.value;
       const t2Val = document.getElementById("tglKembali")?.value;
@@ -6836,7 +6831,6 @@ const namaFilePdf = `${namaDasarFile}.pdf`;
       return total;
     }
 
-
     function getRillPayloadData() {
       const empId = document.getElementById("rillSelectPegawai")?.value || rillState.selectedEmpId || "";
       const emp = masterPegawai.find(p => String(p.id) === String(empId)) || null;
@@ -6989,8 +6983,6 @@ function bukaDokumenHtml(fileName) {
       if (btnEl) btnEl.classList.add("active");
       renderMasterPegawaiV53();
     }
-
-
 
     function tutupMasterPegawaiV53() {
       const modal = document.getElementById("v53MasterModal");
