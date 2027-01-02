@@ -129,11 +129,12 @@
     }
 
     .onitu-header-year {
-      font-size: 9.5px;
+      font-size: 11.5px;
       font-weight: 600;
       color: #64748b;
-      line-height: 1.1;
+      line-height: 1.15;
     }
+
 
     .page-header-left {
       justify-self: center;
@@ -2260,8 +2261,8 @@ html[data-theme="dark"] .onitu-cal-weekdays span {
       /* TOPBAR RAPI & PROPORSIONAL DI LAYAR HP */
       .topbar {
         grid-template-columns: minmax(0, 1fr) auto !important;
-        gap: 7px 6px !important;
-        padding: calc(8px + env(safe-area-inset-top)) 10px 8px !important;
+          gap: 4px 6px !important;
+        padding: calc(5px + env(safe-area-inset-top)) 10px 5px !important;
         margin: 0 -8px 10px -8px !important;
         min-height: 0 !important;
       }
@@ -2280,8 +2281,9 @@ html[data-theme="dark"] .onitu-cal-weekdays span {
       }
 
       .onitu-header-year {
-        font-size: 8.5px !important;
-      }
+       font-size: 11.5px !important;
+       line-height: 1.15 !important;
+     }
 
       .onitu-header-actions {
         justify-self: end !important;
@@ -4538,6 +4540,21 @@ html[data-theme="dark"] .onitu-bottom-nav {
   box-shadow:
     0 12px 32px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+
+}
+/* Rampingkan Header & Rapikan Jarak */
+header, .app-header, .topbar {
+  padding-top: 8px !important;
+  padding-bottom: 8px !important;
+  min-height: unset !important;
+  height: auto !important;
+}
+
+/* Rapatkan jarak baris teks di sisi kiri header */
+header p, header div, .app-header p, .app-header div, .topbar p, .topbar div {
+  line-height: 1.2 !important;
+  margin-top: 0 !important;
+  margin-bottom: 1px !important;
 }
 
 </style>
@@ -7621,6 +7638,7 @@ async function loadTirawutaWeather() {
       elYear.textContent = "Tahun Anggaran " + new Date().getFullYear();
     }
   })();
+  
 // ==========================================
 // RIWAYAT PERJALANAN (SUPABASE - TEKS SAJA)
 // ==========================================
