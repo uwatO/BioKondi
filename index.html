@@ -7627,7 +7627,7 @@ async function loadTirawutaWeather() {
 // 1. SIMPAN RIWAYAT (panggil ini saat cetak SPT / bukaDokumenHtml)
 async function simpanRiwayatKeSupabase(payload) {
   try {
-    const client = window.supabaseClient || window.sb || window._supabase; // otomatis deteksi
+    const client = window.onituDb || (typeof supabaseClient !== "undefined" ? supabaseClient : null) || window.supabaseClient; // otomatis deteksi
     if (!client || !payload) return;
 
     const { error } = await client
@@ -7654,7 +7654,7 @@ async function simpanRiwayatKeSupabase(payload) {
 // 2. AMBIL RIWAYAT (terbaru di atas, batasi 50 data terakhir biar ringan)
 async function ambilRiwayatDariSupabase() {
   try {
-    const client = window.supabaseClient || window.sb || window._supabase;
+    const client = window.onituDb || (typeof supabaseClient !== "undefined" ? supabaseClient : null) || window.supabaseClient;
     if (!client) return [];
 
     const { data, error } = await client
@@ -7677,7 +7677,7 @@ async function ambilRiwayatDariSupabase() {
 // 3. HAPUS SATU RIWAYAT
 async function hapusRiwayatDariSupabase(id) {
   try {
-    const client = window.supabaseClient || window.sb || window._supabase;
+    const client = window.onituDb || (typeof supabaseClient !== "undefined" ? supabaseClient : null) || window.supabaseClient;
     if (!client || !id) return false;
 
     const { error } = await client
