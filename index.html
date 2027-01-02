@@ -6571,34 +6571,52 @@ const namaFilePdf = `${namaDasarFile}.pdf`;
     }
 
     async function kirimSptKeWhatsApp(pdfBlob, namaFile) {
-      const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
-      const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
-      let file;
-      try {
-        file = new File([pdfBlob], namaFileBersih, { type: "application/pdf" });
-      } catch (e) {
-        file = null;
-      }
+  const namaFileBersih = String(namaFile || "SPT.pdf").replace(/(\.pdf)+$/i, "") + ".pdf";
+  const pesanWa = "Berikut lampiran SPT: " + namaFileBersih.replace(/\.pdf$/i, "");
 
-      // 1. Untuk HP/APK yang mendukung Web Share API untuk file
-      if (file && navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({
-            title: namaFileBersih.replace(/\.pdf$/i, ""),
-            text: pesanWa,
-            files: [file]
-          });
-          return true;
-        } catch (err) {
-          if (err && err.name === "AbortError") return false;
-        }
-      }
+  // 1. Pastikan pdfBlob benar-benar bertipe Blob murni PDF
+  const blobPdf = pdfBlob instanceof Blob
+    ? new Blob([pdfBlob], { type: "application/pdf" })
+    : new Blob([pdfBlob], { type: "application/pdf" });
 
-      // 2. Fallback aman: unduh file PDF + buka intent WhatsApp langsung
-      simpanPdfAman(pdfBlob, namaFileBersih);
-      bukaWhatsAppAman("", pesanWa);
+  let file = null;
+  try {
+    file = new File([blobPdf], namaFileBersih, { type: "application/pdf" });
+  } catch (e) {
+    file = null;
+  }
+
+  // 2. Prioritas Utama: Langsung panggil navigator.share dengan FILE saja dulu
+  //    (menghindari gagal canShare di beberapa versi Android/TWA)
+  if (file && typeof navigator.share === "function") {
+    try {
+      await navigator.share({
+        title: namaFileBersih.replace(/\.pdf$/i, ""),
+        text: pesanWa,
+        files: [file]
+      });
       return true;
+    } catch (err) {
+      // Jika pengguna menekan batal/kembali, hentikan proses (jangan buka wa.me)
+      if (err && err.name === "AbortError") return false;
+
+      // Coba ulang HANYA dengan files (tanpa title/text, karena beberapa HP menolak campuran keduanya)
+      try {
+        await navigator.share({ files: [file] });
+        return true;
+      } catch (err2) {
+        if (err2 && err2.name === "AbortError") return false;
+        console.warn("Web Share file gagal:", err2);
+      }
     }
+  }
+
+  // 3. Fallback: Jika Android tetap menolak share file, otomatis UNDUH PDF-nya
+  //    (Jangan langsung lempar ke teks wa.me agar pengguna sadar file harus dilampirkan)
+  simpanPdfAman(blobPdf, namaFileBersih);
+  alert("Perangkat tidak mengizinkan lampiran file otomatis. PDF '" + namaFileBersih + "' sudah diunduh ke folder Download. Silakan lampirkan secara manual di WhatsApp.");
+  return false;
+}
 
     async function unduhPdfSptPersisIndex7(mode = "download") {
       if (!window.jspdf || !window.jspdf.jsPDF) {
