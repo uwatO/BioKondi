@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.uwato.twa",
-        "sha256_cert_fingerprints": ["D4:F0:7C:05:37:88:BE:99:8F:8F:CC:41:B2:4D:C2:2E:0A:1D:32:CE:3D:C5:3E:38:93:FB:86:A0:CB:3D:0B:6B"]
+        "sha256_cert_fingerprints": ["D1:D8:DD:9D:B3:26:96:62:6F:95:93:A2:45:3B:BB:41:70:87:45:62:4F:75:3D:C1:B4:C3:96:8E:CA:E0:B3:91"]
       }
     }]
