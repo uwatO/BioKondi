@@ -2260,12 +2260,12 @@ html[data-theme="dark"] .onitu-cal-weekdays span {
 
       /* TOPBAR RAPI & PROPORSIONAL DI LAYAR HP */
       .topbar {
-        grid-template-columns: minmax(0, 1fr) auto !important;
-          gap: 4px 6px !important;
-        padding: calc(5px + env(safe-area-inset-top)) 10px 5px !important;
-        margin: 0 -8px 10px -8px !important;
-        min-height: 0 !important;
-      }
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  gap: 0 6px !important;
+  padding: calc(4px + env(safe-area-inset-top)) 10px 4px !important;
+  margin: 0 -8px 8px -8px !important;
+  min-height: 0 !important;
+}
 
       .brand-group {
         justify-self: start !important;
@@ -2303,11 +2303,15 @@ html[data-theme="dark"] .onitu-cal-weekdays span {
       }
 
       .page-header-left {
-        grid-column: 1 / -1 !important;
-        grid-row: 2;
-        justify-self: stretch !important;
-        width: 100%;
-      }
+  display: none !important;
+  grid-column: 1 / -1 !important;
+  grid-row: 2;
+  justify-self: stretch !important;
+  width: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
 
       .onitu-nav-switch {
         display: grid !important;
