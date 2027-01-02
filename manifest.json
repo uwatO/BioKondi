@@ -1,7 +1,7 @@
 {
-  "id": "/onitu/",
-  "name": "PASAKU",
-  "short_name": "ONITU MU",
+  "id": "/BioKondi/",
+  "name": "Bio Kondi",
+  "short_name": "Bio Kondi",
   "description": "Aplikasi Administrasi Surat Perintah Tugas (SPT), SPD, RILL, dan Tanda Bukti Kas Bappeda Litbang Kabupaten Kolaka Timur (Mode Online & Offline)",
   "start_url": "./index.html",
   "scope": "./",
@@ -37,21 +37,21 @@
       "sizes": "1365x653",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Beranda ONITU MU"
+      "label": "Beranda Bio Kondi"
     },
     {
       "src": "./screenshots/generator-spt.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Generator SPT ONITU MU"
+      "label": "Generator SPT Bio Kondi"
     },
     {
       "src": "./screenshots/data-pegawai.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "Data Pegawai ONITU MU"
+      "label": "Data Pegawai Bio Kondi"
     }
   ]
 }
