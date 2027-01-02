@@ -6990,16 +6990,17 @@ const namaFilePdf = `${namaDasarFile}.pdf`;
 }
 
 function bukaDokumenHtml(fileName) {
-      try {
-        const payload = getRillPayloadData();
-        localStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
-        sessionStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
-        simpanRiwayatKeSupabase(payload);
-      } catch (e) {
-        console.warn("Gagal menyimpan payload ke storage:", e);
-      }
-      window.open(fileName, "_blank");
-    }
+  try {
+    const payload = getRillPayloadData();
+    payload.jenisDokumen = String(fileName || "").replace(".html", "").toUpperCase();
+    localStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
+    sessionStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
+    simpanRiwayatKeSupabase(payload);
+  } catch (e) {
+    console.warn("Gagal menyimpan payload ke storage:", e);
+  }
+  window.open(fileName, "_blank");
+}
 
     // =========================================================================
     // 7. KELOLA MASTER PEGAWAI (POPUP PICKER + FILTER + CRUD SUPABASE)
@@ -7715,24 +7716,47 @@ async function muatRiwayatDiHome() {
   }
 
   wadah.innerHTML = cacheRiwayatHome.map((row, idx) => {
-    const nomor = row.nomor_spt || "-";
-    const tujuan = row.tujuan || "-";
-    const tgl = row.tgl_berangkat || "-";
+    const p = row.payload || {};
+    const judulSpt = p.namaSpt || p.nama_file || row.nomor_spt || p.nomorSpt || "Dokumen Perjalanan";
+    const tujuan = row.tujuan || p.tujuan || "-";
+    const tgl = row.tgl_berangkat || p.tglBerangkat || "-";
+
+    const jenis = (p.jenisDokumen || p.jenis || "SPT").toUpperCase();
+    const targetFile =
+      jenis === "RILL" ? "rill.html" :
+      jenis === "TBK"  ? "tbk.html"  :
+      jenis === "LHP"  ? "lhp.html"  :
+      jenis === "SPD"  ? "spd.html"  : "spt";
+
+    const aksiTombol = targetFile === "spt"
+      ? `bukaUlangSptHome(${idx})`
+      : `cetakUlangRiwayatHome(${idx}, '${targetFile}')`;
 
     return `
-      <div style="background:rgba(255,255,255,0.8);border:1px solid rgba(148,163,184,0.28);border-radius:12px;padding:9px 11px;">
-        <div style="font-size:12px;font-weight:700;color:#0369a1;margin-bottom:2px;">${nomor}</div>
-        <div style="font-size:11px;color:#475569;margin-bottom:6px;">${tujuan} • ${tgl}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:5px;">
-          <button type="button" onclick="cetakUlangRiwayatHome(${idx}, 'rill.html')" style="border:none;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:600;background:#e0f2fe;color:#0369a1;cursor:pointer;">RILL</button>
-          <button type="button" onclick="cetakUlangRiwayatHome(${idx}, 'tbk.html')" style="border:none;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:600;background:#e0f2fe;color:#0369a1;cursor:pointer;">TBK</button>
-          <button type="button" onclick="cetakUlangRiwayatHome(${idx}, 'lhp.html')" style="border:none;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:600;background:#e0f2fe;color:#0369a1;cursor:pointer;">LHP</button>
-          <button type="button" onclick="cetakUlangRiwayatHome(${idx}, 'spd.html')" style="border:none;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:600;background:#e0f2fe;color:#0369a1;cursor:pointer;">SPD</button>
-          <button type="button" onclick="hapusRiwayatHome(${row.id})" style="border:none;border-radius:999px;padding:4px 9px;font-size:10px;font-weight:600;background:#fee2e2;color:#b91c1c;margin-left:auto;cursor:pointer;">Hapus</button>
+      <div style="background:rgba(255,255,255,0.85);border:1px solid rgba(148,163,184,0.28);border-radius:12px;padding:10px 12px;">
+        <div style="font-size:12.5px;font-weight:700;color:#0369a1;margin-bottom:2px;word-break:break-word;">${judulSpt}</div>
+        <div style="font-size:11px;color:#475569;margin-bottom:8px;">${tujuan} • ${tgl}</div>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button type="button" onclick="${aksiTombol}" style="border:none;border-radius:999px;padding:5px 12px;font-size:10.5px;font-weight:700;background:#e0f2fe;color:#0369a1;cursor:pointer;">Buka ${jenis}</button>
+          <button type="button" onclick="hapusRiwayatHome(${row.id})" style="border:none;border-radius:999px;padding:5px 11px;font-size:10.5px;font-weight:600;background:#fee2e2;color:#b91c1c;margin-left:auto;cursor:pointer;">Hapus</button>
         </div>
       </div>
     `;
   }).join("");
+}
+
+function bukaUlangSptHome(idx) {
+  const row = cacheRiwayatHome[idx];
+  if (!row || !row.payload) return;
+  try {
+    const jsonPayload = JSON.stringify(row.payload);
+    localStorage.setItem("onitu_last_rill_payload", jsonPayload);
+    sessionStorage.setItem("onitu_last_rill_payload", jsonPayload);
+  } catch (e) {
+    console.warn("Gagal menyiapkan payload SPT:", e);
+  }
+  const tabSpt = document.querySelector('[data-tab="spt"], [onclick*="spt"], #navSpt');
+  if (tabSpt) tabSpt.click();
 }
 
 function cetakUlangRiwayatHome(idx, fileName) {
