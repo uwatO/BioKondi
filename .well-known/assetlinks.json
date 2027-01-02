@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.uwato.twa",
+        "sha256_cert_fingerprints": ["D4:F0:7C:05:37:88:BE:99:8F:8F:CC:41:B2:4D:C2:2E:0A:1D:32:CE:3D:C5:3E:38:93:FB:86:A0:CB:3D:0B:6B"]
+      }
+    }]
