@@ -4481,20 +4481,21 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
 }
 	  
 /* =====================================================================
-   PATCH KACA BURAM KONTRAS TINGGI (OS 27 APPLE)
+   PATCH KACA BURAM OS 27 APPLE - MONOKROM BIRU ES (CLEAN & ELEGAN)
+   Tanpa ungu/toska. Murni nuansa biru langit Bappeda / iOS Glass.
    ===================================================================== */
 
-/* 1. Latar Belakang Berwarna Lebih Kontras agar Efek Blur Kelihatan */
+/* 1. Latar Belakang Mode Terang: Gradasi Biru Langit Halus */
 body {
   background:
-    radial-gradient(circle at 10% 15%, #38bdf8 0%, transparent 45%),
-    radial-gradient(circle at 90% 20%, #818cf8 0%, transparent 45%),
-    radial-gradient(circle at 50% 85%, #2dd4bf 0%, transparent 50%),
-    linear-gradient(145deg, #bae6fd 0%, #e0f2fe 50%, #c7d2fe 100%) !important;
+    radial-gradient(circle at 0% 0%, #bae6fd 0%, transparent 50%),
+    radial-gradient(circle at 100% 10%, #7dd3fc 0%, transparent 45%),
+    radial-gradient(circle at 50% 100%, #e0f2fe 0%, transparent 60%),
+    linear-gradient(180deg, #dbeafe 0%, #f0f9ff 50%, #e0f2fe 100%) !important;
   background-attachment: fixed !important;
 }
 
-/* 2. Semua Kartu & Header Dibuat Benar-Benar Transparan Kaca */
+/* 2. Kartu, Header & Navigasi: Kaca Buram Putih Bersih */
 .topbar, header.topbar,
 .card, .home-card, .bento-card,
 #workspaceHome section > div,
@@ -4503,22 +4504,21 @@ body {
 #workspaceRiil .card,
 #workspaceLhp .card,
 .onitu-bottom-nav {
-  background: rgba(255, 255, 255, 0.32) !important;
-  backdrop-filter: blur(22px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  background: rgba(255, 255, 255, 0.48) !important;
+  backdrop-filter: blur(26px) saturate(190%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.80) !important;
   box-shadow:
-    0 8px 32px rgba(15, 23, 42, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
+    0 10px 30px rgba(2, 132, 199, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
 }
 
-/* 3. Mode Gelap Kaca Buram */
+/* 3. Mode Gelap: Midnight Blue Glass */
 html[data-theme="dark"] body {
   background:
-    radial-gradient(circle at 15% 15%, #0284c7 0%, transparent 45%),
-    radial-gradient(circle at 85% 25%, #4f46e5 0%, transparent 45%),
-    radial-gradient(circle at 50% 90%, #0d9488 0%, transparent 50%),
-    linear-gradient(145deg, #020617 0%, #0f172a 100%) !important;
+    radial-gradient(circle at 10% 0%, rgba(14, 165, 233, 0.25) 0%, transparent 50%),
+    radial-gradient(circle at 90% 10%, rgba(56, 189, 248, 0.16) 0%, transparent 45%),
+    linear-gradient(180deg, #061426 0%, #0b223e 55%, #07192f 100%) !important;
   background-attachment: fixed !important;
 }
 
@@ -4533,11 +4533,11 @@ html[data-theme="dark"] #workspaceSpt .card,
 html[data-theme="dark"] #workspaceRiil .card,
 html[data-theme="dark"] #workspaceLhp .card,
 html[data-theme="dark"] .onitu-bottom-nav {
-  background: rgba(15, 23, 42, 0.38) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  background: rgba(15, 39, 68, 0.50) !important;
+  border: 1px solid rgba(186, 230, 253, 0.20) !important;
   box-shadow:
-    0 8px 32px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
+    0 12px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
 </style>
