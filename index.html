@@ -6998,6 +6998,7 @@ function bukaDokumenHtml(fileName) {
         const payload = getRillPayloadData();
         localStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
         sessionStorage.setItem("onitu_last_rill_payload", JSON.stringify(payload));
+        simpanRiwayatKeSupabase(payload);
       } catch (e) {
         console.warn("Gagal menyimpan payload ke storage:", e);
       }
@@ -7623,6 +7624,82 @@ async function loadTirawutaWeather() {
       elYear.textContent = "Tahun Anggaran " + new Date().getFullYear();
     }
   })();
+// ==========================================
+// RIWAYAT PERJALANAN (SUPABASE - TEKS SAJA)
+// ==========================================
+
+// 1. SIMPAN RIWAYAT (panggil ini saat cetak SPT / bukaDokumenHtml)
+async function simpanRiwayatKeSupabase(payload) {
+  try {
+    const client = window.supabaseClient || window.sb || window._supabase; // otomatis deteksi
+    if (!client || !payload) return;
+
+    const { error } = await client
+      .from("riwayat_perjalanan")
+      .insert([{
+        nomor_spt: payload.nomorSpt || payload.nomor_spt || "-",
+        tujuan: payload.tujuan || "-",
+        tgl_berangkat: payload.tglBerangkat || payload.tgl_berangkat || "-",
+        tgl_kembali: payload.tglKembali || payload.tgl_kembali || "-",
+        pelaksana: payload.namaPelaksana || payload.nama || "-",
+        payload: payload
+      }]);
+
+    if (error) {
+      console.error("Gagal simpan riwayat:", error.message);
+    } else {
+      console.log("Riwayat berhasil disimpan ke Supabase.");
+    }
+  } catch (e) {
+    console.error("Error simpan riwayat:", e);
+  }
+}
+
+// 2. AMBIL RIWAYAT (terbaru di atas, batasi 50 data terakhir biar ringan)
+async function ambilRiwayatDariSupabase() {
+  try {
+    const client = window.supabaseClient || window.sb || window._supabase;
+    if (!client) return [];
+
+    const { data, error } = await client
+      .from("riwayat_perjalanan")
+      .select("id, nomor_spt, tujuan, tgl_berangkat, tgl_kembali, pelaksana, payload, created_at")
+      .order("created_at", { ascending: false })
+      .limit(50);
+
+    if (error) {
+      console.error("Gagal ambil riwayat:", error.message);
+      return [];
+    }
+    return data || [];
+  } catch (e) {
+    console.error("Error ambil riwayat:", e);
+    return [];
+  }
+}
+
+// 3. HAPUS SATU RIWAYAT
+async function hapusRiwayatDariSupabase(id) {
+  try {
+    const client = window.supabaseClient || window.sb || window._supabase;
+    if (!client || !id) return false;
+
+    const { error } = await client
+      .from("riwayat_perjalanan")
+      .delete()
+      .eq("id", id);
+
+    if (error) {
+      console.error("Gagal hapus riwayat:", error.message);
+      return false;
+    }
+    return true;
+  } catch (e) {
+    console.error("Error hapus riwayat:", e);
+    return false;
+  }
+}
+  
 </script>
 	
 </body>
