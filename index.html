@@ -4720,7 +4720,7 @@ html[data-theme="dark"] .onitu-bottom-nav {
             </div>
 			  <div>
               <label class="field-label">Lama Perjalanan</label>
-              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (Satu) Hari" readonly />
+              <input type="text" id="lamaPerjalanan" class="glass-input" value="Selama 1 (satu) Hari" readonly />
             </div>
             <div>
               <label class="field-label">Tanggal Berangkat</label>
@@ -5732,7 +5732,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         return;
       }
       const diff = Math.round((t2 - t1) / 86400000) + 1;
-      elLama.value = `Selama ${diff} (${terbilang(diff).trim()}) Hari`;
+      elLama.value = `selama ${diff} (${terbilang(diff).trim().toLowerCase()}) hari`;
       if (typeof sinkronkanDataSptKeRill === "function") sinkronkanDataSptKeRill();
     }
 
@@ -6276,7 +6276,7 @@ Object.keys(grouped).forEach(namaKelompok => {
         ? `pada ${tgl1}`
         : `pada ${tgl1.split(" ")[0]} s.d. ${tgl2}`;
       const durasiText = lama
-        ? `, ${lama.replace(/^Selama/i, "selama").replace(/Hari$/i, "hari").replace(/ /g, "\u00A0")}`
+        ? ` ${lama.replace(/^Selama/i, "selama").replace(/Hari$/i, "hari").replace(/ /g, "\u00A0")}`
         : "";
 
      const kalimatUntuk = maksud
