@@ -4481,126 +4481,63 @@ html[data-theme="dark"] #loginSuperAdmin .login-input {
 }
 	  
 /* =====================================================================
-   PATCH TEMA KACA BURAM (DATA PEGAWAI & NAVIGASI BAWAH)
-   Aman: Tidak mengubah HTML, JavaScript, maupun fungsi aplikasi.
+   PATCH KACA BURAM KONTRAS TINGGI (OS 27 APPLE)
    ===================================================================== */
 
-/* 1. Header "Data Pegawai" agar senada kaca buram (menimpa solid putih) */
-#workspacePegawai .v53-master-head {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(235, 246, 255, 0.64)) !important;
-  backdrop-filter: blur(20px) saturate(1.5) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(1.5) !important;
-  border: 1px solid rgba(125, 211, 252, 0.65) !important;
-  border-radius: 18px !important;
-  box-shadow: 0 8px 24px rgba(3, 105, 161, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-}
-#workspacePegawai .v53-master-head h2 {
-  color: #0f172a !important;
+/* 1. Latar Belakang Berwarna Lebih Kontras agar Efek Blur Kelihatan */
+body {
+  background:
+    radial-gradient(circle at 10% 15%, #38bdf8 0%, transparent 45%),
+    radial-gradient(circle at 90% 20%, #818cf8 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, #2dd4bf 0%, transparent 50%),
+    linear-gradient(145deg, #bae6fd 0%, #e0f2fe 50%, #c7d2fe 100%) !important;
+  background-attachment: fixed !important;
 }
 
-/* 2. 4 Kotak Statistik (Total Pegawai, PNS, PPPK Penuh/Paruh Waktu) */
-#workspacePegawai .stat-box.popup-stat-filter {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.80), rgba(240, 249, 255, 0.62)) !important;
-  backdrop-filter: blur(16px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
-  border: 1px solid rgba(125, 211, 252, 0.58) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 6px 18px rgba(3, 105, 161, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
-}
-#workspacePegawai .stat-box.popup-stat-filter.active {
-  background: linear-gradient(145deg, rgba(224, 242, 254, 0.92), rgba(186, 230, 253, 0.78)) !important;
-  border-color: #0284c7 !important;
-  box-shadow: 0 0 0 2px rgba(2, 132, 199, 0.22), 0 8px 20px rgba(2, 132, 199, 0.15) !important;
-}
-#workspacePegawai .stat-label {
-  color: #334155 !important;
-}
-#workspacePegawai .stat-num {
-  color: #0f172a !important;
-}
-
-/* 3. Wadah Scroll & Kartu Daftar Pegawai */
-#workspacePegawai #v53MasterList {
-  background: rgba(255, 255, 255, 0.38) !important;
-  backdrop-filter: blur(18px) saturate(1.4) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.4) !important;
-  border: 1px solid rgba(125, 211, 252, 0.50) !important;
-  border-radius: 20px !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
-}
-#workspacePegawai .v53-group {
-  background: rgba(255, 255, 255, 0.68) !important;
-  border: 1px solid rgba(125, 211, 252, 0.48) !important;
-  border-radius: 16px !important;
-  box-shadow: 0 4px 14px rgba(3, 105, 161, 0.06) !important;
-}
-#workspacePegawai .v53-group h3 {
-  color: #0284c7 !important;
-}
-#workspacePegawai .v53-emp-row {
-  border-top: 1px solid rgba(148, 163, 184, 0.22) !important;
-}
-#workspacePegawai .v53-emp-name {
-  color: #0f172a !important;
-}
-#workspacePegawai .v53-emp-meta {
-  color: #475569 !important;
-}
-
-/* 4. Navigasi Bawah Kapsul (Floating Bottom Nav) */
+/* 2. Semua Kartu & Header Dibuat Benar-Benar Transparan Kaca */
+.topbar, header.topbar,
+.card, .home-card, .bento-card,
+#workspaceHome section > div,
+#workspacePegawai .card,
+#workspaceSpt .card,
+#workspaceRiil .card,
+#workspaceLhp .card,
 .onitu-bottom-nav {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.78), rgba(224, 242, 254, 0.68)) !important;
-  backdrop-filter: blur(24px) saturate(1.8) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.8) !important;
-  border: 1px solid rgba(125, 211, 252, 0.65) !important;
-  box-shadow: 0 14px 32px rgba(3, 105, 161, 0.18), inset 0 1.5px 0 rgba(255, 255, 255, 0.96) !important;
-}
-.onitu-bottom-nav .onitu-nav-btn {
-  color: #334155 !important;
-}
-.onitu-bottom-nav .onitu-nav-btn.active {
-  background: linear-gradient(135deg, #38bdf8 0%, #0284c7 60%, #0369a1 100%) !important;
-  color: #ffffff !important;
-  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+  background: rgba(255, 255, 255, 0.32) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  box-shadow:
+    0 8px 32px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85) !important;
 }
 
-/* 5. Penyesuaian Otomatis Mode Gelap (Dark Glass) */
-html[data-theme="dark"] #workspacePegawai .v53-master-head,
-html[data-theme="dark"] #workspacePegawai .stat-box.popup-stat-filter {
-  background: linear-gradient(155deg, rgba(16, 40, 72, 0.72), rgba(9, 25, 48, 0.68)) !important;
-  border-color: rgba(125, 211, 252, 0.22) !important;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+/* 3. Mode Gelap Kaca Buram */
+html[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 15% 15%, #0284c7 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, #4f46e5 0%, transparent 45%),
+    radial-gradient(circle at 50% 90%, #0d9488 0%, transparent 50%),
+    linear-gradient(145deg, #020617 0%, #0f172a 100%) !important;
+  background-attachment: fixed !important;
 }
-html[data-theme="dark"] #workspacePegawai .stat-box.popup-stat-filter.active {
-  background: linear-gradient(145deg, rgba(14, 165, 233, 0.28), rgba(15, 23, 42, 0.85)) !important;
-  border-color: #38bdf8 !important;
-}
-html[data-theme="dark"] #workspacePegawai .v53-master-head h2,
-html[data-theme="dark"] #workspacePegawai .stat-num,
-html[data-theme="dark"] #workspacePegawai .v53-emp-name {
-  color: #f8fafc !important;
-}
-html[data-theme="dark"] #workspacePegawai .stat-label,
-html[data-theme="dark"] #workspacePegawai .v53-emp-meta {
-  color: #94a3b8 !important;
-}
-html[data-theme="dark"] #workspacePegawai #v53MasterList {
-  background: rgba(8, 22, 42, 0.48) !important;
-  border-color: rgba(125, 211, 252, 0.18) !important;
-}
-html[data-theme="dark"] #workspacePegawai .v53-group {
-  background: rgba(18, 42, 74, 0.62) !important;
-  border-color: rgba(125, 211, 252, 0.18) !important;
-}
-html[data-theme="dark"] #workspacePegawai .v53-group h3 {
-  color: #38bdf8 !important;
-}
+
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] header.topbar,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .home-card,
+html[data-theme="dark"] .bento-card,
+html[data-theme="dark"] #workspaceHome section > div,
+html[data-theme="dark"] #workspacePegawai .card,
+html[data-theme="dark"] #workspaceSpt .card,
+html[data-theme="dark"] #workspaceRiil .card,
+html[data-theme="dark"] #workspaceLhp .card,
 html[data-theme="dark"] .onitu-bottom-nav {
-  background: linear-gradient(145deg, rgba(10, 30, 56, 0.82), rgba(6, 19, 38, 0.84)) !important;
-  border-color: rgba(125, 211, 252, 0.24) !important;
-}
-html[data-theme="dark"] .onitu-bottom-nav .onitu-nav-btn {
-  color: #94a3b8 !important;
+  background: rgba(15, 23, 42, 0.38) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.18) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15) !important;
 }
 
 </style>
